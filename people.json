@@ -1,0 +1,463 @@
+[
+  {
+    "tag": "person_sudaisahmaddurani",
+    "name": "Sudais Ahmad Durani (sudaisahmaddurani)",
+    "keywords": [
+      "sudaisahmaddurani",
+      "sudais ahmad durani",
+      "sudais durani",
+      "sudais",
+      "who is sudaisahmaddurani",
+      "tell me about sudaisahmaddurani",
+      "tell me about me",
+      "who am i"
+    ],
+    "bio": "**Sudais Ahmad Durani (`sudaisahmaddurani`)** is the creator and architect of **DEVCHAT**\u2014a Cybersecurity student, open-source Python/Bash CLI developer, and builder of local terminal tools whose lore and records are sealed inside **the Arcane Vault**."
+  },
+  {
+    "tag": "person_newton",
+    "name": "Isaac Newton",
+    "keywords": [
+      "isaac newton",
+      "newton"
+    ],
+    "bio": "**Isaac Newton (1643\u20131727)** was an English mathematician and physicist who formulated the laws of motion, universal gravitation, and classical mechanics."
+  },
+  {
+    "tag": "person_einstein",
+    "name": "Albert Einstein",
+    "keywords": [
+      "albert einstein",
+      "einstein"
+    ],
+    "bio": "**Albert Einstein (1879\u20131955)** was a theoretical physicist famous for the theory of relativity, mass-energy equivalence ($E=mc^2$), and his 1921 Nobel Prize in Physics."
+  },
+  {
+    "tag": "person_curie",
+    "name": "Marie Curie",
+    "keywords": [
+      "marie curie",
+      "curie"
+    ],
+    "bio": "**Marie Curie (1867\u20131934)** was a pioneering physicist and chemist who discovered polonium and radium and became the first person to win Nobel Prizes in two different sciences."
+  },
+  {
+    "tag": "person_tesla",
+    "name": "Nikola Tesla",
+    "keywords": [
+      "nikola tesla",
+      "tesla"
+    ],
+    "bio": "**Nikola Tesla (1856\u20131943)** was a Serbian-American inventor and electrical engineer best known for alternating-current (AC) power systems and wireless energy experiments."
+  },
+  {
+    "tag": "person_galileo",
+    "name": "Galileo Galilei",
+    "keywords": [
+      "galileo galilei",
+      "galileo"
+    ],
+    "bio": "**Galileo Galilei (1564\u20131642)** was an Italian astronomer and physicist who championed observational astronomy with the telescope and laid foundations for modern physics."
+  },
+  {
+    "tag": "person_darwin",
+    "name": "Charles Darwin",
+    "keywords": [
+      "charles darwin",
+      "darwin"
+    ],
+    "bio": "**Charles Darwin (1809\u20131882)** was an English naturalist who established the theory of evolution by natural selection in *On the Origin of Species*."
+  },
+  {
+    "tag": "person_hawking",
+    "name": "Stephen Hawking",
+    "keywords": [
+      "stephen hawking",
+      "hawking"
+    ],
+    "bio": "**Stephen Hawking (1942\u20132018)** was a British theoretical physicist and cosmologist renowned for his work on black holes, Hawking radiation, and *A Brief History of Time*."
+  },
+  {
+    "tag": "person_davinci",
+    "name": "Leonardo da Vinci",
+    "keywords": [
+      "leonardo da vinci",
+      "da vinci",
+      "leonardo"
+    ],
+    "bio": "**Leonardo da Vinci (1452\u20131519)** was an Italian Renaissance polymath celebrated for masterpieces like the *Mona Lisa* and *The Last Supper*, as well as anatomical and engineering notebooks."
+  },
+  {
+    "tag": "person_aristotle",
+    "name": "Aristotle",
+    "keywords": [
+      "aristotle"
+    ],
+    "bio": "**Aristotle (384\u2013322 BCE)** was an ancient Greek philosopher and polymath whose writings shaped Western logic, ethics, politics, and natural science."
+  },
+  {
+    "tag": "person_plato",
+    "name": "Plato",
+    "keywords": [
+      "plato"
+    ],
+    "bio": "**Plato (c. 428\u2013348 BCE)** was an ancient Greek philosopher, student of Socrates, founder of the Academy in Athens, and author of *The Republic*."
+  },
+  {
+    "tag": "person_socrates",
+    "name": "Socrates",
+    "keywords": [
+      "socrates"
+    ],
+    "bio": "**Socrates (c. 470\u2013399 BCE)** was a classical Greek philosopher credited as a founder of Western moral philosophy and the Socratic method of inquiry."
+  },
+  {
+    "tag": "person_confucius",
+    "name": "Confucius",
+    "keywords": [
+      "confucius"
+    ],
+    "bio": "**Confucius (551\u2013479 BCE)** was a Chinese philosopher whose teachings on ethics, family harmony, and governance shaped East Asian thought for millennia."
+  },
+  {
+    "tag": "person_ibn_sina",
+    "name": "Ibn Sina (Avicenna)",
+    "keywords": [
+      "ibn sina",
+      "avicenna"
+    ],
+    "bio": "**Ibn Sina / Avicenna (980\u20131037)** was a Persian polymath and physician whose *Canon of Medicine* served as a standard medical text across the Islamic world and Europe for centuries."
+  },
+  {
+    "tag": "person_al_khwarizmi",
+    "name": "Muhammad ibn Musa al-Khwarizmi",
+    "keywords": [
+      "al khwarizmi",
+      "alkhwarizmi",
+      "khwarizmi"
+    ],
+    "bio": "**Al-Khwarizmi (c. 780\u2013850)** was a Persian mathematician and astronomer whose treatises on algebra and Hindu-Arabic numerals gave rise to the terms *algebra* and *algorithm*."
+  },
+  {
+    "tag": "person_turing",
+    "name": "Alan Turing",
+    "keywords": [
+      "alan turing",
+      "turing"
+    ],
+    "bio": "**Alan Turing (1912\u20131954)** was an English mathematician, logician, and cryptanalyst who formalized the Turing machine and helped break Enigma ciphers during World War II."
+  },
+  {
+    "tag": "person_ada",
+    "name": "Ada Lovelace",
+    "keywords": [
+      "ada lovelace",
+      "lovelace"
+    ],
+    "bio": "**Ada Lovelace (1815\u20131852)** was an English mathematician recognized for writing the first algorithm intended for Charles Babbage's Analytical Engine."
+  },
+  {
+    "tag": "person_berners_lee",
+    "name": "Tim Berners-Lee",
+    "keywords": [
+      "tim berners lee",
+      "berners lee"
+    ],
+    "bio": "**Tim Berners-Lee (born 1955)** is a British computer scientist who invented the World Wide Web in 1989, creating HTTP, HTML, and the first web browser."
+  },
+  {
+    "tag": "person_linus",
+    "name": "Linus Torvalds",
+    "keywords": [
+      "linus torvalds",
+      "torvalds"
+    ],
+    "bio": "**Linus Torvalds (born 1969)** is a Finnish-American software engineer who created the **Linux** kernel and the **Git** distributed version-control system."
+  },
+  {
+    "tag": "person_ritchie",
+    "name": "Dennis Ritchie",
+    "keywords": [
+      "dennis ritchie",
+      "ritchie"
+    ],
+    "bio": "**Dennis Ritchie (1941\u20132011)** was an American computer scientist who created the **C programming language** and co-developed the **Unix** operating system."
+  },
+  {
+    "tag": "person_thompson",
+    "name": "Ken Thompson",
+    "keywords": [
+      "ken thompson"
+    ],
+    "bio": "**Ken Thompson (born 1943)** is an American computer science pioneer who co-created **Unix**, the B programming language, and UTF-8."
+  },
+  {
+    "tag": "person_guido",
+    "name": "Guido van Rossum",
+    "keywords": [
+      "guido van rossum",
+      "guido"
+    ],
+    "bio": "**Guido van Rossum (born 1956)** is a Dutch programmer best known as the creator of the **Python** programming language."
+  },
+  {
+    "tag": "person_gates",
+    "name": "Bill Gates",
+    "keywords": [
+      "bill gates",
+      "gates"
+    ],
+    "bio": "**Bill Gates (born 1955)** is an American technologist, co-founder of Microsoft, and global health philanthropist."
+  },
+  {
+    "tag": "person_jobs",
+    "name": "Steve Jobs",
+    "keywords": [
+      "steve jobs",
+      "jobs"
+    ],
+    "bio": "**Steve Jobs (1955\u20132011)** was an American entrepreneur and co-founder of Apple who helped pioneer personal computers, the iPhone, and Pixar."
+  },
+  {
+    "tag": "person_musk",
+    "name": "Elon Musk",
+    "keywords": [
+      "elon musk",
+      "musk"
+    ],
+    "bio": "**Elon Musk (born 1971)** is a technology entrepreneur leading SpaceX, Tesla, and xAI."
+  },
+  {
+    "tag": "person_jensen",
+    "name": "Jensen Huang",
+    "keywords": [
+      "jensen huang",
+      "jensen"
+    ],
+    "bio": "**Jensen Huang (born 1963)** is the co-founder and CEO of NVIDIA, instrumental in modern GPU computing and AI hardware."
+  },
+  {
+    "tag": "person_gutenberg",
+    "name": "Johannes Gutenberg",
+    "keywords": [
+      "johannes gutenberg",
+      "gutenberg"
+    ],
+    "bio": "**Johannes Gutenberg (c. 1400\u20131468)** was a German inventor who introduced movable-type mechanical printing to Europe, sparking the Printing Revolution."
+  },
+  {
+    "tag": "person_edison",
+    "name": "Thomas Edison",
+    "keywords": [
+      "thomas edison",
+      "edison"
+    ],
+    "bio": "**Thomas Edison (1847\u20131931)** was an American inventor and businessman who held over 1,000 patents, including practical incandescent lighting and the phonograph."
+  },
+  {
+    "tag": "person_bell",
+    "name": "Alexander Graham Bell",
+    "keywords": [
+      "alexander graham bell",
+      "graham bell"
+    ],
+    "bio": "**Alexander Graham Bell (1847\u20131922)** was a Scottish-born inventor awarded the first U.S. patent for the practical telephone."
+  },
+  {
+    "tag": "person_pasteur",
+    "name": "Louis Pasteur",
+    "keywords": [
+      "louis pasteur",
+      "pasteur"
+    ],
+    "bio": "**Louis Pasteur (1822\u20131895)** was a French chemist and microbiologist who advanced germ theory, vaccination, and pasteurization."
+  },
+  {
+    "tag": "person_fleming",
+    "name": "Alexander Fleming",
+    "keywords": [
+      "alexander fleming",
+      "fleming"
+    ],
+    "bio": "**Alexander Fleming (1881\u20131955)** was a Scottish physician and microbiologist who discovered penicillin in 1928."
+  },
+  {
+    "tag": "person_shakespeare",
+    "name": "William Shakespeare",
+    "keywords": [
+      "william shakespeare",
+      "shakespeare"
+    ],
+    "bio": "**William Shakespeare (1564\u20131616)** was an English playwright and poet widely regarded as the greatest writer in the English language."
+  },
+  {
+    "tag": "person_iqbal",
+    "name": "Allama Muhammad Iqbal",
+    "keywords": [
+      "allama iqbal",
+      "muhammad iqbal",
+      "iqbal"
+    ],
+    "bio": "**Allama Muhammad Iqbal (1877\u20131938)** was a South Asian philosopher, poet, and scholar whose Urdu and Persian poetry inspired intellectual revival and the vision of Pakistan."
+  },
+  {
+    "tag": "person_jinnah",
+    "name": "Muhammad Ali Jinnah",
+    "keywords": [
+      "muhammad ali jinnah",
+      "quaid e azam",
+      "jinnah"
+    ],
+    "bio": "**Muhammad Ali Jinnah (1876\u20131948)**, revered as Quaid-e-Azam, was a barrister, statesman, and the founder of Pakistan."
+  },
+  {
+    "tag": "person_mandela",
+    "name": "Nelson Mandela",
+    "keywords": [
+      "nelson mandela",
+      "mandela"
+    ],
+    "bio": "**Nelson Mandela (1918\u20132013)** was a South African anti-apartheid leader who served as South Africa's first Black president from 1994 to 1999."
+  },
+  {
+    "tag": "person_lincoln",
+    "name": "Abraham Lincoln",
+    "keywords": [
+      "abraham lincoln",
+      "lincoln"
+    ],
+    "bio": "**Abraham Lincoln (1809\u20131865)** was the 16th President of the United States who preserved the Union during the American Civil War and abolished slavery."
+  },
+  {
+    "tag": "person_mlk",
+    "name": "Martin Luther King Jr.",
+    "keywords": [
+      "martin luther king",
+      "mlk"
+    ],
+    "bio": "**Martin Luther King Jr. (1929\u20131968)** was an American Baptist minister and leader of the nonviolent civil rights movement."
+  },
+  {
+    "tag": "person_gandhi",
+    "name": "Mahatma Gandhi",
+    "keywords": [
+      "mahatma gandhi",
+      "gandhi"
+    ],
+    "bio": "**Mahatma Gandhi (1869\u20131948)** was an Indian lawyer and anti-colonial leader who championed nonviolent civil resistance."
+  },
+  {
+    "tag": "person_churchill",
+    "name": "Winston Churchill",
+    "keywords": [
+      "winston churchill",
+      "churchill"
+    ],
+    "bio": "**Winston Churchill (1874\u20131965)** was a British statesman and Prime Minister who led the United Kingdom through World War II."
+  },
+  {
+    "tag": "person_alexander",
+    "name": "Alexander the Great",
+    "keywords": [
+      "alexander the great"
+    ],
+    "bio": "**Alexander the Great (356\u2013323 BCE)** was a king of Macedon who built one of the largest empires of the ancient world stretching from Greece to northwestern India."
+  },
+  {
+    "tag": "person_julius_caesar",
+    "name": "Julius Caesar",
+    "keywords": [
+      "julius caesar",
+      "caesar"
+    ],
+    "bio": "**Julius Caesar (100\u201344 BCE)** was a Roman general and statesman whose military campaigns and political reforms transformed the Roman Republic."
+  },
+  {
+    "tag": "person_napoleon",
+    "name": "Napoleon Bonaparte",
+    "keywords": [
+      "napoleon bonaparte",
+      "napoleon"
+    ],
+    "bio": "**Napoleon Bonaparte (1769\u20131821)** was a French military commander and Emperor who reshaped European politics and established the Napoleonic Code."
+  },
+  {
+    "tag": "person_cleopatra",
+    "name": "Cleopatra",
+    "keywords": [
+      "cleopatra"
+    ],
+    "bio": "**Cleopatra VII (69\u201330 BCE)** was the last active ruler of the Ptolemaic Kingdom of Egypt, famed for her diplomacy and scholarship."
+  },
+  {
+    "tag": "person_tolstoy",
+    "name": "Leo Tolstoy",
+    "keywords": [
+      "leo tolstoy",
+      "tolstoy"
+    ],
+    "bio": "**Leo Tolstoy (1828\u20131910)** was a Russian novelist and thinker celebrated for *War and Peace* and *Anna Karenina*."
+  },
+  {
+    "tag": "person_beethoven",
+    "name": "Ludwig van Beethoven",
+    "keywords": [
+      "ludwig van beethoven",
+      "beethoven"
+    ],
+    "bio": "**Ludwig van Beethoven (1770\u20131827)** was a German composer and pianist who bridged the Classical and Romantic eras of Western music."
+  },
+  {
+    "tag": "person_picasso",
+    "name": "Pablo Picasso",
+    "keywords": [
+      "pablo picasso",
+      "picasso"
+    ],
+    "bio": "**Pablo Picasso (1881\u20131973)** was a Spanish painter and sculptor who co-founded the Cubist movement."
+  },
+  {
+    "tag": "person_muhammad_ali",
+    "name": "Muhammad Ali",
+    "keywords": [
+      "muhammad ali",
+      "cassius clay"
+    ],
+    "bio": "**Muhammad Ali (1942\u20132016)** was an American heavyweight boxing champion, Olympic gold medalist, and global humanitarian icon."
+  },
+  {
+    "tag": "person_armstrong",
+    "name": "Neil Armstrong",
+    "keywords": [
+      "neil armstrong",
+      "armstrong"
+    ],
+    "bio": "**Neil Armstrong (1930\u20132012)** was an American astronaut who became the first human to walk on the Moon during Apollo 11 in 1969."
+  },
+  {
+    "tag": "person_jordan",
+    "name": "Michael Jordan",
+    "keywords": [
+      "michael jordan"
+    ],
+    "bio": "**Michael Jordan (born 1963)** is an American basketball legend who won six NBA championships with the Chicago Bulls."
+  },
+  {
+    "tag": "person_messi",
+    "name": "Lionel Messi",
+    "keywords": [
+      "lionel messi",
+      "messi"
+    ],
+    "bio": "**Lionel Messi (born 1987)** is an Argentine footballer widely regarded as one of the greatest players in history, winning eight Ballon d'Or awards and the 2022 FIFA World Cup."
+  },
+  {
+    "tag": "person_ronaldo",
+    "name": "Cristiano Ronaldo",
+    "keywords": [
+      "cristiano ronaldo",
+      "ronaldo"
+    ],
+    "bio": "**Cristiano Ronaldo (born 1985)** is a Portuguese footballer, five-time Ballon d'Or winner, and one of the highest-scoring players in football history."
+  }
+]

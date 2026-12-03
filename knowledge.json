@@ -1,0 +1,357 @@
+[
+  {
+    "tag": "greeting",
+    "keywords": [
+      "hi",
+      "hello",
+      "hey",
+      "hay",
+      "salam",
+      "assalam",
+      "assalamu alaikum",
+      "yo",
+      "morning",
+      "good morning",
+      "afternoon",
+      "good afternoon",
+      "evening",
+      "good evening",
+      "night",
+      "good night",
+      "hey there",
+      "hello there"
+    ],
+    "responses": [
+      "Hey sudaisahmaddurani! Great to see you\u2014running 100% offline with zero API calls. What are you building today?",
+      "Salam sudaisahmaddurani! Local knowledge and memory are loaded and ready. How can I help you?",
+      "Good to hear from you, sudaisahmaddurani! Ask about `git`, `linux`, `python`, `networking`, `security`, or `data structures`.",
+      "Hello sudaisahmaddurani! Everything is running locally on your machine. Ready whenever you are.",
+      "Yo sudaisahmaddurani! Welcome back to the local studio. Need help with commands, code, or saving notes via `/remember`?"
+    ]
+  },
+  {
+    "tag": "git",
+    "keywords": [
+      "git",
+      "github",
+      "commit",
+      "push",
+      "pull",
+      "branch",
+      "merge",
+      "stash",
+      "clone",
+      "remote",
+      "ssh"
+    ],
+    "responses": [
+      "sudaisahmaddurani, to push changes: `git status`, `git add .`, `git commit -m \"feat: update bot\"`, and `git push`.",
+      "Use `git checkout -b feature-name` or `git switch -c feature-name` to isolate new work before merging into `main`.",
+      "Use `git stash` to temporarily save uncommitted edits when switching branches, then `git stash pop` to bring them back.",
+      "For SSH GitHub remotes, verify your key with `ssh -T git@github.com` and set the origin via `git@github.com:user/repo.git`."
+    ]
+  },
+  {
+    "tag": "linux",
+    "keywords": [
+      "linux",
+      "bash",
+      "shell",
+      "chmod",
+      "chown",
+      "grep",
+      "find",
+      "ps",
+      "kill",
+      "df",
+      "du",
+      "tar",
+      "terminal",
+      "penguin"
+    ],
+    "responses": [
+      "sudaisahmaddurani, use `chmod +x script.sh` to make a script executable, and `grep -rn \"pattern\" .` to search recursively.",
+      "Check disk usage with `df -h` for filesystems and `du -sh *` in a folder to see which directory is largest.",
+      "Find running processes with `ps aux | grep <name>` and stop an unresponsive process safely with `kill <PID>` (or `kill -9 <PID>` as a last resort).",
+      "Use `find . -name \"*.py\"` to locate files by pattern, and `tar -czvf archive.tar.gz folder/` to compress a directory."
+    ]
+  },
+  {
+    "tag": "python",
+    "keywords": [
+      "python",
+      "venv",
+      "pip",
+      "virtualenv",
+      "list",
+      "dict",
+      "dictionary",
+      "tuple",
+      "set",
+      "function",
+      "exception",
+      "try",
+      "pathlib",
+      "json"
+    ],
+    "responses": [
+      "sudaisahmaddurani, always create an isolated environment with `python3 -m venv .venv` and activate it via `source .venv/bin/activate`.",
+      "Prefer `pathlib.Path` over raw string path concatenation\u2014`Path(__file__).resolve().parent / \"data.json\"` is clean and cross-platform.",
+      "Use `try ... except Exception as exc:` around file or network operations so a single bad input does not crash your CLI loop.",
+      "Export exact package versions with `pip freeze > requirements.txt` and install them later with `pip install -r requirements.txt`."
+    ]
+  },
+  {
+    "tag": "networking",
+    "keywords": [
+      "network",
+      "networking",
+      "ip",
+      "dns",
+      "tcp",
+      "udp",
+      "http",
+      "https",
+      "port",
+      "curl",
+      "ping",
+      "subnet",
+      "ssh",
+      "localhost"
+    ],
+    "responses": [
+      "sudaisahmaddurani, TCP is connection-oriented with reliable delivery, while UDP sends lightweight datagrams without handshake overhead.",
+      "DNS translates domain names into IP addresses; test resolution or HTTP headers quickly with `curl -I https://example.com` or `ping -c 4 1.1.1.1`.",
+      "Loopback `127.0.0.1` (`localhost`) stays local to your machine, whereas private ranges like `192.168.0.0/16` or `10.0.0.0/8` are used on local networks.",
+      "Common ports to remember: `22` (SSH), `53` (DNS), `80` (HTTP), and `443` (HTTPS)."
+    ]
+  },
+  {
+    "tag": "data_structures",
+    "keywords": [
+      "array",
+      "list",
+      "stack",
+      "queue",
+      "hashmap",
+      "hash",
+      "tree",
+      "graph",
+      "bigo",
+      "complexity",
+      "time",
+      "space",
+      "sort",
+      "search"
+    ],
+    "responses": [
+      "sudaisahmaddurani, hash maps / Python `dict`s average `O(1)` lookup and insertion, while list search is `O(n)` unless sorted for binary search `O(log n)`.",
+      "A **stack** is LIFO (Last-In, First-Out\u2014great for undo history or call stacks); a **queue** is FIFO (First-In, First-Out\u2014great for task queues).",
+      "Graphs model nodes and edges\u2014use Breadth-First Search (BFS) for shortest unweighted paths and Depth-First Search (DFS) for exploring connected components."
+    ]
+  },
+  {
+    "tag": "workflow",
+    "keywords": [
+      "debug",
+      "debugging",
+      "refactor",
+      "clean",
+      "test",
+      "testing",
+      "project",
+      "github",
+      "readme",
+      "structure",
+      "plan"
+    ],
+    "responses": [
+      "sudaisahmaddurani, when debugging a failure, reproduce it in the smallest step possible, read the exact traceback line, and verify inputs before changing logic.",
+      "Keep your GitHub repo clean with a clear `README.md`, `.gitignore`, `requirements.txt`, and small focused commits.",
+      "Separate data files (`knowledge.json`, `memory.json`) from UI and matching functions in `bot.py` so features are easy to test and extend."
+    ]
+  },
+  {
+    "tag": "cybersecurity_intro",
+    "keywords": [
+      "what is cyber security",
+      "what is cybersecurity",
+      "define cyber security",
+      "define cybersecurity",
+      "cyber security",
+      "cybersecurity",
+      "infosec",
+      "information security",
+      "cia triad",
+      "confidentiality",
+      "integrity",
+      "availability"
+    ],
+    "responses": [
+      "sudaisahmaddurani, **Cybersecurity** is the practice of protecting systems, networks, applications, and data from unauthorized access, tampering, disruption, or theft.\n\nIt rests on the **CIA Triad**:\n- **Confidentiality:** Only authorized users can read sensitive data (via encryption, access controls, MFA).\n- **Integrity:** Data remains accurate and unaltered (via hashing, checksums, digital signatures).\n- **Availability:** Systems and data stay accessible when needed (via backups, redundancy, failover).",
+      "sudaisahmaddurani, **Cybersecurity** combines people, processes, and technical controls to defend digital assets against threats and vulnerabilities. Core pillars include the **CIA Triad** (Confidentiality, Integrity, Availability), **AAA** (Authentication, Authorization, Accounting), and **Defense in Depth**."
+    ]
+  },
+  {
+    "tag": "cyber_threats",
+    "keywords": [
+      "phishing",
+      "malware",
+      "ransomware",
+      "ddos",
+      "social engineering",
+      "vulnerability",
+      "exploit",
+      "threat",
+      "brute force",
+      "sql injection",
+      "xss"
+    ],
+    "responses": [
+      "sudaisahmaddurani, common cyber threats target different weaknesses:\n- **Phishing & Social Engineering:** Tricking users into revealing credentials or running malicious payloads.\n- **Malware & Ransomware:** Malicious software that spies on, damages, or encrypts files for ransom.\n- **Vulnerability vs. Exploit:** A vulnerability is a system weakness; an exploit is the technique used to take advantage of it.\n- **DDoS:** Flooding a service with traffic to break **Availability**.",
+      "sudaisahmaddurani, web and credential attacks often rely on **SQL Injection** (unsanitized database queries), **XSS** (injected client-side scripts), or **Brute Force / Credential Stuffing** against weak or reused passwords."
+    ]
+  },
+  {
+    "tag": "cyber_defense",
+    "keywords": [
+      "firewall",
+      "encryption",
+      "hashing",
+      "mfa",
+      "multi factor",
+      "zero trust",
+      "incident response",
+      "defense in depth",
+      "least privilege",
+      "hardening"
+    ],
+    "responses": [
+      "sudaisahmaddurani, effective cybersecurity defense layers multiple controls (**Defense in Depth**):\n- **Identity & Access:** Strong unique passwords, **MFA**, and the **Principle of Least Privilege**.\n- **Cryptography:** **Encryption** protects data in transit (TLS/HTTPS) and at rest; **hashing** (SHA-256) verifies integrity.\n- **Network & Monitoring:** Firewalls, network segmentation, patching, offline backups, and log monitoring.",
+      "sudaisahmaddurani, the **NIST Cybersecurity Framework** organizes defense into five core functions: **Identify**, **Protect**, **Detect**, **Respond**, and **Recover**."
+    ]
+  },
+  {
+    "tag": "cyber_tools",
+    "keywords": [
+      "nmap",
+      "wireshark",
+      "recon",
+      "reconnaissance",
+      "port scan",
+      "penetration testing",
+      "pentest",
+      "ethical hacking",
+      "kali"
+    ],
+    "responses": [
+      "sudaisahmaddurani, common security assessment tools include:\n- **Nmap:** Host discovery, port scanning, and service/version enumeration.\n- **Wireshark:** Packet capture and protocol inspection for network troubleshooting and analysis.\n- **Rule of Ethics:** Only scan or test systems and networks where you have explicit authorization.",
+      "sudaisahmaddurani, in ethical hacking and penetration testing, **reconnaissance** maps hosts, open ports, and running services before evaluating misconfigurations and remediation steps."
+    ]
+  },
+  {
+    "tag": "checkin_status",
+    "keywords": [
+      "how are you",
+      "how r u",
+      "how u doing",
+      "how are you doing",
+      "how is it going",
+      "hows it going",
+      "how have you been",
+      "how is your day",
+      "hows your day",
+      "how is everything",
+      "are you good",
+      "you good",
+      "all good",
+      "kaise ho",
+      "kya hal hai",
+      "kya haal hai"
+    ],
+    "responses": [
+      "sudaisahmaddurani, CPU is cool, local memory is locked in, and zero API limits are holding me back\u2014living the dream! How are you doing?",
+      "All systems green, sudaisahmaddurani! Running 100% offline with clean latency and ready for whatever you are building today. How is your day going?",
+      "Doing sharp, sudaisahmaddurani\u2014no cloud lag, no rate limits, just pure local Python vibes. What is on your radar right now?",
+      "Sab set hai, sudaisahmaddurani! Local knowledge base is loaded and memory is standing by. How are things on your end?",
+      "Running smooth as silk, sudaisahmaddurani! Ready to debug code, talk cybersecurity, or save notes to `memory.json`. How are you feeling today?"
+    ]
+  },
+  {
+    "tag": "casual_vibe",
+    "keywords": [
+      "whats up",
+      "what is up",
+      "wassup",
+      "sup",
+      "what are you doing",
+      "what you doing",
+      "wyd",
+      "whats going on",
+      "whats new",
+      "what is new"
+    ],
+    "responses": [
+      "Not much, sudaisahmaddurani\u2014just sitting in your terminal waiting to drop local knowledge without touching the internet. What are we building?",
+      "Just keeping `knowledge.json` and `memory.json` warm for you, sudaisahmaddurani! Got a bug to squash or a topic to explore?",
+      "Same grind, sudaisahmaddurani: zero network packets, 100% local speed. Hit me with a question or `/teach` me something new!",
+      "Chilling in the shell, sudaisahmaddurani! Ready whenever you want to test commands, review security concepts, or log a note."
+    ]
+  },
+  {
+    "tag": "gratitude",
+    "keywords": [
+      "thanks",
+      "thank you",
+      "thx",
+      "appreciate it",
+      "nice",
+      "awesome",
+      "great job",
+      "good job",
+      "shukriya"
+    ],
+    "responses": [
+      "Anytime, sudaisahmaddurani! Let me know what we are shipping or testing next.",
+      "Glad that helped, sudaisahmaddurani! Always ready right here in your terminal.",
+      "You got it, sudaisahmaddurani\u2014keep building!"
+    ]
+  },
+  {
+    "tag": "creator_origin",
+    "keywords": [
+      "who made you",
+      "who created you",
+      "who built you",
+      "who wrote you",
+      "your creator",
+      "your maker",
+      "origin",
+      "where did you come from",
+      "who is sudaisahmaddurani",
+      "about sudaisahmaddurani"
+    ],
+    "responses": [
+      "I was forged in the terminal by **sudaisahmaddurani**\u2014a developer who wove local Python runes and sealed my memories inside **the Arcane Vault**.",
+      "sudaisahmaddurani is my creator and architect! From the quiet depths of the local shell, sudaisahmaddurani breathed life into my logic and guarded my records within **the Arcane Vault**.",
+      "My craft belongs to **sudaisahmaddurani**, a developer who shaped me without cloud tethers or distant towers\u2014keeping every spark right here on your machine and inside **the Arcane Vault**."
+    ]
+  },
+  {
+    "tag": "realm_purpose",
+    "keywords": [
+      "where do you live",
+      "where are you",
+      "what is your purpose",
+      "why are you offline",
+      "how do you work",
+      "do you use internet",
+      "do you use an api"
+    ],
+    "responses": [
+      "I dwell within your local terminal realm, sudaisahmaddurani\u2014bound by zero APIs and zero external gates, drawing lore from local scrolls and **the Arcane Vault**.",
+      "My purpose, sudaisahmaddurani, is to stand ready in your command line at any hour\u2014answering lore, crafting code snippets, and safeguarding your notes inside **the Arcane Vault** without ever crossing the outer network.",
+      "No external APIs or cloud shrines here, sudaisahmaddurani\u2014all of my responses rise straight from local craftsmanship and **the Arcane Vault**."
+    ]
+  }
+]
