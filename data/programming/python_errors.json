@@ -1,0 +1,75 @@
+[
+  {
+    "tag": "py_err_modulenotfound",
+    "keywords": [
+      "modulenotfounderror",
+      "no module named",
+      "importerror",
+      "pip install",
+      "venv"
+    ],
+    "responses": [
+      "**ModuleNotFoundError** occurs when Python cannot locate a package in the active interpreter's `sys.path`. Verify you activated the right virtual environment (`which python3` / `source .venv/bin/activate`) and install missing packages with `python3 -m pip install <package>`."
+    ]
+  },
+  {
+    "tag": "py_err_json_decode",
+    "keywords": [
+      "jsondecodeerror",
+      "expecting value",
+      "trailing comma json",
+      "json.loads error"
+    ],
+    "responses": [
+      "**json.JSONDecodeError** means the input string or file is empty or invalid JSON (often caused by single quotes instead of double quotes, trailing commas, or unescaped newlines). Validate files from the terminal using `python3 -m json.tool file.json`."
+    ]
+  },
+  {
+    "tag": "py_err_key_index",
+    "keywords": [
+      "keyerror",
+      "indexerror",
+      "list index out of range",
+      "dict.get"
+    ],
+    "responses": [
+      "**KeyError** triggers when accessing a missing dictionary key (`d[\"missing\"]`); use `d.get(\"missing\", default)` for safe lookups. **IndexError** triggers when indexing past the end of a list; check `len(items)` before indexing."
+    ]
+  },
+  {
+    "tag": "py_err_type_value",
+    "keywords": [
+      "typeerror",
+      "valueerror",
+      "nonetype is not subscriptable",
+      "invalid literal for int"
+    ],
+    "responses": [
+      "**TypeError** (`NoneType object is not subscriptable` or `unsupported operand type`) happens when an operation receives the wrong data type—usually a function returning `None`. **ValueError** occurs when the type is right but the content cannot be parsed (such as `int(\"abc\")`)."
+    ]
+  },
+  {
+    "tag": "py_err_unicode_file",
+    "keywords": [
+      "unicodedecodeerror",
+      "filenotfounderror",
+      "permissionerror",
+      "encoding utf-8"
+    ],
+    "responses": [
+      "Pass `encoding=\"utf-8\"` explicitly in `open(path, \"r\", encoding=\"utf-8\")` or `Path.read_text(encoding=\"utf-8\")` to prevent **UnicodeDecodeError**. For **FileNotFoundError**, resolve paths relative to `Path(__file__).resolve().parent` rather than the current working directory."
+    ]
+  },
+  {
+    "tag": "py_err_recursion_timeout",
+    "keywords": [
+      "recursionerror",
+      "maximum recursion depth",
+      "keyboardinterrupt",
+      "timeout"
+    ],
+    "responses": [
+      "**RecursionError** occurs when a recursive function lacks a reachable base case (default limit is 1,000 frames). Rewrite deep recursion as an iterative loop with an explicit stack, or inspect base-case termination conditions."
+    ]
+  }
+]

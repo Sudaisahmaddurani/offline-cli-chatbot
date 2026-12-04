@@ -1,0 +1,65 @@
+[
+  {
+    "tag": "git_adv_undo_commit",
+    "keywords": [
+      "undo last commit",
+      "git reset soft",
+      "git reset hard",
+      "git revert",
+      "amend commit"
+    ],
+    "responses": [
+      "Modify the last commit message or add staged files with `git commit --amend`. Undo the last local commit while keeping changes staged via `git reset --soft HEAD~1`, or safely undo an already-pushed commit by creating a reverse commit with `git revert <hash>`."
+    ]
+  },
+  {
+    "tag": "git_adv_reflog_recovery",
+    "keywords": [
+      "git reflog",
+      "recover deleted branch",
+      "lost commit",
+      "detached head",
+      "git checkout"
+    ],
+    "responses": [
+      "**git reflog** records every local `HEAD` movement for ~90 days—even after `git reset --hard` or a deleted branch. Run `git reflog`, find the commit hash before the mistake, and restore it with `git switch -c recovery <hash>`."
+    ]
+  },
+  {
+    "tag": "git_adv_rebase_cherrypick",
+    "keywords": [
+      "git rebase",
+      "interactive rebase",
+      "squash commits",
+      "git cherry-pick",
+      "clean history"
+    ],
+    "responses": [
+      "Copy a single commit onto your current branch with `git cherry-pick <hash>`. Squash or reorder the last `N` local commits cleanly before pushing using interactive rebase: `git rebase -i HEAD~N`."
+    ]
+  },
+  {
+    "tag": "git_adv_bisect_blame",
+    "keywords": [
+      "git bisect",
+      "git blame",
+      "find bug commit",
+      "who changed line"
+    ],
+    "responses": [
+      "Trace which commit introduced a bug via binary search with `git bisect start`, `git bisect bad`, and `git bisect good <known_good_hash>`. Inspect line-by-line authorship and commit hashes on a file using `git blame <file>`."
+    ]
+  },
+  {
+    "tag": "git_adv_gitignore_cached",
+    "keywords": [
+      "gitignore not working",
+      "git rm cached",
+      "untrack file",
+      "remove from git without deleting"
+    ],
+    "responses": [
+      "Adding a file to `.gitignore` does not untrack files already committed. Remove a tracked file or folder from Git while keeping it on disk with `git rm --cached <file>` (or `-r` for folders), then commit the change."
+    ]
+  }
+]
