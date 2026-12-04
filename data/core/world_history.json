@@ -1,0 +1,264 @@
+[
+  {
+    "tag": "hist_mesopotamia_sumer",
+    "keywords": [
+      "mesopotamia",
+      "sumer",
+      "cuneiform",
+      "hammurabi",
+      "fertile crescent",
+      "cradle of civilization"
+    ],
+    "responses": [
+      "**Mesopotamia** (modern Iraq/Syria) saw the rise of **Sumer** around 3500 BCE, producing early city-states like Uruk, **cuneiform** writing, the wheel, and later the **Code of Hammurabi** (~1754 BCE) in Babylon."
+    ]
+  },
+  {
+    "tag": "hist_ancient_egypt",
+    "keywords": [
+      "ancient egypt",
+      "pharaoh",
+      "hieroglyphics",
+      "old kingdom",
+      "new kingdom",
+      "cleopatra"
+    ],
+    "responses": [
+      "**Ancient Egypt** unified around 3100 BCE under Pharaoh Narmer along the Nile River, enduring for over three millennia across the Old, Middle, and New Kingdoms and leaving monumental pyramids, temples, and **hieroglyphic** records."
+    ]
+  },
+  {
+    "tag": "hist_indus_valley",
+    "keywords": [
+      "indus valley civilization",
+      "harappa",
+      "mohenjo daro",
+      "indus civilization"
+    ],
+    "responses": [
+      "The **Indus Valley Civilization** (~3300–1300 BCE), centered around **Mohenjo-daro** and **Harappa** in modern Pakistan and northwest India, pioneered grid-planned brick cities, covered drainage systems, and standardized weights."
+    ]
+  },
+  {
+    "tag": "hist_achaemenid_persia",
+    "keywords": [
+      "persian empire",
+      "achaemenid",
+      "cyrus the great",
+      "darius",
+      "persepolis"
+    ],
+    "responses": [
+      "Founded by **Cyrus the Great** in 550 BCE, the **Achaemenid Persian Empire** stretched from the Balkans and Egypt to the Indus River, connected by the **Royal Road** and governed through regional **satrapies**."
+    ]
+  },
+  {
+    "tag": "hist_classical_greece_alexander",
+    "keywords": [
+      "ancient greece",
+      "athens",
+      "sparta",
+      "alexander the great",
+      "hellenistic"
+    ],
+    "responses": [
+      "**Classical Greece** (5th–4th centuries BCE) shaped philosophy, democracy in Athens, and geometry. **Alexander the Great** (356–323 BCE) conquered the Persian Empire and spread **Hellenistic** culture from Greece to Taxila."
+    ]
+  },
+  {
+    "tag": "hist_roman_empire",
+    "keywords": [
+      "roman republic",
+      "roman empire",
+      "julius caesar",
+      "augustus",
+      "pax romana",
+      "fall of rome"
+    ],
+    "responses": [
+      "Transitioning from Republic to Empire under **Augustus** in 27 BCE, **Rome** dominated the Mediterranean for centuries, leaving lasting legacies in civil law, Latin languages, roads, and aqueducts until the Western Empire fell in **476 CE**."
+    ]
+  },
+  {
+    "tag": "hist_han_silk_road",
+    "keywords": [
+      "han dynasty",
+      "silk road",
+      "ancient china",
+      "paper invention"
+    ],
+    "responses": [
+      "China's **Han Dynasty** (202 BCE–220 CE) formalized the **Silk Road** trade network linking East Asia with Central Asia, Persia, and Rome, while advancing papermaking, metallurgy, and civil service exams."
+    ]
+  },
+  {
+    "tag": "hist_islamic_golden_age",
+    "keywords": [
+      "islamic golden age",
+      "abbasid",
+      "house of wisdom",
+      "baghdad",
+      "al khwarizmi",
+      "ibn sina"
+    ],
+    "responses": [
+      "During the **Islamic Golden Age** (8th–13th centuries), centered in **Baghdad**, **Córdoba**, and **Cairo**, scholars at the **House of Wisdom** preserved classical texts and pioneered **algebra** (Al-Khwarizmi), optics (Ibn al-Haytham), and medicine (Ibn Sina)."
+    ]
+  },
+  {
+    "tag": "hist_mongol_empire",
+    "keywords": [
+      "mongol empire",
+      "genghis khan",
+      "kublai khan",
+      "pax mongolica"
+    ],
+    "responses": [
+      "United by **Genghis Khan** in 1206, the **Mongol Empire** became the largest contiguous land empire in history, spanning from Korea to Eastern Europe and reopening trans-Eurasian trade under the **Pax Mongolica**."
+    ]
+  },
+  {
+    "tag": "hist_renaissance",
+    "keywords": [
+      "renaissance",
+      "leonardo da vinci",
+      "michelangelo",
+      "florence",
+      "humanism"
+    ],
+    "responses": [
+      "Beginning in 14th-century Italy, the **Renaissance** revived classical Greek and Roman scholarship alongside **humanism**, realism in art, and scientific inquiry through figures like Leonardo da Vinci and Galileo."
+    ]
+  },
+  {
+    "tag": "hist_printing_press",
+    "keywords": [
+      "printing press",
+      "johannes gutenberg",
+      "gutenberg",
+      "movable type"
+    ],
+    "responses": [
+      "Around **1440**, **Johannes Gutenberg** introduced movable metal type printing in Mainz, Germany—dramatically lowering book costs and accelerating literacy, the Reformation, and the Scientific Revolution."
+    ]
+  },
+  {
+    "tag": "hist_age_of_discovery",
+    "keywords": [
+      "age of discovery",
+      "columbian exchange",
+      "vasco da gama",
+      "magellan",
+      "maritime exploration"
+    ],
+    "responses": [
+      "In the 15th–16th centuries, maritime voyages by **Vasco da Gama**, **Christopher Columbus**, and **Ferdinand Magellan** connected Afro-Eurasia with the Americas, triggering global maritime trade and the **Columbian Exchange**."
+    ]
+  },
+  {
+    "tag": "hist_ottoman_empire",
+    "keywords": [
+      "ottoman empire",
+      "constantinople 1453",
+      "mehmed ii",
+      "suleiman the magnificent"
+    ],
+    "responses": [
+      "Founded around 1299 in Anatolia, the **Ottoman Empire** captured **Constantinople in 1453** under Mehmed II and reached its zenith under **Suleiman the Magnificent**, bridging Southeast Europe, West Asia, and North Africa until 1922."
+    ]
+  },
+  {
+    "tag": "hist_mughal_empire",
+    "keywords": [
+      "mughal empire",
+      "babur",
+      "akbar",
+      "shah jahan",
+      "aurangzeb"
+    ],
+    "responses": [
+      "Founded by **Babur** in 1526, the **Mughal Empire** ruled most of the Indian subcontinent across the reigns of **Akbar**, **Shah Jahan**, and **Aurangzeb**, blending Persianate, Turkic, and South Asian art, administration, and architecture."
+    ]
+  },
+  {
+    "tag": "hist_scientific_revolution",
+    "keywords": [
+      "scientific revolution",
+      "copernicus",
+      "galileo",
+      "isaac newton",
+      "enlightenment"
+    ],
+    "responses": [
+      "Spanning the 16th–17th centuries, the **Scientific Revolution** replaced Aristotelian cosmology with empirical observation and mathematics through **Copernicus**, **Kepler**, **Galileo**, and **Isaac Newton's** *Principia* (1687)."
+    ]
+  },
+  {
+    "tag": "hist_industrial_revolution",
+    "keywords": [
+      "industrial revolution",
+      "steam engine",
+      "james watt",
+      "mechanization",
+      "factories"
+    ],
+    "responses": [
+      "Starting in late-18th-century Britain, the **Industrial Revolution** harnessed coal, **James Watt's** improved steam engine, mechanized textile mills, and railways—transforming agrarian economies into urban industrial societies."
+    ]
+  },
+  {
+    "tag": "hist_french_revolution",
+    "keywords": [
+      "french revolution",
+      "1789",
+      "bastille",
+      "napoleon bonaparte",
+      "declaration of the rights of man"
+    ],
+    "responses": [
+      "Triggered in **1789** with the storming of the **Bastille**, the **French Revolution** abolished feudal monarchy, proclaimed universal citizen rights, and paved the way for **Napoleon Bonaparte**, whose legal reforms reshaped Europe."
+    ]
+  },
+  {
+    "tag": "hist_world_war_1",
+    "keywords": [
+      "world war 1",
+      "world war i",
+      "ww1",
+      "1914",
+      "1918",
+      "trench warfare",
+      "treaty of versailles"
+    ],
+    "responses": [
+      "**World War I** (1914–1918) pitted the Allied Powers against the Central Powers in industrialized trench warfare, resulting in over 16 million deaths and the collapse of the German, Austro-Hungarian, Russian, and Ottoman empires."
+    ]
+  },
+  {
+    "tag": "hist_world_war_2",
+    "keywords": [
+      "world war 2",
+      "world war ii",
+      "ww2",
+      "1939",
+      "1945",
+      "united nations"
+    ],
+    "responses": [
+      "**World War II** (1939–1945) was the deadliest conflict in human history, ending with the defeat of the Axis powers, the founding of the **United Nations**, decolonization across Asia and Africa, and the dawn of the nuclear age."
+    ]
+  },
+  {
+    "tag": "hist_cold_war_space_age",
+    "keywords": [
+      "cold war",
+      "space race",
+      "apollo 11",
+      "berlin wall 1989",
+      "soviet union"
+    ],
+    "responses": [
+      "The **Cold War** (1947–1991) locked the **United States** and **Soviet Union** in ideological, nuclear, and technological rivalry—fueling the **Space Race** (**Sputnik** in 1957, **Apollo 11** Moon landing in 1969) until the fall of the **Berlin Wall** in 1989 and the USSR's dissolution in 1991."
+    ]
+  }
+]
