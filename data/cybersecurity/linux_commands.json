@@ -1,0 +1,70 @@
+[
+  {
+    "tag": "linux_grep_find",
+    "keywords": [
+      "grep",
+      "find command",
+      "search files",
+      "ripgrep",
+      "find file linux"
+    ],
+    "responses": [
+      "Search filenames with `find . -name \"*.py\"` and search text inside files with `grep -rn \"pattern\" .` (`-r` recursive, `-n` line numbers, `-i` case-insensitive)."
+    ]
+  },
+  {
+    "tag": "linux_processes",
+    "keywords": [
+      "ps aux",
+      "kill process",
+      "htop",
+      "top command",
+      "pkill",
+      "process id"
+    ],
+    "responses": [
+      "Inspect running processes with `ps aux` or `htop`. Terminate a stuck process cleanly with `kill <PID>` (`SIGTERM`), or force-stop it with `kill -9 <PID>` (`SIGKILL`) or `pkill -f <name>`."
+    ]
+  },
+  {
+    "tag": "linux_ssh_scp",
+    "keywords": [
+      "ssh",
+      "scp",
+      "ssh keygen",
+      "secure shell",
+      "copy over ssh"
+    ],
+    "responses": [
+      "Connect remotely with `ssh user@host`, generate an Ed25519 keypair using `ssh-keygen -t ed25519`, and copy files securely between machines with `scp file.txt user@host:/path/`."
+    ]
+  },
+  {
+    "tag": "linux_disk_memory",
+    "keywords": [
+      "df -h",
+      "du -sh",
+      "free -h",
+      "disk space",
+      "ram usage",
+      "storage space"
+    ],
+    "responses": [
+      "Check mounted filesystem free space with `df -h`, measure a folder's size with `du -sh folder/`, and inspect RAM and swap usage with `free -h`."
+    ]
+  },
+  {
+    "tag": "linux_pipes_redirects",
+    "keywords": [
+      "linux pipe",
+      "redirect output",
+      "stdout",
+      "stderr",
+      "dev null",
+      "xargs"
+    ],
+    "responses": [
+      "Chain commands with `|` (`cmd1 | cmd2`), overwrite a file with `>`, append with `>>`, and silence errors using `2>/dev/null`. Combine `find` and `xargs` to run commands across matched files."
+    ]
+  }
+]

@@ -1,0 +1,56 @@
+[
+  {
+    "tag": "hist_unix_linux",
+    "keywords": [
+      "unix",
+      "linus torvalds",
+      "linux history",
+      "ken thompson",
+      "dennis ritchie",
+      "c language"
+    ],
+    "responses": [
+      "**Unix** was created at Bell Labs in 1969 by Ken Thompson and Dennis Ritchie (who also created **C**). In **1991**, **Linus Torvalds** released the open-source **Linux** kernel, pairing with GNU tools to power modern servers, Android, and cloud infrastructure."
+    ]
+  },
+  {
+    "tag": "hist_encryption_rsa",
+    "keywords": [
+      "rsa",
+      "public key cryptography",
+      "symmetric vs asymmetric",
+      "aes",
+      "sha256",
+      "hashing"
+    ],
+    "responses": [
+      "**Symmetric encryption** (like **AES-256**) uses one shared secret key for fast bulk encryption. **Asymmetric cryptography** (like **RSA** and **Ed25519**) uses a public/private keypair. **Hashing** (**SHA-256**) is one-way and produces a fixed-length fingerprint for integrity checks."
+    ]
+  },
+  {
+    "tag": "hist_turing_computing",
+    "keywords": [
+      "alan turing",
+      "turing machine",
+      "ada lovelace",
+      "charles babbage",
+      "eniac"
+    ],
+    "responses": [
+      "**Ada Lovelace** wrote the first algorithm intended for Charles Babbage's Analytical Engine in the 1840s. In 1936, **Alan Turing** formalized computation with the **Turing Machine** and later helped break Enigma ciphers during World War II."
+    ]
+  },
+  {
+    "tag": "hist_internet_web",
+    "keywords": [
+      "arpanet",
+      "tim berners lee",
+      "world wide web",
+      "html",
+      "tcp ip history"
+    ],
+    "responses": [
+      "The internet evolved from **ARPANET** (1969) adopting **TCP/IP** in 1983. In **1989**, **Tim Berners-Lee** invented the **World Wide Web** at CERN by combining **HTTP**, **HTML**, and **URLs**."
+    ]
+  }
+]

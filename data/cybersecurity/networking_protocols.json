@@ -1,0 +1,75 @@
+[
+  {
+    "tag": "net_dns",
+    "keywords": [
+      "dns",
+      "domain name system",
+      "a record",
+      "cname",
+      "nslookup",
+      "dig"
+    ],
+    "responses": [
+      "**DNS** translates domain names into IP addresses. Common record types: **A** (IPv4), **AAAA** (IPv6), **CNAME** (alias), **MX** (mail servers), and **TXT** (verification/SPF). Query records locally using `dig domain.com` or `nslookup domain.com`."
+    ]
+  },
+  {
+    "tag": "net_http_https",
+    "keywords": [
+      "http",
+      "https",
+      "tls",
+      "ssl",
+      "status codes",
+      "404",
+      "403",
+      "500",
+      "200 ok"
+    ],
+    "responses": [
+      "**HTTPS** wraps HTTP inside **TLS** encryption to protect confidentiality and integrity. Key HTTP status codes: **200** (OK), **301/302** (Redirect), **401** (Unauthorized), **403** (Forbidden), **404** (Not Found), and **500** (Internal Server Error)."
+    ]
+  },
+  {
+    "tag": "net_subnet_cidr",
+    "keywords": [
+      "subnet",
+      "cidr",
+      "ip address",
+      "private ip",
+      "localhost",
+      "127.0.0.1",
+      "gateway"
+    ],
+    "responses": [
+      "**CIDR** notation (e.g., `192.168.1.0/24`) defines network prefix length\u2014`/24` gives 256 addresses (254 usable hosts). Private IPv4 ranges are `10.0.0.0/8`, `172.16.0.0/12`, and `192.168.0.0/16`, while `127.0.0.1` is loopback (`localhost`)."
+    ]
+  },
+  {
+    "tag": "net_arp_dhcp",
+    "keywords": [
+      "arp",
+      "dhcp",
+      "mac address",
+      "ip assignment",
+      "arp spoofing"
+    ],
+    "responses": [
+      "**DHCP** automatically assigns IP addresses, subnet masks, gateways, and DNS servers via **DORA** (Discover, Offer, Request, Acknowledge). **ARP** resolves local IPv4 addresses to physical **MAC addresses** on the same LAN segment."
+    ]
+  },
+  {
+    "tag": "net_firewall_vpn",
+    "keywords": [
+      "firewall",
+      "ufw",
+      "iptables",
+      "vpn",
+      "wireguard",
+      "port forwarding"
+    ],
+    "responses": [
+      "A **firewall** filters inbound and outbound traffic by IP, port, and protocol (e.g., `sudo ufw allow 22/tcp`). A **VPN** (such as WireGuard or OpenVPN) builds an encrypted tunnel between your device and a remote gateway."
+    ]
+  }
+]
