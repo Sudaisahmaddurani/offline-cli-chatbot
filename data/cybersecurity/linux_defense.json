@@ -1,0 +1,114 @@
+[
+  {
+    "tag": "ldef_suid_sgid_auditing",
+    "keywords": [
+      "suid",
+      "sgid",
+      "suid binaries",
+      "setuid",
+      "find suid",
+      "privilege escalation"
+    ],
+    "responses": [
+      "**SUID** (`4000`) and **SGID** (`2000`) permissions execute a binary with the file owner's or group's privileges (often `root`). Audit all SUID/SGID files with `find / -perm /6000 -type f 2>/dev/null`, compare against expected system binaries, and strip unnecessary SUID bits using `chmod u-s <file>`."
+    ]
+  },
+  {
+    "tag": "ldef_linux_capabilities",
+    "keywords": [
+      "linux capabilities",
+      "getcap",
+      "setcap",
+      "cap_net_raw",
+      "cap_setuid",
+      "least privilege"
+    ],
+    "responses": [
+      "**Linux Capabilities** split monolithic `root` power into granular privileges (such as `cap_net_raw` for raw sockets or `cap_net_bind_service` for ports below 1024) so binaries avoid full SUID root. Audit file capabilities across the filesystem using `getcap -r / 2>/dev/null`."
+    ]
+  },
+  {
+    "tag": "ldef_cron_hardening",
+    "keywords": [
+      "cron hardening",
+      "crontab",
+      "cron.allow",
+      "cron.deny",
+      "scheduled tasks",
+      "writable cron"
+    ],
+    "responses": [
+      "Harden scheduled jobs by restricting access via `/etc/cron.allow` (denying unlisted users), locking permissions on `/etc/crontab` and `/etc/cron.*` to `root:root` (`600`/`700`), using full paths inside cron scripts, and checking for world-writable scripts invoked by root cron jobs."
+    ]
+  },
+  {
+    "tag": "ldef_auditd_monitoring",
+    "keywords": [
+      "auditd",
+      "auditctl",
+      "ausearch",
+      "aureport",
+      "linux audit",
+      "file integrity monitoring"
+    ],
+    "responses": [
+      "**auditd** records kernel-level security events in `/var/log/audit/audit.log`. Watch sensitive files with `auditctl -w /etc/passwd -p wa -k identity_watch` (`w` write, `a` attribute change) and query tagged events using `ausearch -k identity_watch` or summarize activity with `aureport`."
+    ]
+  },
+  {
+    "tag": "ldef_kernel_tripwires_fim",
+    "keywords": [
+      "kernel tripwire",
+      "honey token",
+      "inotify",
+      "fanotify",
+      "aide",
+      "hidden process",
+      "proc"
+    ],
+    "responses": [
+      "**Kernel Tripwires & Honey-Tokens** place decoy credentials or files monitored via `inotify`/`fanotify` or `auditd` rules so any read or tamper attempt immediately alerts defenders. Pair file integrity tools (**AIDE**) with `/proc` vs. syscall cross-checks (`ps` vs. `kill -0` PID sweeps) to spot hidden rootkit processes."
+    ]
+  },
+  {
+    "tag": "ldef_sysctl_kernel_hardening",
+    "keywords": [
+      "sysctl",
+      "aslr",
+      "randomize_va_space",
+      "ptrace_scope",
+      "dmesg_restrict",
+      "kernel hardening"
+    ],
+    "responses": [
+      "Harden kernel runtime defaults in `/etc/sysctl.d/99-hardening.conf`: keep full **ASLR** enabled (`kernel.randomize_va_space=2`), restrict unprivileged `ptrace` inspection (`kernel.yama.ptrace_scope=1`), hide kernel pointers (`kernel.kptr_restrict=2`), and restrict `dmesg` (`kernel.dmesg_restrict=1`)."
+    ]
+  },
+  {
+    "tag": "ldef_ssh_sudo_hardening",
+    "keywords": [
+      "sshd_config",
+      "sudoers",
+      "visudo",
+      "disable root login",
+      "passwordauthentication",
+      "fail2ban"
+    ],
+    "responses": [
+      "Lock down remote access in `/etc/ssh/sshd_config` with `PermitRootLogin no`, `PasswordAuthentication no` (key-only auth), and `AllowUsers <user>`. Always edit `/etc/sudoers` via `visudo`, avoid wildcard `NOPASSWD` rules, and pair SSH with **Fail2ban** or firewall rate-limiting."
+    ]
+  },
+  {
+    "tag": "ldef_systemd_sandboxing",
+    "keywords": [
+      "systemd hardening",
+      "protectsystem",
+      "privatetmp",
+      "nonewprivileges",
+      "service sandboxing"
+    ],
+    "responses": [
+      "Contain background daemons in **systemd** unit files using `NoNewPrivileges=yes`, `ProtectSystem=strict`, `ProtectHome=yes`, and `PrivateTmp=yes`—preventing a compromised service from escalating via SUID binaries or modifying system directories."
+    ]
+  }
+]
