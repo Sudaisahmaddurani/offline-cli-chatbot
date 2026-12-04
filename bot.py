@@ -401,7 +401,7 @@ def build_banner_panel(memory: dict, frame_idx: int = 0) -> Panel:
     meta.append(f" ({user_role})", style="cyan")
     meta.append(f"  ·  vault: {facts_count} notes", style="green")
 
-    cmds = Text("/help  /stats  /search  /code  /remember  /teach  /memory  /exit", style="dim")
+    cmds = Text("/help  /vibe  /stats  /search  /code  /remember  /teach  /memory  /exit", style="dim")
 
     left_col = Text.assemble(logo, "\n", meta, "\n", cmds)
     cat_art = Text(CAT_FRAMES[frame_idx % len(CAT_FRAMES)], style="grey42")
@@ -496,6 +496,41 @@ def stream_assistant_message(markdown_text: str, topic: str | None, stamp: str) 
     console.print(Align.left(final_panel))
     console.print(Rule(style="grey15"))
     console.print()
+
+
+VIBE_MODE = "spicy"
+
+SPICY_INTROS = [
+    "Alright, check this out — ",
+    "Easy one. ",
+    "Here is the real deal: ",
+    "Straight from the local vault: ",
+    "Boom — got you covered: ",
+]
+
+SPICY_OUTROS = [
+    "\n\n*Clean, offline, zero cloud drama.*",
+    "\n\n*Drop another question whenever you are ready.*",
+    "\n\n*Keep that terminal cooking.*",
+    "\n\n*No Wi-Fi needed for that one.*",
+]
+
+SPICY_FALLBACKS = [
+    "My offline scrolls are drawing a blank on that one. Teach me with `/teach topic | kw1, kw2 | reply` or try `/search <word>`.",
+    "Not in my local brain yet—and I refuse to hallucinate. Drop `/teach` to wire it into my `data/` vault.",
+    "Zero hits in the offline archive. Hit `/help` or teach me that answer so I never miss it twice.",
+]
+
+
+def apply_vibe(reply: str, seed_text: str) -> str:
+    if VIBE_MODE != "spicy" or not reply:
+        return reply
+    idx = sum(ord(c) for c in seed_text)
+    intro = SPICY_INTROS[idx % len(SPICY_INTROS)]
+    outro = SPICY_OUTROS[(idx // 3) % len(SPICY_OUTROS)]
+    if reply.startswith(("```", "#", "|", "- ")):
+        return f"{intro.strip()}\n\n{reply}{outro}"
+    return f"{intro}{reply}{outro}"
 
 
 def get_knowledge_stats() -> list[tuple[str, int, int]]:
@@ -712,6 +747,16 @@ def main() -> None:
                 )
             )
             console.print()
+            continue
+
+        if lower.startswith("/vibe"):
+            global VIBE_MODE
+            arg = user_input[len("/vibe"):].strip().lower()
+            if arg in {"spicy", "classic"}:
+                VIBE_MODE = arg
+            else:
+                VIBE_MODE = "classic" if VIBE_MODE == "spicy" else "spicy"
+            console.print(f"[bold cyan]Vibe switched to:[/bold cyan] [bold]{VIBE_MODE.upper()}[/bold]\n")
             continue
 
         if lower == "/stats":
