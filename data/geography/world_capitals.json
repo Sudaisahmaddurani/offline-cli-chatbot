@@ -1,0 +1,262 @@
+[
+  {
+    "tag": "cap_pakistan",
+    "keywords": [
+      "pakistan capital",
+      "islamabad",
+      "faisal mosque",
+      "pakistan monuments"
+    ],
+    "summary": "**Pakistan** — Capital: **Islamabad**. Notable landmarks: **Faisal Mosque** at the foot of the Margalla Hills, **Pakistan Monument**, and historic **Badshahi Mosque** in Lahore."
+  },
+  {
+    "tag": "cap_united_kingdom",
+    "keywords": [
+      "uk capital",
+      "united kingdom capital",
+      "london",
+      "big ben",
+      "buckingham palace",
+      "cardiff"
+    ],
+    "summary": "**United Kingdom** — Capital: **London** (with **Cardiff** as capital of Wales, **Edinburgh** of Scotland, and **Belfast** of Northern Ireland). Notable landmarks: **Big Ben (Elizabeth Tower)**, **Tower Bridge**, and **Buckingham Palace**."
+  },
+  {
+    "tag": "cap_france",
+    "keywords": [
+      "france capital",
+      "paris",
+      "eiffel tower",
+      "louvre"
+    ],
+    "summary": "**France** — Capital: **Paris**. Notable landmarks: the **Eiffel Tower**, the **Louvre Museum**, and **Notre-Dame Cathedral** along the River Seine."
+  },
+  {
+    "tag": "cap_germany",
+    "keywords": [
+      "germany capital",
+      "berlin",
+      "brandenburg gate",
+      "reichstag"
+    ],
+    "summary": "**Germany** — Capital: **Berlin**. Notable landmarks: the **Brandenburg Gate**, the **Reichstag Building**, and remaining sections of the **Berlin Wall**."
+  },
+  {
+    "tag": "cap_italy",
+    "keywords": [
+      "italy capital",
+      "rome",
+      "colosseum",
+      "pantheon"
+    ],
+    "summary": "**Italy** — Capital: **Rome**. Notable landmarks: the **Colosseum**, the **Pantheon**, and the **Trevi Fountain**."
+  },
+  {
+    "tag": "cap_spain",
+    "keywords": [
+      "spain capital",
+      "madrid",
+      "royal palace of madrid",
+      "prado museum"
+    ],
+    "summary": "**Spain** — Capital: **Madrid**. Notable landmarks: the **Royal Palace of Madrid**, **Plaza Mayor**, and the **Prado Museum**."
+  },
+  {
+    "tag": "cap_turkey",
+    "keywords": [
+      "turkey capital",
+      "turkiye capital",
+      "ankara",
+      "hagia sophia",
+      "anitkabir"
+    ],
+    "summary": "**Turkey (Türkiye)** — Capital: **Ankara** (often mistaken for Istanbul). Notable landmarks: **Anıtkabir** in Ankara, and **Hagia Sophia** and the **Blue Mosque** in Istanbul."
+  },
+  {
+    "tag": "cap_saudi_arabia",
+    "keywords": [
+      "saudi arabia capital",
+      "riyadh",
+      "kingdom centre",
+      "masmak fortress"
+    ],
+    "summary": "**Saudi Arabia** — Capital: **Riyadh**. Notable landmarks: **Masmak Fortress**, **Kingdom Centre Tower**, and the historic **Diriyah** district."
+  },
+  {
+    "tag": "cap_uae",
+    "keywords": [
+      "uae capital",
+      "united arab emirates capital",
+      "abu dhabi",
+      "sheikh zayed mosque",
+      "burj khalifa"
+    ],
+    "summary": "**United Arab Emirates** — Capital: **Abu Dhabi**. Notable landmarks: **Sheikh Zayed Grand Mosque** and **Louvre Abu Dhabi** (with **Burj Khalifa** in neighboring Dubai)."
+  },
+  {
+    "tag": "cap_egypt",
+    "keywords": [
+      "egypt capital",
+      "cairo",
+      "pyramids of giza",
+      "great sphinx"
+    ],
+    "summary": "**Egypt** — Capital: **Cairo**. Notable landmarks: the **Pyramids of Giza** and **Great Sphinx** on the Giza Plateau, plus the **Egyptian Museum**."
+  },
+  {
+    "tag": "cap_japan",
+    "keywords": [
+      "japan capital",
+      "tokyo",
+      "mount fuji",
+      "senso-ji",
+      "tokyo tower"
+    ],
+    "summary": "**Japan** — Capital: **Tokyo**. Notable landmarks: **Sensō-ji Temple** in Asakusa, **Tokyo Tower**, **Shibuya Crossing**, and **Mount Fuji** southwest of the city."
+  },
+  {
+    "tag": "cap_south_korea",
+    "keywords": [
+      "south korea capital",
+      "seoul",
+      "gyeongbokgung",
+      "n seoul tower"
+    ],
+    "summary": "**South Korea** — Capital: **Seoul**. Notable landmarks: **Gyeongbokgung Palace**, **N Seoul Tower** on Namsan Mountain, and **Bukchon Hanok Village**."
+  },
+  {
+    "tag": "cap_china",
+    "keywords": [
+      "china capital",
+      "beijing",
+      "forbidden city",
+      "great wall of china"
+    ],
+    "summary": "**China** — Capital: **Beijing**. Notable landmarks: the **Forbidden City**, **Temple of Heaven**, and the **Great Wall of China** (Badaling and Mutianyu sections)."
+  },
+  {
+    "tag": "cap_india",
+    "keywords": [
+      "india capital",
+      "new delhi",
+      "india gate",
+      "red fort",
+      "taj mahal"
+    ],
+    "summary": "**India** — Capital: **New Delhi**. Notable landmarks: **India Gate**, **Qutub Minar**, and the **Red Fort** in Delhi (with the **Taj Mahal** in Agra)."
+  },
+  {
+    "tag": "cap_thailand",
+    "keywords": [
+      "thailand capital",
+      "bangkok",
+      "grand palace bangkok",
+      "wat arun"
+    ],
+    "summary": "**Thailand** — Capital: **Bangkok**. Notable landmarks: the **Grand Palace**, **Wat Pho**, and **Wat Arun** along the Chao Phraya River."
+  },
+  {
+    "tag": "cap_indonesia",
+    "keywords": [
+      "indonesia capital",
+      "jakarta",
+      "nusantara",
+      "monas",
+      "borobudur"
+    ],
+    "summary": "**Indonesia** — Capital: **Jakarta** (with **Nusantara** under development in East Kalimantan as the planned new capital). Notable landmarks: **Monas (National Monument)** in Jakarta and **Borobudur** in Central Java."
+  },
+  {
+    "tag": "cap_russia",
+    "keywords": [
+      "russia capital",
+      "moscow",
+      "kremlin",
+      "red square",
+      "saint basils cathedral"
+    ],
+    "summary": "**Russia** — Capital: **Moscow**. Notable landmarks: **Red Square**, the **Moscow Kremlin**, and **Saint Basil's Cathedral**."
+  },
+  {
+    "tag": "cap_usa",
+    "keywords": [
+      "usa capital",
+      "united states capital",
+      "washington dc",
+      "lincoln memorial",
+      "capitol building"
+    ],
+    "summary": "**United States** — Capital: **Washington, D.C.** Notable landmarks: the **U.S. Capitol**, the **White House**, and the **Lincoln Memorial** on the National Mall."
+  },
+  {
+    "tag": "cap_canada",
+    "keywords": [
+      "canada capital",
+      "ottawa",
+      "parliament hill",
+      "rideau canal"
+    ],
+    "summary": "**Canada** — Capital: **Ottawa**. Notable landmarks: **Parliament Hill**, the **Rideau Canal**, and the **National Gallery of Canada**."
+  },
+  {
+    "tag": "cap_brazil",
+    "keywords": [
+      "brazil capital",
+      "brasilia",
+      "christ the redeemer",
+      "cathedral of brasilia"
+    ],
+    "summary": "**Brazil** — Capital: **Brasília** (purpose-built modernist capital). Notable landmarks: the **Cathedral of Brasília** and **National Congress** (with **Christ the Redeemer** in Rio de Janeiro)."
+  },
+  {
+    "tag": "cap_argentina",
+    "keywords": [
+      "argentina capital",
+      "buenos aires",
+      "obelisco",
+      "casa rosada"
+    ],
+    "summary": "**Argentina** — Capital: **Buenos Aires**. Notable landmarks: the **Obelisco**, **Casa Rosada**, and **Teatro Colón**."
+  },
+  {
+    "tag": "cap_australia",
+    "keywords": [
+      "australia capital",
+      "canberra",
+      "sydney opera house",
+      "australian parliament house"
+    ],
+    "summary": "**Australia** — Capital: **Canberra** (selected as a compromise between Sydney and Melbourne). Notable landmarks: **Australian Parliament House** and the **Australian War Memorial** (with the **Sydney Opera House** in Sydney)."
+  },
+  {
+    "tag": "cap_south_africa",
+    "keywords": [
+      "south africa capital",
+      "pretoria",
+      "cape town",
+      "bloemfontein",
+      "table mountain"
+    ],
+    "summary": "**South Africa** — Three capitals: **Pretoria** (executive), **Cape Town** (legislative), and **Bloemfontein** (judicial). Notable landmarks: **Union Buildings** in Pretoria and **Table Mountain** in Cape Town."
+  },
+  {
+    "tag": "cap_nigeria",
+    "keywords": [
+      "nigeria capital",
+      "abuja",
+      "aso rock",
+      "zuma rock"
+    ],
+    "summary": "**Nigeria** — Capital: **Abuja**. Notable landmarks: **Aso Rock**, the **Nigerian National Mosque**, and **Zuma Rock** just north of the city."
+  },
+  {
+    "tag": "cap_kenya",
+    "keywords": [
+      "kenya capital",
+      "nairobi",
+      "nairobi national park",
+      "kicc"
+    ],
+    "summary": "**Kenya** — Capital: **Nairobi**. Notable landmarks: **Nairobi National Park** (bordering the city skyline), the **Kenyatta International Convention Centre (KICC)**, and the **Karen Blixen Museum**."
+  }
+]
