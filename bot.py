@@ -7,8 +7,9 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any
 
+from rich.text import Text
 from textual.app import App, ComposeResult
-from textual.containers import Horizontal, Vertical, VerticalScroll
+from textual.containers import Container, Horizontal, Vertical, VerticalScroll
 from textual.widgets import Button, Footer, Input, Label, Markdown, Static
 
 APP_DIR = Path(__file__).resolve().parent
@@ -18,6 +19,26 @@ DEFAULT_USER_ROLE = "Explorer"
 DEFAULT_BOT_NAME = "DEVCHAT"
 
 VIBE_MODE = "spicy"
+
+LOGO_LINES = [
+    "██████╗  ███████╗ ██╗   ██╗  ██████╗ ██╗  ██╗  █████╗  ████████╗",
+    "██╔══██╗ ██╔════╝ ██║   ██║ ██╔════╝ ██║  ██║ ██╔══██╗ ╚══██╔══╝",
+    "██║  ██║ █████╗   ██║   ██║ ██║      ███████║ ███████║    ██║   ",
+    "██║  ██║ ██╔══╝   ╚██╗ ██╔╝ ██║      ██╔══██║ ██╔══██║    ██║   ",
+    "██████╔╝ ███████╗  ╚████╔╝  ╚██████╗ ██║  ██║ ██║  ██║    ██║   ",
+    "╚═════╝  ╚══════╝   ╚═══╝    ╚═════╝ ╚═╝  ╚═╝ ╚═╝  ╚═╝    ╚═╝   ",
+]
+
+PALETTE = [
+    "#38bdf8",
+    "#60a5fa",
+    "#a78bfa",
+    "#f472b6",
+    "#fb7185",
+    "#fbbf24",
+    "#34d399",
+    "#22d3ee",
+]
 
 SPICY_INTROS = [
     "Alright, check this out — ",
@@ -44,6 +65,24 @@ FALLBACK_RESPONSES = [
     "No matching entry found in the offline knowledge base. Use `/search <term>` or `/teach topic | kw1, kw2 | answer`.",
     "I do not have an offline answer for that yet. Try another keyword or add a JSON pack under `data/`.",
 ]
+
+
+def render_multicolor_logo(frame: int, reveal_ratio: float = 1.0) -> Text:
+    out = Text()
+    for r_idx, raw_line in enumerate(LOGO_LINES):
+        visible_chars = int(len(raw_line) * reveal_ratio)
+        for c_idx, ch in enumerate(raw_line):
+            if c_idx >= visible_chars:
+                out.append(" ")
+                continue
+            if ch == " ":
+                out.append(" ")
+                continue
+            color = PALETTE[(c_idx // 3 + r_idx + frame) % len(PALETTE)]
+            out.append(ch, style=f"bold {color}")
+        if r_idx < len(LOGO_LINES) - 1:
+            out.append("\n")
+    return out
 
 
 def load_json_list(path: Path) -> list[dict[str, Any]]:
@@ -203,6 +242,55 @@ class DevchatGUI(App[None]):
         color: #e2e8f0;
     }
 
+    #splash-screen {
+        width: 100%;
+        height: 100%;
+        background: #050811;
+        align: center middle;
+    }
+
+    #splash-card {
+        width: auto;
+        height: auto;
+        align: center middle;
+        padding: 2 4;
+    }
+
+    #splash-logo {
+        width: auto;
+        height: auto;
+        content-align: center middle;
+        margin-bottom: 2;
+    }
+
+    #splash-sub {
+        width: auto;
+        color: #94a3b8;
+        margin-bottom: 2;
+    }
+
+    #splash-bar {
+        width: 54;
+        color: #38bdf8;
+        text-style: bold;
+        margin-bottom: 2;
+    }
+
+    #skip-splash-btn {
+        width: auto;
+        min-width: 18;
+        height: 3;
+        background: #1e1b4b;
+        color: #e9d5ff;
+        border: solid #a855f7;
+        text-style: bold;
+    }
+
+    #skip-splash-btn:hover {
+        background: #312e81;
+        color: #ffffff;
+    }
+
     #app-header {
         height: 3;
         width: 100%;
@@ -359,12 +447,17 @@ class DevchatGUI(App[None]):
     #send-action:hover {
         background: #7dd3fc;
     }
+
+    .hidden {
+        display: none;
+    }
     """
 
     BINDINGS = [
         ("ctrl+q", "quit", "Quit"),
         ("ctrl+l", "clear_chat", "Clear"),
         ("ctrl+v", "toggle_vibe", "Vibe"),
+        ("enter", "skip_splash", "Enter App"),
     ]
 
     def __init__(self) -> None:
@@ -375,54 +468,107 @@ class DevchatGUI(App[None]):
         VIBE_MODE = saved_vibe if saved_vibe in {"spicy", "classic"} else "spicy"
         self.entries = load_all_knowledge()
         self._busy = False
+        self._splash_active = True
+        self._splash_task: asyncio.Task[None] | None = None
 
     def compose(self) -> ComposeResult:
-        with Horizontal(id="app-header"):
-            yield Label("◈ DEVCHAT", id="logo")
-            yield Label(f"VIBE: {VIBE_MODE.upper()}", id="pill-vibe", markup=False)
-            yield Label(self._header_text(), id="status-summary", markup=False)
-            yield Label("● READY", id="live-indicator", markup=False)
-
-        with Horizontal(id="body-split"):
-            with Vertical(id="left-panel"):
-                yield Label("VAULT TELEMETRY", classes="section-lbl")
-                yield Static(self._telemetry_text(), id="vault-telemetry", classes="panel-info", markup=False)
-                yield Label("SLASH COMMANDS", classes="section-lbl")
-                yield Static(
-                    "/help\n/stats\n/search <term>\n/vibe [spicy|classic]\n/remember <note>\n/teach t | k1,k2 | ans",
-                    classes="panel-info",
+        with Container(id="splash-screen"):
+            with Vertical(id="splash-card"):
+                yield Static(render_multicolor_logo(0, 0.25), id="splash-logo")
+                yield Label(
+                    f"OFFLINE KNOWLEDGE ENGINE  ·  {len(self.entries)} ENTRIES  ·  VIBE: {VIBE_MODE.upper()}",
+                    id="splash-sub",
                     markup=False,
                 )
-                yield Label("SHORTCUTS", classes="section-lbl")
-                yield Static(
-                    "Enter · Send message\nCtrl+V · Switch vibe\nCtrl+L · Clear feed\nCtrl+Q · Quit app",
-                    classes="panel-info",
-                    markup=False,
-                )
+                yield Label("░░░░░░░░░░░░░░░░░░░░░░░░  0%", id="splash-bar", markup=False)
+                yield Button("Enter DEVCHAT ↵", id="skip-splash-btn")
 
-            with Vertical(id="main-column"):
-                with VerticalScroll(id="messages-scroll"):
-                    yield MessageCard(
-                        DEFAULT_BOT_NAME,
-                        f"Smooth mode engaged. **{len(self.entries)}** offline entries ready. Type below, press **Enter**, or tap a quick action.",
-                        is_user=False,
-                    )
-                with Horizontal(id="quick-bar"):
-                    yield Button("/stats", id="chip-stats", classes="chip-btn")
-                    yield Button("/vibe", id="chip-vibe", classes="chip-btn")
-                    yield Button("/help", id="chip-help", classes="chip-btn")
-                    yield Button("Clear", id="chip-clear", classes="chip-btn")
-                with Horizontal(id="composer-row"):
-                    yield Input(
-                        placeholder="Type your message or /command here...",
-                        id="chat-input",
-                    )
-                    yield Button("Send ↵", id="send-action")
+        with Container(id="main-app", classes="hidden"):
+            with Horizontal(id="app-header"):
+                yield Label("◈ DEVCHAT", id="logo")
+                yield Label(f"VIBE: {VIBE_MODE.upper()}", id="pill-vibe", markup=False)
+                yield Label(self._header_text(), id="status-summary", markup=False)
+                yield Label("● READY", id="live-indicator", markup=False)
 
-        yield Footer()
+            with Horizontal(id="body-split"):
+                with Vertical(id="left-panel"):
+                    yield Label("VAULT TELEMETRY", classes="section-lbl")
+                    yield Static(self._telemetry_text(), id="vault-telemetry", classes="panel-info", markup=False)
+                    yield Label("SLASH COMMANDS", classes="section-lbl")
+                    yield Static(
+                        "/help\n/stats\n/search <term>\n/vibe [spicy|classic]\n/remember <note>\n/teach t | k1,k2 | ans",
+                        classes="panel-info",
+                        markup=False,
+                    )
+                    yield Label("SHORTCUTS", classes="section-lbl")
+                    yield Static(
+                        "Enter · Send message\nCtrl+V · Switch vibe\nCtrl+L · Clear feed\nCtrl+Q · Quit app",
+                        classes="panel-info",
+                        markup=False,
+                    )
+
+                with Vertical(id="main-column"):
+                    with VerticalScroll(id="messages-scroll"):
+                        yield MessageCard(
+                            DEFAULT_BOT_NAME,
+                            f"Starter sequence complete. **{len(self.entries)}** offline entries loaded. Type below, press **Enter**, or tap a quick action.",
+                            is_user=False,
+                        )
+                    with Horizontal(id="quick-bar"):
+                        yield Button("/stats", id="chip-stats", classes="chip-btn")
+                        yield Button("/vibe", id="chip-vibe", classes="chip-btn")
+                        yield Button("/help", id="chip-help", classes="chip-btn")
+                        yield Button("Clear", id="chip-clear", classes="chip-btn")
+                    with Horizontal(id="composer-row"):
+                        yield Input(
+                            placeholder="Type your message or /command here...",
+                            id="chat-input",
+                        )
+                        yield Button("Send ↵", id="send-action")
+
+            yield Footer()
 
     def on_mount(self) -> None:
+        self._splash_task = asyncio.create_task(self._run_splash_animation())
+
+    async def _run_splash_animation(self) -> None:
+        total_steps = 24
+        try:
+            for step in range(1, total_steps + 1):
+                if not self._splash_active:
+                    return
+                ratio = min(1.0, step / 12.0)
+                pct = int((step / total_steps) * 100)
+                filled = int((pct / 100) * 24)
+                bar = "█" * filled + "░" * (24 - filled)
+                self.query_one("#splash-logo", Static).update(render_multicolor_logo(step, ratio))
+                self.query_one("#splash-bar", Label).update(f"{bar}  {pct:3d}%")
+                await asyncio.sleep(0.085)
+
+            # Hold a brief colorful shimmer beat before opening the workspace
+            for shimmer in range(total_steps + 1, total_steps + 7):
+                if not self._splash_active:
+                    return
+                self.query_one("#splash-logo", Static).update(render_multicolor_logo(shimmer, 1.0))
+                await asyncio.sleep(0.08)
+
+            self._finish_splash()
+        except asyncio.CancelledError:
+            return
+
+    def _finish_splash(self) -> None:
+        if not self._splash_active:
+            return
+        self._splash_active = False
+        if self._splash_task and not self._splash_task.done():
+            self._splash_task.cancel()
+        self.query_one("#splash-screen", Container).add_class("hidden")
+        self.query_one("#main-app", Container).remove_class("hidden")
         self.query_one("#chat-input", Input).focus()
+
+    def action_skip_splash(self) -> None:
+        if self._splash_active:
+            self._finish_splash()
 
     def _header_text(self) -> str:
         handle = self.memory.get("handle", "Operator")
@@ -559,7 +705,9 @@ class DevchatGUI(App[None]):
 
     async def on_button_pressed(self, event: Button.Pressed) -> None:
         bid = event.button.id or ""
-        if bid == "send-action":
+        if bid == "skip-splash-btn":
+            self._finish_splash()
+        elif bid == "send-action":
             await self._send_prompt()
         elif bid == "chip-stats":
             await self._send_prompt("/stats")
