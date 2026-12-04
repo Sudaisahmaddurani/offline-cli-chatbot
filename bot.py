@@ -18,9 +18,10 @@ from code_gen import generate_code_snippet
 
 DEFAULT_USER_ROLE = "Developer"
 BASE_DIR = Path(__file__).resolve().parent
-KB_PATH = BASE_DIR / "knowledge.json"
-PEOPLE_PATH = BASE_DIR / "people.json"
-GEO_PATH = BASE_DIR / "geography.json"
+DATA_DIR = BASE_DIR / "data"
+KB_PATH = DATA_DIR / "core" / "general.json"
+PEOPLE_PATH = DATA_DIR / "people" / "famous_people.json"
+GEO_PATH = DATA_DIR / "geography" / "world_geography.json"
 MEMORY_PATH = BASE_DIR / "memory.json"
 console = Console(highlight=False)
 LAST_RESPONSES: dict[str, str] = {}
@@ -141,7 +142,18 @@ def load_json_list(path: Path) -> list[dict]:
 
 
 def load_knowledge(path: Path) -> list[dict]:
-    return load_json_list(path)
+    entries: list[dict] = []
+    if DATA_DIR.exists():
+        for json_file in sorted(DATA_DIR.rglob("*.json")):
+            if json_file.parent.name in {"people", "geography"}:
+                continue
+            for item in load_json_list(json_file):
+                if "responses" not in item:
+                    fallback_text = item.get("summary") or item.get("bio") or item.get("answer")
+                    if fallback_text:
+                        item = {**item, "responses": [fallback_text]}
+                entries.append(item)
+    return entries or load_json_list(path)
 
 
 def load_people(path: Path) -> list[dict]:
@@ -153,7 +165,7 @@ def load_geography(path: Path) -> list[dict]:
 
 
 def teach_knowledge(path: Path, tag: str, keywords: list[str], response: str) -> None:
-    entries = load_knowledge(path)
+    entries = load_json_list(path)
     clean_tag = re.sub(r"[^a-z0-9_-]+", "_", tag.strip().lower()).strip("_") or "custom"
     clean_kws = [k.strip().lower() for k in keywords if k.strip()]
     clean_resp = response.strip()

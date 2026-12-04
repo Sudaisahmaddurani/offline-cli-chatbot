@@ -1,0 +1,110 @@
+[
+  {
+    "tag": "geo_continents",
+    "keywords": [
+      "continents",
+      "seven continents",
+      "largest continent",
+      "smallest continent",
+      "asia",
+      "africa",
+      "europe",
+      "north america",
+      "south america",
+      "australia",
+      "antarctica"
+    ],
+    "summary": "Earth has **seven continents** (largest to smallest by land area): **Asia**, **Africa**, **North America**, **South America**, **Antarctica**, **Europe**, and **Australia (Oceania)**. **Asia** is both the largest (~44.6 million km\u00b2) and most populous continent, while **Antarctica** is the coldest and driest."
+  },
+  {
+    "tag": "geo_oceans",
+    "keywords": [
+      "oceans",
+      "five oceans",
+      "pacific ocean",
+      "atlantic ocean",
+      "indian ocean",
+      "southern ocean",
+      "arctic ocean",
+      "mariana trench"
+    ],
+    "summary": "Earth has **five oceans**: the **Pacific**, **Atlantic**, **Indian**, **Southern (Antarctic)**, and **Arctic** oceans. The **Pacific Ocean** is the largest and deepest, home to the **Mariana Trench** (Challenger Deep, ~10,925 m deep)."
+  },
+  {
+    "tag": "geo_pakistan",
+    "keywords": [
+      "pakistan",
+      "geography of pakistan",
+      "provinces of pakistan",
+      "khyber pakhtunkhwa",
+      "punjab",
+      "sindh",
+      "balochistan",
+      "gilgit baltistan",
+      "azad kashmir"
+    ],
+    "summary": "**Pakistan** spans ~881,913 km\u00b2 in South Asia, bordering **Iran**, **Afghanistan**, **China**, and **India**, with an Arabian Sea coastline in the south. Its terrain ranges from the Thar Desert and Indus Basin plains to the **Himalayas**, **Karakoram**, and **Hindu Kush** mountains in the north."
+  },
+  {
+    "tag": "geo_islamabad",
+    "keywords": [
+      "islamabad",
+      "capital of pakistan",
+      "margalla hills",
+      "potohar plateau"
+    ],
+    "summary": "**Islamabad** is the capital city of Pakistan, located on the **Potohar Plateau** at the southern foothills of the **Margalla Hills** (part of the lesser Himalayas), adjacent to Rawalpindi."
+  },
+  {
+    "tag": "geo_k2_karakoram",
+    "keywords": [
+      "k2",
+      "karakoram",
+      "mount everest",
+      "everest",
+      "himalayas",
+      "highest mountain",
+      "tallest mountain",
+      "nanga parbat"
+    ],
+    "summary": "**Mount Everest** (8,848.86 m) in the Himalayas is Earth's highest peak above sea level, while **K2** (8,611 m) in the **Karakoram** range on the Pakistan\u2013China border is the second-highest. Three of the world's highest ranges\u2014the **Himalayas**, **Karakoram**, and **Hindu Kush**\u2014meet in northern Pakistan."
+  },
+  {
+    "tag": "geo_rivers",
+    "keywords": [
+      "longest river",
+      "nile",
+      "amazon river",
+      "indus river",
+      "indus",
+      "yangtze",
+      "major rivers"
+    ],
+    "summary": "The **Nile River** (~6,650 km in northeastern Africa) and the **Amazon River** (~6,400\u20136,575 km in South America, largest by discharge volume) are the world's longest rivers. In South Asia, the **Indus River** (~3,180 km) rises near Lake Mansarovar in Tibet and flows south through Pakistan into the Arabian Sea."
+  },
+  {
+    "tag": "geo_deserts",
+    "keywords": [
+      "sahara",
+      "largest desert",
+      "desert",
+      "thar desert",
+      "gobi desert",
+      "antarctic desert"
+    ],
+    "summary": "By total area, **Antarctica** (~14.2 million km\u00b2) and the **Arctic** (~13.9 million km\u00b2) are the largest polar deserts, while the **Sahara** (~9.2 million km\u00b2 across North Africa) is the world's largest hot desert. Other major deserts include the **Arabian**, **Gobi**, **Kalahari**, and **Thar** deserts."
+  },
+  {
+    "tag": "geo_islands_lakes",
+    "keywords": [
+      "greenland",
+      "largest island",
+      "caspian sea",
+      "largest lake",
+      "lake superior",
+      "lake baikal",
+      "deepest lake"
+    ],
+    "summary": "**Greenland** (~2.16 million km\u00b2) is the world's largest island. The **Caspian Sea** (~371,000 km\u00b2) is the largest enclosed inland body of water, **Lake Superior** is the largest freshwater lake by surface area, and **Lake Baikal** in Siberia is the deepest (~1,642 m) and oldest freshwater lake."
+  }
+]

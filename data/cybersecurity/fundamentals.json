@@ -1,0 +1,53 @@
+[
+  {
+    "tag": "cyber_nmap",
+    "keywords": [
+      "nmap",
+      "port scan",
+      "service enumeration",
+      "syn scan"
+    ],
+    "responses": [
+      "**Nmap** discovers hosts and open ports on a network. Common flags: `-sV` (service version detection), `-sC` (default NSE scripts), `-p-` (all 65,535 TCP ports), and `-O` (OS fingerprinting). Always scan only systems you own or have written authorization to test."
+    ]
+  },
+  {
+    "tag": "cyber_cia_triad",
+    "keywords": [
+      "cia triad",
+      "confidentiality",
+      "integrity",
+      "availability"
+    ],
+    "responses": [
+      "The **CIA Triad** is the core model of information security: **Confidentiality** (only authorized parties read data), **Integrity** (data is not altered without authorization), and **Availability** (systems and data remain accessible when needed)."
+    ]
+  },
+  {
+    "tag": "cyber_osi_tcpip",
+    "keywords": [
+      "osi model",
+      "tcp ip",
+      "seven layers",
+      "network layers",
+      "handshake"
+    ],
+    "responses": [
+      "The **OSI Model** has 7 layers: **1. Physical**, **2. Data Link** (MAC/Ethernet), **3. Network** (IP/ICMP), **4. Transport** (TCP/UDP), **5. Session**, **6. Presentation**, and **7. Application** (HTTP, DNS, SSH). TCP establishes connections using the **3-way handshake**: `SYN` -> `SYN-ACK` -> `ACK`."
+    ]
+  },
+  {
+    "tag": "cyber_linux_perms",
+    "keywords": [
+      "chmod",
+      "chown",
+      "linux permissions",
+      "rwx",
+      "755",
+      "644"
+    ],
+    "responses": [
+      "Linux file permissions use **Read (4)**, **Write (2)**, and **Execute (1)** for **Owner**, **Group**, and **Others**. `chmod 755 file` gives `rwxr-xr-x` (standard for scripts/directories), while `chmod 644 file` gives `rw-r--r--` (standard for config/text files)."
+    ]
+  }
+]

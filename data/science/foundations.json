@@ -1,0 +1,28 @@
+[
+  {
+    "tag": "sci_light_speed",
+    "keywords": [
+      "speed of light",
+      "light year",
+      "relativity",
+      "photon"
+    ],
+    "responses": [
+      "Light travels in a vacuum at exactly **299,792,458 m/s** (~300,000 km/s). A **light-year** is the distance light travels in one Julian year\u2014about **9.46 trillion kilometers**."
+    ]
+  },
+  {
+    "tag": "sci_binary_hex",
+    "keywords": [
+      "binary",
+      "hexadecimal",
+      "byte",
+      "bits",
+      "base 16",
+      "base 2"
+    ],
+    "responses": [
+      "Computing represents data in **binary (base-2)** bits (`0` and `1`). **8 bits = 1 byte** (values `0\u2013255`), and **1 hexadecimal digit (base-16)** represents **4 bits** (a nibble), making hex a compact way to read memory addresses and hashes."
+    ]
+  }
+]

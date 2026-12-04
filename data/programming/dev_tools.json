@@ -1,0 +1,27 @@
+[
+  {
+    "tag": "prog_git_workflow",
+    "keywords": [
+      "git workflow",
+      "git branch",
+      "git stash",
+      "git reset",
+      "merge conflict"
+    ],
+    "responses": [
+      "Core **Git** recovery & branching commands: `git switch -c feature` creates and switches to a new branch, `git stash` temporarily shelves uncommitted edits, and `git log --oneline --graph --all` visualizes commit history."
+    ]
+  },
+  {
+    "tag": "prog_python_venv",
+    "keywords": [
+      "venv",
+      "virtual environment",
+      "pip install",
+      "requirements.txt"
+    ],
+    "responses": [
+      "Isolate Python dependencies per project with `python3 -m venv .venv`, activate via `source .venv/bin/activate`, freeze packages with `pip freeze > requirements.txt`, and restore with `pip install -r requirements.txt`."
+    ]
+  }
+]
