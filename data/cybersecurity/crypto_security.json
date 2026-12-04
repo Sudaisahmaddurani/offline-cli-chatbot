@@ -1,0 +1,114 @@
+[
+  {
+    "tag": "csec_asymmetric_ecc",
+    "keywords": [
+      "public key cryptography",
+      "private key",
+      "elliptic curve",
+      "secp256k1",
+      "ed25519",
+      "digital signature"
+    ],
+    "responses": [
+      "**Public-Key Cryptography** uses mathematically linked keypairs: a **private key** signs transactions, and a **public key** (or derived wallet address) lets anyone verify signatures without learning the private key. Blockchains rely on elliptic curves such as **secp256k1** (Bitcoin, Ethereum) and **Ed25519** (Solana)."
+    ]
+  },
+  {
+    "tag": "csec_cryptographic_hashing",
+    "keywords": [
+      "cryptographic hash",
+      "sha-256",
+      "keccak-256",
+      "avalanche effect",
+      "collision resistance",
+      "merkle tree"
+    ],
+    "responses": [
+      "**Cryptographic Hash Functions** (**SHA-256** in Bitcoin, **Keccak-256** in Ethereum) map arbitrary data to a fixed-size digest. They enforce **one-way preimage resistance**, **collision resistance**, and the **avalanche effect** (changing 1 bit alters ~50% of output bits), forming the backbone of block headers and **Merkle trees**."
+    ]
+  },
+  {
+    "tag": "csec_seed_phrases_hd_wallets",
+    "keywords": [
+      "seed phrase",
+      "mnemonic",
+      "bip39",
+      "bip32",
+      "bip44",
+      "hd wallet",
+      "derivation path"
+    ],
+    "responses": [
+      "**Hierarchical Deterministic (HD) Wallets** generate an entire tree of keypairs from a single 12- or 24-word **BIP-39 mnemonic seed phrase** using **BIP-32/BIP-44 derivation paths** (such as `m/44'/60'/0'/0/0` for EVM or `m/44'/501'/0'/0'` for Solana). Anyone with the seed phrase controls every derived account."
+    ]
+  },
+  {
+    "tag": "csec_hot_vs_cold_custody",
+    "keywords": [
+      "cold wallet",
+      "hardware wallet",
+      "hot wallet",
+      "multisig",
+      "self custody",
+      "air gapped"
+    ],
+    "responses": [
+      "**Hot wallets** (browser extensions, mobile apps) keep keys on internet-connected devices for convenience, while **cold/hardware wallets** isolate private keys inside a secure element chip and sign transactions offline. For high-value treasuries, **multisig** requires `M-of-N` independent keys to approve every transaction."
+    ]
+  },
+  {
+    "tag": "csec_token_approvals_drainers",
+    "keywords": [
+      "token approval",
+      "unlimited approval",
+      "wallet drainer",
+      "permit signature",
+      "revoke approval",
+      "blind signing"
+    ],
+    "responses": [
+      "**Unlimited ERC-20 approvals** (`approve(spender, MAX_UINT256)`) and off-chain **EIP-2612 Permit** signatures let a malicious contract drain approved tokens without further prompts. Mitigate risk by avoiding blind signing, setting exact spend caps, using burner wallets on unfamiliar dApps, and revoking stale allowances."
+    ]
+  },
+  {
+    "tag": "csec_reentrancy_access_control",
+    "keywords": [
+      "reentrancy",
+      "checks effects interactions",
+      "smart contract vulnerability",
+      "access control",
+      "integer overflow"
+    ],
+    "responses": [
+      "**Reentrancy** occurs when a smart contract makes an external call before updating its own internal balance, allowing the callee to recursively re-enter and withdraw funds repeatedly. Prevent it using the **Checks-Effects-Interactions** pattern, `ReentrancyGuard` mutexes, and strict role-based **access control**."
+    ]
+  },
+  {
+    "tag": "csec_flash_loans_oracle_manipulation",
+    "keywords": [
+      "flash loan",
+      "oracle manipulation",
+      "twap",
+      "chainlink",
+      "price oracle",
+      "front running",
+      "mev"
+    ],
+    "responses": [
+      "**Flash Loans** borrow uncollateralized liquidity within a single atomic transaction, frequently used to manipulate low-liquidity spot AMM pools into skewing naive price oracles. Secure protocols rely on decentralized **Chainlink** feeds or **Time-Weighted Average Prices (TWAP)** instead of single-block spot reserves."
+    ]
+  },
+  {
+    "tag": "csec_phishing_supply_chain",
+    "keywords": [
+      "crypto phishing",
+      "address poisoning",
+      "clipboard hijacker",
+      "fake extension",
+      "rpc spoofing"
+    ],
+    "responses": [
+      "Common operational threats include **address poisoning** (attackers send dust from a vanity address matching your first/last 4 characters so you copy it from history), **clipboard hijackers**, and malicious browser extensions. Always verify the full destination address on a hardware screen and bookmark official domains."
+    ]
+  }
+]
