@@ -1,0 +1,86 @@
+[
+  {
+    "tag": "soc_incident_lifecycle",
+    "keywords": [
+      "incident response",
+      "ir lifecycle",
+      "nist ir",
+      "containment",
+      "eradication",
+      "recovery"
+    ],
+    "responses": [
+      "Incident response follows **Preparation**, **Detection & Analysis**, **Containment**, **Eradication**, **Recovery**, and **Post-Incident Lessons Learned**. Isolate compromised hosts early without wiping volatile memory or logs before capturing forensic evidence."
+    ]
+  },
+  {
+    "tag": "soc_alert_triage_false_positives",
+    "keywords": [
+      "alert triage",
+      "false positive",
+      "true positive",
+      "siem",
+      "alert fatigue",
+      "ioc"
+    ],
+    "responses": [
+      "Triage SIEM alerts by validating asset criticality, source/destination reputation, user context, and process lineage. Tune noisy rules with tight exclusions only after confirming benign behavior so high-signal **true positives** do not drown in alert fatigue."
+    ]
+  },
+  {
+    "tag": "soc_log_correlation_auth",
+    "keywords": [
+      "log correlation",
+      "ssh brute force",
+      "auth.log",
+      "failed login",
+      "privilege escalation logs",
+      "event id"
+    ],
+    "responses": [
+      "Correlate authentication failures with subsequent successful logins, new user creation, `sudo` invocations, and outbound connections from the same source IP or host to spot real intrusions rather than isolated typos."
+    ]
+  },
+  {
+    "tag": "soc_edr_process_lineage",
+    "keywords": [
+      "edr",
+      "process lineage",
+      "parent process",
+      "lolbins",
+      "living off the land",
+      "powershell"
+    ],
+    "responses": [
+      "Inspect **parent-to-child process trees** to catch **Living-off-the-Land (LotL)** abuse—such as an office app or web server spawning `powershell`, `cmd`, `bash`, `curl`, or scripting interpreters with encoded commands or unusual network sockets."
+    ]
+  },
+  {
+    "tag": "soc_threat_hunting_hypothesis",
+    "keywords": [
+      "threat hunting",
+      "hypothesis",
+      "beaconing",
+      "c2",
+      "dns tunneling",
+      "exfiltration"
+    ],
+    "responses": [
+      "Start threat hunts from a concrete hypothesis (such as periodic C2 **beaconing**, anomalous DNS query lengths/volume, or large outbound transfers outside normal working hours), query historical telemetry, and pivot on confirmed indicators."
+    ]
+  },
+  {
+    "tag": "soc_phishing_email_analysis",
+    "keywords": [
+      "phishing analysis",
+      "email headers",
+      "spf",
+      "dkim",
+      "dmarc",
+      "malicious attachment"
+    ],
+    "responses": [
+      "Analyze suspicious emails by checking **SPF**, **DKIM**, and **DMARC** alignment, return-path vs. `From` display-name mismatches, lookalike domains, redirect chains on links, and macro/script payloads in attachments."
+    ]
+  }
+]

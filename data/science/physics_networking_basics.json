@@ -1,0 +1,83 @@
+[
+  {
+    "tag": "pnet_osi_model",
+    "keywords": [
+      "osi model",
+      "seven layers",
+      "layer 3",
+      "layer 4",
+      "layer 7",
+      "encapsulation"
+    ],
+    "responses": [
+      "The **7-layer OSI model** moves from **Physical (L1)** and **Data Link / MAC (L2)** to **Network / IP (L3)**, **Transport / TCP-UDP (L4)**, **Session (L5)**, **Presentation (L6)**, and **Application / HTTP-DNS (L7)** as data is encapsulated down the stack."
+    ]
+  },
+  {
+    "tag": "pnet_tcp_vs_udp",
+    "keywords": [
+      "tcp vs udp",
+      "three way handshake",
+      "syn ack",
+      "connectionless",
+      "packet loss"
+    ],
+    "responses": [
+      "**TCP** is connection-oriented (3-way `SYN` / `SYN-ACK` / `ACK` handshake) with ordering, acknowledgments, and retransmission for reliable streams. **UDP** is stateless and connectionless with lower overhead, favored for real-time audio/video, DNS, and low-latency gaming."
+    ]
+  },
+  {
+    "tag": "pnet_ip_subnetting_cidr",
+    "keywords": [
+      "subnetting",
+      "cidr",
+      "subnet mask",
+      "ip address",
+      "nat",
+      "private ip"
+    ],
+    "responses": [
+      "**CIDR** notation (such as `/24` = `255.255.255.0`, 256 addresses) splits IPv4 blocks into network and host bits. Private ranges (`10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`) route internally and use **NAT** to share public IP addresses."
+    ]
+  },
+  {
+    "tag": "pnet_latency_vs_bandwidth",
+    "keywords": [
+      "latency vs bandwidth",
+      "rtt",
+      "throughput",
+      "packet loss",
+      "jitter"
+    ],
+    "responses": [
+      "**Bandwidth** is maximum channel capacity (bits/sec), while **latency** (or round-trip time, **RTT**) is how long a packet takes to travel—limited by propagation speed, queuing, and processing. High bandwidth with high latency still feels sluggish on chatty request/response traffic."
+    ]
+  },
+  {
+    "tag": "pnet_ohms_law_power",
+    "keywords": [
+      "ohms law",
+      "voltage",
+      "current",
+      "resistance",
+      "watts",
+      "electrical power"
+    ],
+    "responses": [
+      "**Ohm's law** relates voltage ($V$), current ($I$), and resistance ($R$) via $V = IR$, and electrical power ($P$) is $P = VI = I^2R = V^2/R$. Increasing voltage or current raises heat dissipation in conductors and components."
+    ]
+  },
+  {
+    "tag": "pnet_waves_electromagnetic",
+    "keywords": [
+      "frequency",
+      "wavelength",
+      "electromagnetic spectrum",
+      "signal attenuation",
+      "interference"
+    ],
+    "responses": [
+      "For waves traveling at speed $c$, wavelength ($\\lambda$) and frequency ($f$) satisfy $c = \\lambda f$. Higher frequencies pack more data capacity but generally experience greater attenuation and obstacle absorption than lower frequencies."
+    ]
+  }
+]
