@@ -639,11 +639,15 @@ def onboard_user_if_needed(memory: dict) -> None:
 
 
 def main() -> None:
+    global VIBE_MODE
     global PEOPLE_CACHE, GEOGRAPHY_CACHE
     knowledge = load_knowledge(KB_PATH)
     PEOPLE_CACHE = load_people(PEOPLE_PATH)
     GEOGRAPHY_CACHE = load_geography(GEO_PATH)
     memory = load_memory(MEMORY_PATH)
+    saved_vibe = memory.get("vibe_mode")
+    if isinstance(saved_vibe, str) and saved_vibe.lower() in {"spicy", "classic"}:
+        VIBE_MODE = saved_vibe.lower()
     last_topic: str | None = None
     show_header(memory)
     onboard_user_if_needed(memory)
@@ -750,13 +754,14 @@ def main() -> None:
             continue
 
         if lower.startswith("/vibe"):
-            global VIBE_MODE
             arg = user_input[len("/vibe"):].strip().lower()
             if arg in {"spicy", "classic"}:
                 VIBE_MODE = arg
             else:
                 VIBE_MODE = "classic" if VIBE_MODE == "spicy" else "spicy"
-            console.print(f"[bold cyan]Vibe switched to:[/bold cyan] [bold]{VIBE_MODE.upper()}[/bold]\n")
+            memory["vibe_mode"] = VIBE_MODE
+            save_memory(MEMORY_PATH, memory)
+            console.print(f"[bold cyan]Vibe switched to:[/bold cyan] [bold]{VIBE_MODE.upper()}[/bold] [dim](saved to memory.json)[/dim]\n")
             continue
 
         if lower == "/stats":
