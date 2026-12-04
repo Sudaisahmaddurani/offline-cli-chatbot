@@ -498,6 +498,42 @@ def stream_assistant_message(markdown_text: str, topic: str | None, stamp: str) 
     console.print()
 
 
+def render_prompt_dock(handle: str, role: str, draft: str = "") -> None:
+    width = max(36, min(console.width - 8, 76))
+    body_text = draft if draft else f"Type your message as {handle}..."
+    body_style = "white" if draft else "dim italic"
+
+    prompt_line = Text()
+    prompt_line.append("› ", style="bold cyan")
+    prompt_line.append(body_text, style=body_style)
+
+    send_btn = Text(" [ Send ↵ ] ", style="bold black on cyan")
+
+    bar = Table.grid(expand=True)
+    bar.add_column(ratio=1)
+    bar.add_column(justify="right", width=13)
+    bar.add_row(prompt_line, send_btn)
+
+    panel = Panel(
+        bar,
+        title=f"{handle} · {role}",
+        title_align="center",
+        border_style="cyan",
+        padding=(0, 2),
+        width=width,
+    )
+    console.print(Align.center(panel))
+
+
+def read_centered_prompt(handle: str, role: str) -> str:
+    render_prompt_dock(handle, role)
+    pad = max(0, (console.width - 44) // 2)
+    prefix = Text(" " * pad)
+    prefix.append("Send (↵)", style="bold black on cyan")
+    prefix.append(" › ", style="bold cyan")
+    return console.input(prefix).strip()
+
+
 def onboard_user_if_needed(memory: dict) -> None:
     if get_user_handle(memory):
         return
@@ -507,10 +543,7 @@ def onboard_user_if_needed(memory: dict) -> None:
 
     while not get_user_handle(memory):
         try:
-            prompt = Text()
-            prompt.append("Guest", style="cyan")
-            prompt.append(" › ", style="bold white")
-            answer = console.input(prompt).strip()
+            answer = read_centered_prompt("Guest", DEFAULT_USER_ROLE)
         except (KeyboardInterrupt, EOFError):
             console.print("\n[dim]Session closed.[/dim]")
             sys.exit(0)
@@ -547,10 +580,7 @@ def main() -> None:
         user_handle = get_user_handle(memory) or "Guest"
         user_role = get_user_role(memory)
         try:
-            prompt = Text()
-            prompt.append(f"{user_handle} [{user_role}]", style="cyan")
-            prompt.append(" › ", style="bold white")
-            user_input = console.input(prompt).strip()
+            user_input = read_centered_prompt(user_handle, user_role)
         except (KeyboardInterrupt, EOFError):
             console.print("\n[dim]Session closed.[/dim]")
             sys.exit(0)
