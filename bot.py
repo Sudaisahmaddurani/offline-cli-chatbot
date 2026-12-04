@@ -401,7 +401,7 @@ def build_banner_panel(memory: dict, frame_idx: int = 0) -> Panel:
     meta.append(f" ({user_role})", style="cyan")
     meta.append(f"  ·  vault: {facts_count} notes", style="green")
 
-    cmds = Text("/help  /name  /code  /remember  /teach  /memory  /clear  /exit", style="dim")
+    cmds = Text("/help  /stats  /search  /code  /remember  /teach  /memory  /exit", style="dim")
 
     left_col = Text.assemble(logo, "\n", meta, "\n", cmds)
     cat_art = Text(CAT_FRAMES[frame_idx % len(CAT_FRAMES)], style="grey42")
@@ -496,6 +496,43 @@ def stream_assistant_message(markdown_text: str, topic: str | None, stamp: str) 
     console.print(Align.left(final_panel))
     console.print(Rule(style="grey15"))
     console.print()
+
+
+def get_knowledge_stats() -> list[tuple[str, int, int]]:
+    rows: list[tuple[str, int, int]] = []
+    if not DATA_DIR.exists():
+        return rows
+    for folder in sorted(d for d in DATA_DIR.iterdir() if d.is_dir()):
+        files = sorted(folder.glob("*.json"))
+        entry_count = sum(len(load_json_list(f)) for f in files)
+        rows.append((folder.name, len(files), entry_count))
+    return rows
+
+
+def search_all_knowledge(query: str) -> list[tuple[str, str, str]]:
+    q = query.strip().lower()
+    if not q:
+        return []
+    hits: list[tuple[str, str, str]] = []
+    if DATA_DIR.exists():
+        for json_file in sorted(DATA_DIR.rglob("*.json")):
+            category = json_file.parent.name
+            for item in load_json_list(json_file):
+                tag = str(item.get("tag", "entry"))
+                kws = ", ".join(str(k) for k in item.get("keywords", []))
+                body = (
+                    (item.get("responses") or [None])[0]
+                    or item.get("bio")
+                    or item.get("summary")
+                    or ""
+                )
+                haystack = f"{category} {tag} {kws} {body}".lower()
+                if q in haystack:
+                    preview = body.replace("\n", " ").strip()
+                    if len(preview) > 110:
+                        preview = preview[:107] + "..."
+                    hits.append((category, tag, preview))
+    return hits[:12]
 
 
 def render_prompt_dock(handle: str, role: str, draft: str = "") -> None:
@@ -677,6 +714,49 @@ def main() -> None:
             console.print()
             continue
 
+        if lower == "/stats":
+            stats_rows = get_knowledge_stats()
+            table = Table(title="DEVCHAT Offline Knowledge Stats", border_style="cyan")
+            table.add_column("Category", style="bold cyan")
+            table.add_column("JSON Packs", justify="right", style="white")
+            table.add_column("Entries", justify="right", style="bold green")
+            total_files = 0
+            total_entries = 0
+            for cat_name, f_count, e_count in stats_rows:
+                total_files += f_count
+                total_entries += e_count
+                table.add_row(cat_name, str(f_count), str(e_count))
+            table.add_section()
+            table.add_row("Total", str(total_files), str(total_entries), style="bold")
+            console.print(Align.left(table))
+            console.print()
+            continue
+
+        if lower.startswith("/search"):
+            term = user_input[len("/search"):].strip()
+            if not term:
+                console.print("[yellow]Usage: /search <keyword or topic>[/yellow]\n")
+                continue
+            matches = search_all_knowledge(term)
+            if not matches:
+                console.print(f"[dim]No matches found for [bold]{term}[/bold] across data/.[/dim]\n")
+                continue
+            lines = [f"- **[{cat}] `{tag}`** — {preview}" for cat, tag, preview in matches]
+            console.print(
+                Align.left(
+                    Panel(
+                        Markdown("\n".join(lines)),
+                        title=f"Search Results for '{term}' ({len(matches)})",
+                        title_align="left",
+                        border_style="cyan",
+                        padding=(0, 2),
+                        width=max(32, min(console.width - 6, 80)),
+                    )
+                )
+            )
+            console.print()
+            continue
+
         if lower == "/help":
             help_body = (
                 "- `/help` — Show available commands\n"
@@ -684,6 +764,8 @@ def main() -> None:
                 "- `/code <lang> [topic]` — Generate an offline code snippet\n"
                 "- `/remember <note>` — Seal a note inside **the Arcane Vault**\n"
                 "- `/teach <topic> | <kw1, kw2> | <reply>` — Add offline knowledge\n"
+                "- `/stats` — Show loaded JSON pack and entry counts\n"
+                "- `/search <term>` — Search across all offline knowledge packs\n"
                 "- `/memory` — Inspect records sealed in **the Arcane Vault**\n"
                 "- `/clear` — Clear screen and reset current topic\n"
                 "- `/exit` — Close the chat"
