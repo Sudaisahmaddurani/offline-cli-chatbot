@@ -140,6 +140,14 @@ def t(key: str, **kwargs: Any) -> str:
     return template.format(**kwargs) if kwargs else template
 
 
+RTL_LANGS = {"ur", "ps", "ar"}
+
+
+def is_rtl_lang(lang: str | None = None) -> bool:
+    code = (lang or UI_LANG).lower()
+    return code in RTL_LANGS
+
+
 LOGO_LINES = [
     "██████╗  ███████╗ ██╗   ██╗  ██████╗ ██╗  ██╗  █████╗  ████████╗",
     "██╔══██╗ ██╔════╝ ██║   ██║ ██╔════╝ ██║  ██║ ██╔══██╗ ╚══██╔══╝",
@@ -499,17 +507,40 @@ class DevchatGUI(App[None]):
     }
 
     .user-bubble {
-        background: #0f243e;
-        border-left: thick #38bdf8;
+        width: 82%;
+        align-horizontal: right;
+        background: #0f2942;
+        border: round #1d4ed8;
+        border-right: thick #38bdf8;
         padding: 1 2;
         margin-bottom: 1;
     }
 
     .bot-bubble {
-        background: #101827;
+        width: 86%;
+        align-horizontal: left;
+        background: #111827;
+        border: round #1f2937;
         border-left: thick #8b5cf6;
         padding: 1 2;
         margin-bottom: 1;
+    }
+
+    .rtl-mode .user-bubble {
+        align-horizontal: left;
+        border-right: round #1d4ed8;
+        border-left: thick #38bdf8;
+    }
+
+    .rtl-mode .bot-bubble {
+        align-horizontal: right;
+        border-left: round #1f2937;
+        border-right: thick #8b5cf6;
+    }
+
+    .rtl-mode #left-panel {
+        border-right: none;
+        border-left: solid #1e293b;
     }
 
     .user-sender {
@@ -740,6 +771,15 @@ class DevchatGUI(App[None]):
 
     def _apply_theme(self) -> None:
         pal = THEMES.get(UI_THEME, THEMES["cyber"])
+        rtl = is_rtl_lang(UI_LANG)
+        main_app = self.query_one("#main-app", Container)
+        body_split = self.query_one("#body-split", Horizontal)
+        if rtl:
+            main_app.add_class("rtl-mode")
+            body_split.styles.layout = "horizontal"
+        else:
+            main_app.remove_class("rtl-mode")
+            body_split.styles.layout = "horizontal"
         self.query_one("#logo", Label).styles.color = pal["accent"]
         self.query_one("#composer-row", Horizontal).styles.border = ("round", pal["accent"])
         btn = self.query_one("#send-action", Button)
