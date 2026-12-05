@@ -1,0 +1,70 @@
+[
+  {
+    "tag": "study_deep_work_blocks",
+    "keywords": [
+      "deep work",
+      "focus block",
+      "pomodoro",
+      "distractions",
+      "concentration",
+      "study routine"
+    ],
+    "responses": [
+      "Protect **60–90 minute focused blocks** with one clear deliverable per block and notifications silenced. Short scheduled breaks between blocks keep mental sharpness high without draining energy over long sessions."
+    ]
+  },
+  {
+    "tag": "study_spaced_repetition_recall",
+    "keywords": [
+      "spaced repetition",
+      "active recall",
+      "flashcards",
+      "forgetting curve",
+      "memorization",
+      "review"
+    ],
+    "responses": [
+      "Rereading passive notes feels productive but fades fast. Test yourself with **active recall**—closing your notes and explaining concepts or commands from memory—then revisit missed items at expanding intervals."
+    ]
+  },
+  {
+    "tag": "study_project_based_learning",
+    "keywords": [
+      "build in public",
+      "learning by building",
+      "side project",
+      "debugging mindset",
+      "practice"
+    ],
+    "responses": [
+      "Pairing theory with small hands-on builds cements concepts much faster than tutorials alone. Treat every bug or syntax error as a diagnostic clue: read the exact line number, isolate the smallest failing case, and verify the fix."
+    ]
+  },
+  {
+    "tag": "study_sleep_energy_consistency",
+    "keywords": [
+      "sleep schedule",
+      "consistency",
+      "energy",
+      "burnout",
+      "daily habit",
+      "routine"
+    ],
+    "responses": [
+      "Consistent sleep and wake times, steady meals, and regular movement anchor daily focus far better than sporadic all-nighters. Small daily habits compound reliably when tracked simply and kept realistic."
+    ]
+  },
+  {
+    "tag": "study_structured_notes",
+    "keywords": [
+      "note taking",
+      "markdown notes",
+      "zettelkasten",
+      "knowledge base",
+      "summarizing"
+    ],
+    "responses": [
+      "Write notes in your own words with concrete examples, commands, or trade-offs rather than copying walls of text verbatim. Tag topics clearly so you can retrieve them quickly during exam prep or project sprints."
+    ]
+  }
+]

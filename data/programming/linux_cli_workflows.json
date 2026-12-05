@@ -1,0 +1,74 @@
+[
+  {
+    "tag": "linux_permissions_chmod_chown",
+    "keywords": [
+      "chmod",
+      "chown",
+      "file permissions",
+      "rwx",
+      "umask",
+      "executable script"
+    ],
+    "responses": [
+      "Linux file permissions split into **owner**, **group**, and **others** across **read (`4`)**, **write (`2`)**, and **execute (`1`)**. Use `chmod +x script.sh` or `chmod 755 script.sh` for executable scripts, `chmod 600` for private keys, and `chown user:group path` to change ownership."
+    ]
+  },
+  {
+    "tag": "linux_text_search_pipes",
+    "keywords": [
+      "grep",
+      "find",
+      "rg",
+      "pipes",
+      "awk",
+      "sed",
+      "log search"
+    ],
+    "responses": [
+      "Chain small text filters with pipes (`|`) to slice logs and files fast: use `find . -name '*.json'` to locate files, `grep -rn 'pattern' .` to search text, `head`/`tail -n` to sample edges, and `sort | uniq -c` to count repeated lines."
+    ]
+  },
+  {
+    "tag": "linux_processes_ports_services",
+    "keywords": [
+      "ps",
+      "kill",
+      "systemd",
+      "systemctl",
+      "listening ports",
+      "ss",
+      "process management"
+    ],
+    "responses": [
+      "Inspect running processes with `ps aux` or `top`/`htop`, check listening sockets with `ss -tulnp`, manage background daemons with `systemctl status|restart <service>`, and send `SIGTERM` before `SIGKILL` when stopping hung processes."
+    ]
+  },
+  {
+    "tag": "linux_git_ssh_workflow",
+    "keywords": [
+      "git workflow",
+      "ssh key",
+      "git commit",
+      "git status",
+      "git diff",
+      "github ssh"
+    ],
+    "responses": [
+      "Keep commits small and focused: check `git status` and `git diff` before staging, test or compile code first, write a clear commit message, and verify SSH authentication with `ssh -T git@github.com`."
+    ]
+  },
+  {
+    "tag": "linux_disk_storage_checks",
+    "keywords": [
+      "df",
+      "du",
+      "disk space",
+      "storage full",
+      "inode",
+      "ncdu"
+    ],
+    "responses": [
+      "Check filesystem free space with `df -h` and pinpoint large directories with `du -sh * | sort -h` or `du -sh . 2>/dev/null`. Cleaning caches, old build artifacts, and large temporary logs usually frees space quickly."
+    ]
+  }
+]
