@@ -769,30 +769,34 @@ class DevchatGUI(App[None]):
         lbl.styles.color = "#fbbf24" if busy else "#34d399"
 
 
-    def _apply_theme(self) -> None:
+    def _apply_theme(self, target_card: MessageCard | None = None) -> None:
         pal = THEMES.get(UI_THEME, THEMES["cyber"])
         rtl = is_rtl_lang(UI_LANG)
         main_app = self.query_one("#main-app", Container)
-        body_split = self.query_one("#body-split", Horizontal)
         if rtl:
             main_app.add_class("rtl-mode")
-            body_split.styles.layout = "horizontal"
         else:
             main_app.remove_class("rtl-mode")
-            body_split.styles.layout = "horizontal"
+
         self.query_one("#logo", Label).styles.color = pal["accent"]
         self.query_one("#composer-row", Horizontal).styles.border = ("round", pal["accent"])
-        btn = self.query_one("#send-action", Button)
-        btn.styles.background = pal["accent"]
-        for card in self.query(".user-bubble"):
-            card.styles.background = pal["user_bg"]
-            card.styles.border_left = ("thick", pal["accent"])
-        for lbl in self.query(".user-sender"):
-            lbl.styles.color = pal["user_label"]
-        for card in self.query(".bot-bubble"):
-            card.styles.border_left = ("thick", pal["bot_accent"])
-        for lbl in self.query(".bot-sender"):
-            lbl.styles.color = pal["bot_label"]
+        self.query_one("#send-action", Button).styles.background = pal["accent"]
+
+        cards = [target_card] if target_card is not None else list(self.query(MessageCard))
+        for card in cards:
+            if card is None:
+                continue
+            if card.has_class("user-bubble"):
+                card.styles.background = pal["user_bg"]
+                card.styles.border_right = ("thick", pal["accent"]) if not rtl else ("round", "#1d4ed8")
+                card.styles.border_left = ("thick", pal["accent"]) if rtl else ("round", "#1d4ed8")
+                for lbl in card.query(".user-sender"):
+                    lbl.styles.color = pal["user_label"]
+            else:
+                card.styles.border_left = ("thick", pal["bot_accent"]) if not rtl else ("round", "#1f2937")
+                card.styles.border_right = ("thick", pal["bot_accent"]) if rtl else ("round", "#1f2937")
+                for lbl in card.query(".bot-sender"):
+                    lbl.styles.color = pal["bot_label"]
 
     def _refresh_hud(self) -> None:
         self.query_one("#logo", Label).update(t("brand"))
@@ -812,9 +816,10 @@ class DevchatGUI(App[None]):
         scroll = self.query_one("#messages-scroll", VerticalScroll)
         if not is_user:
             self._last_reply = text
-        await scroll.mount(MessageCard(sender, text, is_user=is_user))
-        self._apply_theme()
-        scroll.scroll_end(animate=True)
+        card = MessageCard(sender, text, is_user=is_user)
+        await scroll.mount(card)
+        self._apply_theme(target_card=card)
+        scroll.scroll_end(animate=False)
 
     async def _send_prompt(self, override_text: str | None = None) -> None:
         if self._busy:
@@ -834,7 +839,7 @@ class DevchatGUI(App[None]):
         await self._push_card(handle, raw, is_user=True)
 
         self._set_live_status(t("thinking"), busy=True)
-        await asyncio.sleep(0.06)
+        await asyncio.sleep(0.01)
         reply = await self._route_prompt(raw)
         await self._push_card(DEFAULT_BOT_NAME, reply, is_user=False)
         self._set_live_status(t("ready"), busy=False)
