@@ -60,22 +60,22 @@ THEMES: dict[str, dict[str, str]] = {
 
 UI_STRINGS: dict[str, dict[str, str]] = {
     "en": {
-        "brand": "◈ DEVCHAT",
-        "ready": "● READY",
-        "thinking": "◐ THINKING...",
-        "telemetry_title": "VAULT TELEMETRY",
-        "commands_title": "SLASH COMMANDS",
-        "shortcuts_title": "SHORTCUTS",
+        "brand": "⚡ DEVCHAT",
+        "ready": "🟢 READY",
+        "thinking": "⏳ THINKING...",
+        "telemetry_title": "📊 VAULT TELEMETRY",
+        "commands_title": "⌨️ SLASH COMMANDS",
+        "shortcuts_title": "🎛️ SHORTCUTS",
         "placeholder": "Type your message or /command here...",
-        "send": "Send ↵",
-        "skip_splash": "Enter DEVCHAT ↵",
-        "welcome": "Multi-language interface active (**{lang}**). **{count}** offline entries loaded. Type below, press **Enter**, or tap a quick action.",
-        "lang_switched": "Interface language switched to **{lang}** and saved to `memory.json`.",
+        "send": "🚀 Send ↵",
+        "skip_splash": "⚡ Enter DEVCHAT ↵",
+        "welcome": "🌐 Multi-language interface active (**{lang}**). 📚 **{count}** offline entries loaded. Type below, press **Enter**, or tap a quick action! ✨",
+        "lang_switched": "🌍 Interface language switched to **{lang}** and saved to `memory.json`! ✅",
         "lang_usage": "Usage: `/lang [en|ur|ps|ar]` (English, Urdu, Pashto, Arabic)",
-        "vibe_switched": "Vibe set to **{vibe}** and saved to `memory.json`.",
-        "no_matches": "No matches found for **`{term}`**.",
-        "no_notes": "No saved notes yet.",
-        "saved_note": "Saved note: *{note}*",
+        "vibe_switched": "🌶️ Vibe set to **{vibe}** and saved to `memory.json`! ✨",
+        "no_matches": "🔍 No matches found for **`{term}`**.",
+        "no_notes": "🗒️ No saved notes yet.",
+        "saved_note": "📌 Saved note: *{note}* ✅",
     },
     "ur": {
         "brand": "◈ ڈیو چیٹ (DEVCHAT)",
@@ -161,18 +161,18 @@ PALETTE = [
 ]
 
 SPICY_INTROS = [
-    "Alright, check this out — ",
-    "Easy one. ",
-    "Here is the real deal: ",
-    "Straight from the local vault: ",
-    "Boom — got you covered: ",
+    "🔥 Alright, check this out — ",
+    "⚡ Easy one. ",
+    "🎯 Here is the real deal: ",
+    "🗄️ Straight from the local vault: ",
+    "🚀 Boom — got you covered: ",
 ]
 
 SPICY_OUTROS = [
-    "\n\n*Clean, offline, zero cloud drama.*",
-    "\n\n*Drop another question whenever you are ready.*",
-    "\n\n*Keep that terminal cooking.*",
-    "\n\n*No Wi-Fi needed for that one.*",
+    "\n\n*🛡️ Clean, offline, zero cloud drama.*",
+    "\n\n*💬 Drop another question whenever you are ready.*",
+    "\n\n*👨‍💻 Keep that terminal cooking.*",
+    "\n\n*📡 No Wi-Fi needed for that one.*",
 ]
 
 SPICY_FALLBACKS = [
@@ -351,7 +351,7 @@ class MessageCard(Static):
 
     def compose(self) -> ComposeResult:
         yield Label(
-            f"● {self._sender}" if self.has_class("user-bubble") else f"✦ {self._sender}",
+            f"🧑‍💻 {self._sender}" if self.has_class("user-bubble") else f"🤖 {self._sender}",
             classes="user-sender" if self.has_class("user-bubble") else "bot-sender",
             markup=False,
         )
@@ -626,8 +626,8 @@ class DevchatGUI(App[None]):
         with Container(id="main-app", classes="hidden"):
             with Horizontal(id="app-header"):
                 yield Label(t("brand"), id="logo", markup=False)
-                yield Label(f"VIBE: {VIBE_MODE.upper()}", id="pill-vibe", markup=False)
-                yield Label(f"LANG: {UI_LANG.upper()}", id="pill-lang", markup=False)
+                yield Label(f"🔥 VIBE: {VIBE_MODE.upper()}", id="pill-vibe", markup=False)
+                yield Label(f"🌐 LANG: {UI_LANG.upper()}", id="pill-lang", markup=False)
                 yield Label(self._header_text(), id="status-summary", markup=False)
                 yield Label(t("ready"), id="live-indicator", markup=False)
 
@@ -656,14 +656,14 @@ class DevchatGUI(App[None]):
                             is_user=False,
                         )
                     with Horizontal(id="quick-bar"):
-                        yield Button("/stats", id="chip-stats", classes="chip-btn")
-                        yield Button("/vibe", id="chip-vibe", classes="chip-btn")
-                        yield Button("/lang", id="chip-lang", classes="chip-btn")
-                        yield Button("/theme", id="chip-theme", classes="chip-btn")
-                        yield Button("/random", id="chip-random", classes="chip-btn")
-                        yield Button("/help", id="chip-help", classes="chip-btn")
-                        yield Button("/export", id="chip-export", classes="chip-btn")
-                        yield Button("Clear", id="chip-clear", classes="chip-btn")
+                        yield Button("📊 /stats", id="chip-stats", classes="chip-btn")
+                        yield Button("🌶️ /vibe", id="chip-vibe", classes="chip-btn")
+                        yield Button("🌐 /lang", id="chip-lang", classes="chip-btn")
+                        yield Button("🎨 /theme", id="chip-theme", classes="chip-btn")
+                        yield Button("🎲 /random", id="chip-random", classes="chip-btn")
+                        yield Button("❓ /help", id="chip-help", classes="chip-btn")
+                        yield Button("💾 /export", id="chip-export", classes="chip-btn")
+                        yield Button("🧹 Clear", id="chip-clear", classes="chip-btn")
                     with Horizontal(id="composer-row"):
                         yield Input(
                             placeholder=t("placeholder"),
@@ -756,8 +756,8 @@ class DevchatGUI(App[None]):
 
     def _refresh_hud(self) -> None:
         self.query_one("#logo", Label).update(t("brand"))
-        self.query_one("#pill-vibe", Label).update(f"VIBE: {VIBE_MODE.upper()}")
-        self.query_one("#pill-lang", Label).update(f"LANG: {UI_LANG.upper()}")
+        self.query_one("#pill-vibe", Label).update(f"🔥 VIBE: {VIBE_MODE.upper()}")
+        self.query_one("#pill-lang", Label).update(f"🌐 LANG: {UI_LANG.upper()}")
         self.query_one("#status-summary", Label).update(self._header_text())
         self.query_one("#live-indicator", Label).update(t("thinking") if self._busy else t("ready"))
         self.query_one("#lbl-telemetry", Label).update(t("telemetry_title"))
@@ -934,7 +934,7 @@ class DevchatGUI(App[None]):
             self.memory["theme"] = UI_THEME
             save_memory(self.memory)
             self._refresh_hud()
-            return f"Theme switched to **{UI_THEME.upper()}** and saved to `memory.json`."
+            return f"🎨 Theme switched to **{UI_THEME.upper()}** and saved to `memory.json`! ✅"
 
         if lower.startswith("/name"):
             new_handle = raw[len("/name"):].strip()
@@ -943,12 +943,12 @@ class DevchatGUI(App[None]):
             self.memory["handle"] = new_handle
             save_memory(self.memory)
             self._refresh_hud()
-            return f"Display handle updated to **{new_handle}**."
+            return f"🏷️ Display handle updated to **{new_handle}**! ✅"
 
         if lower == "/reload":
             self.entries = load_all_knowledge()
             self._refresh_hud()
-            return f"Reloaded offline vault from `data/` — **{len(self.entries)}** entries active."
+            return f"🔄 Reloaded offline vault from `data/` — 📚 **{len(self.entries)}** entries active! ✅"
 
 
         if lower.startswith("/pin"):
@@ -957,11 +957,11 @@ class DevchatGUI(App[None]):
                 self.memory["pinned_goal"] = ""
                 save_memory(self.memory)
                 self._refresh_hud()
-                return "Cleared pinned goal from sidebar telemetry."
+                return "🧹 Cleared pinned goal from sidebar telemetry."
             self.memory["pinned_goal"] = goal
             save_memory(self.memory)
             self._refresh_hud()
-            return f"Pinned active goal: **{goal}**."
+            return f"📌 Pinned active goal: **{goal}**! 🎯"
 
         if lower == "/copy":
             if not self._last_reply:
@@ -970,7 +970,7 @@ class DevchatGUI(App[None]):
             export_dir.mkdir(parents=True, exist_ok=True)
             out_file = export_dir / "last_reply.md"
             out_file.write_text(self._last_reply.strip() + "\n", encoding="utf-8")
-            return "Saved latest reply to `exports/last_reply.md`."
+            return "📋 Saved latest reply to `exports/last_reply.md`! ✅"
 
         if lower == "/random":
             if not self.entries:
@@ -1022,7 +1022,7 @@ class DevchatGUI(App[None]):
                 md_lines.append(str(a))
                 md_lines.append("")
             out_file.write_text("\n".join(md_lines).strip() + "\n", encoding="utf-8")
-            return f"Exported session transcript to `exports/{out_file.name}`."
+            return "💾 Exported session transcript to `exports/" + out_file.name + "`! ✅"
 
         if lower == "/memory":
             notes = self.memory.get("notes", [])
@@ -1043,7 +1043,7 @@ class DevchatGUI(App[None]):
             items.append({"tag": tag, "keywords": kws or [tag], "responses": [ans]})
             target.write_text(json.dumps(items, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
             self.entries = load_all_knowledge()
-            return f"Learned **`{tag}`** (total entries: **{len(self.entries)}**)."
+            return f"🧠 Learned **`{tag}`** (total entries: 📚 **{len(self.entries)}**)! ✅"
 
         return apply_vibe(find_best_reply(raw, self.entries), raw)
 
