@@ -3,6 +3,8 @@ from __future__ import annotations
 import asyncio
 import json
 import random
+import shutil
+import subprocess
 from datetime import datetime
 from pathlib import Path
 from typing import Any
@@ -146,6 +148,60 @@ RTL_LANGS = {"ur", "ps", "ar"}
 def is_rtl_lang(lang: str | None = None) -> bool:
     code = (lang or UI_LANG).lower()
     return code in RTL_LANGS
+
+def speak_offline(message: str, lang: str = "en") -> tuple[bool, str]:
+    clean = " ".join(
+        line.lstrip("#*>-`• ").strip()
+        for line in message.splitlines()
+        if line.strip()
+    )
+    if not clean:
+        return False, "Nothing to speak."
+    clean = clean[:320]
+
+    voice_map = {
+        "en": "en",
+        "ur": "ur",
+        "ps": "ps",
+        "ar": "ar",
+    }
+    lang_code = voice_map.get(lang.lower(), "en")
+
+    if shutil.which("espeak-ng"):
+        try:
+            subprocess.Popen(
+                ["espeak-ng", "-v", lang_code, clean],
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+            )
+            return True, f"🔊 Spoke via `espeak-ng` (`{lang_code}`)."
+        except Exception as exc:
+            return False, f"⚠️ `espeak-ng` error: {exc}"
+
+    if shutil.which("espeak"):
+        try:
+            subprocess.Popen(
+                ["espeak", clean],
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+            )
+            return True, "🔊 Spoke via `espeak`."
+        except Exception as exc:
+            return False, f"⚠️ `espeak` error: {exc}"
+
+    if shutil.which("spd-say"):
+        try:
+            subprocess.Popen(
+                ["spd-say", clean],
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+            )
+            return True, "🔊 Spoke via `spd-say`."
+        except Exception as exc:
+            return False, f"⚠️ `spd-say` error: {exc}"
+
+    return False, "🔇 No offline TTS engine found (`espeak-ng`, `espeak`, or `spd-say`). Install with `sudo apt install espeak-ng`."
+
 
 
 LOGO_LINES = [
@@ -400,6 +456,7 @@ def load_memory() -> dict[str, Any]:
         "pinned_goal": "",
         "lang": "en",
         "theme": "cyber",
+        "voice_enabled": False,
     }
     if not MEMORY_PATH.exists():
         return default
@@ -716,6 +773,7 @@ class DevchatGUI(App[None]):
         UI_THEME = saved_theme if saved_theme in THEMES else "cyber"
         self._last_reply: str = ""
         self._anim_tick: int = 0
+        self.voice_enabled: bool = bool(self.memory.get("voice_enabled", False))
         self.entries = load_all_knowledge()
         self._busy = False
         self._splash_active = True
@@ -775,6 +833,7 @@ class DevchatGUI(App[None]):
                         yield Button("🌶️ /vibe", id="chip-vibe", classes="chip-btn")
                         yield Button("🌐 /lang", id="chip-lang", classes="chip-btn")
                         yield Button("🎨 /theme", id="chip-theme", classes="chip-btn")
+                        yield Button("🔊 /voice", id="chip-voice", classes="chip-btn")
                         yield Button("🎲 /random", id="chip-random", classes="chip-btn")
                         yield Button("❓ /help", id="chip-help", classes="chip-btn")
                         yield Button("💾 /export", id="chip-export", classes="chip-btn")
@@ -947,6 +1006,8 @@ class DevchatGUI(App[None]):
         self._set_live_status(t("thinking"), busy=True)
         await asyncio.sleep(0.01)
         reply = await self._route_prompt(raw)
+        if self.voice_enabled and not raw.lower().startswith("/voice"):
+            speak_offline(reply, UI_LANG)
         await self._push_card(DEFAULT_BOT_NAME, reply, is_user=False)
         self._set_live_status(t("ready"), busy=False)
 
@@ -1036,6 +1097,25 @@ class DevchatGUI(App[None]):
                 for h in matches[-8:]
             )
 
+
+
+        if lower.startswith("/voice"):
+            arg = raw[len("/voice"):].strip().lower()
+            if arg == "on":
+                self.voice_enabled = True
+            elif arg == "off":
+                self.voice_enabled = False
+            elif arg == "test":
+                ok, status_msg = speak_offline("DEVCHAT offline voice system online.", UI_LANG)
+                return status_msg
+            elif not arg:
+                self.voice_enabled = not self.voice_enabled
+            else:
+                return "Usage: `/voice [on|off|test]`"
+            self.memory["voice_enabled"] = self.voice_enabled
+            save_memory(self.memory)
+            state_label = "ON 🔊" if self.voice_enabled else "OFF 🔇"
+            return f"Offline voice output set to **{state_label}** and saved to `memory.json`."
 
         if lower == "/pulse":
             rows = get_knowledge_stats()
@@ -1232,6 +1312,8 @@ class DevchatGUI(App[None]):
             await self._send_prompt("/lang")
         elif bid == "chip-theme":
             await self._send_prompt("/theme")
+        elif bid == "chip-voice":
+            await self._send_prompt("/voice")
         elif bid == "chip-export":
             await self._send_prompt("/export")
         elif bid == "chip-random":
