@@ -19,6 +19,89 @@ DEFAULT_USER_ROLE = "Explorer"
 DEFAULT_BOT_NAME = "DEVCHAT"
 
 VIBE_MODE = "spicy"
+UI_LANG = "en"
+
+UI_STRINGS: dict[str, dict[str, str]] = {
+    "en": {
+        "brand": "◈ DEVCHAT",
+        "ready": "● READY",
+        "thinking": "◐ THINKING...",
+        "telemetry_title": "VAULT TELEMETRY",
+        "commands_title": "SLASH COMMANDS",
+        "shortcuts_title": "SHORTCUTS",
+        "placeholder": "Type your message or /command here...",
+        "send": "Send ↵",
+        "skip_splash": "Enter DEVCHAT ↵",
+        "welcome": "Multi-language interface active (**{lang}**). **{count}** offline entries loaded. Type below, press **Enter**, or tap a quick action.",
+        "lang_switched": "Interface language switched to **{lang}** and saved to `memory.json`.",
+        "lang_usage": "Usage: `/lang [en|ur|ps|ar]` (English, Urdu, Pashto, Arabic)",
+        "vibe_switched": "Vibe set to **{vibe}** and saved to `memory.json`.",
+        "no_matches": "No matches found for **`{term}`**.",
+        "no_notes": "No saved notes yet.",
+        "saved_note": "Saved note: *{note}*",
+    },
+    "ur": {
+        "brand": "◈ ڈیو چیٹ (DEVCHAT)",
+        "ready": "● تیار",
+        "thinking": "◐ سوچ رہا ہے...",
+        "telemetry_title": "والٹ شماریات",
+        "commands_title": "کمانڈز",
+        "shortcuts_title": "شارٹ کٹس",
+        "placeholder": "یہاں پیغام یا /کمانڈ لکھیں...",
+        "send": "بھیجیں ↵",
+        "skip_splash": "DEVCHAT میں جائیں ↵",
+        "welcome": "کثیر لسانی انٹرفیس فعال (**{lang}**). **{count}** آف لائن اندراجات موجود ہیں۔ نیچے لکھیں یا کوئیک بٹن دبائیں۔",
+        "lang_switched": "انٹرفیس کی زبان **{lang}** پر تبدیل اور `memory.json` میں محفوظ کر دی گئی۔",
+        "lang_usage": "استعمال: `/lang [en|ur|ps|ar]` (انگریزی، اردو، پشتو، عربی)",
+        "vibe_switched": "انداز **{vibe}** پر سیٹ اور `memory.json` میں محفوظ ہو گیا۔",
+        "no_matches": "**`{term}`** کے لیے کوئی نتیجہ نہیں ملا۔",
+        "no_notes": "ابھی کوئی نوٹ محفوظ نہیں ہے۔",
+        "saved_note": "نوٹ محفوظ ہو گیا: *{note}*",
+    },
+    "ps": {
+        "brand": "◈ ډیو چیټ (DEVCHAT)",
+        "ready": "● چمتو",
+        "thinking": "◐ فکر کوي...",
+        "telemetry_title": "د والټ مالومات",
+        "commands_title": "کمانډونه",
+        "shortcuts_title": "شارټ کټونه",
+        "placeholder": "دلته پیغام یا /کمانډ ولیکئ...",
+        "send": "ولېږئ ↵",
+        "skip_splash": "DEVCHAT ته ننوځئ ↵",
+        "welcome": "ګڼ ژبی انٹرفیس فعال شو (**{lang}**). **{count}** آفلاین لیکنې شته دي. لاندې ولیکئ یا تڼۍ کېکاږئ.",
+        "lang_switched": "د انٹرفیس ژبه **{lang}** ته بدله شوه او په `memory.json` کې خوندي شوه.",
+        "lang_usage": "کارونه: `/lang [en|ur|ps|ar]` (انګلیسي، اردو، پښتو، عربي)",
+        "vibe_switched": "سټایل **{vibe}** ته بدل شو او په `memory.json` کې خوندي شو.",
+        "no_matches": "د **`{term}`** لپاره هېڅ پایله ونه موندل شوه.",
+        "no_notes": "تر اوسه هېڅ یادښت خوندي شوی نه دی.",
+        "saved_note": "یادښت خوندي شو: *{note}*",
+    },
+    "ar": {
+        "brand": "◈ ديف شات (DEVCHAT)",
+        "ready": "● جاهز",
+        "thinking": "◐ جاري المعالجة...",
+        "telemetry_title": "إحصاءات المخزن",
+        "commands_title": "الأوامر",
+        "shortcuts_title": "الاختصارات",
+        "placeholder": "اكتب رسالتك أو /أمر هنا...",
+        "send": "إرسال ↵",
+        "skip_splash": "دخول DEVCHAT ↵",
+        "welcome": "تم تفعيل الواجهة متعددة اللغات (**{lang}**). تم تحميل **{count}** مدخلات دون اتصال.",
+        "lang_switched": "تم تغيير لغة الواجهة إلى **{lang}** وحفظها في `memory.json`.",
+        "lang_usage": "الاستخدام: `/lang [en|ur|ps|ar]` (الإنجليزية، الأردية، البشتو، العربية)",
+        "vibe_switched": "تم ضبط النمط على **{vibe}** وحفظه في `memory.json`.",
+        "no_matches": "لم يتم العثور على نتائج لـ **`{term}`**.",
+        "no_notes": "لا توجد ملاحظات محفوظة بعد.",
+        "saved_note": "تم حفظ الملاحظة: *{note}*",
+    },
+}
+
+
+def t(key: str, **kwargs: Any) -> str:
+    pack = UI_STRINGS.get(UI_LANG, UI_STRINGS["en"])
+    template = pack.get(key, UI_STRINGS["en"].get(key, key))
+    return template.format(**kwargs) if kwargs else template
+
 
 LOGO_LINES = [
     "██████╗  ███████╗ ██╗   ██╗  ██████╗ ██╗  ██╗  █████╗  ████████╗",
@@ -202,6 +285,7 @@ def load_memory() -> dict[str, Any]:
         "notes": [],
         "history": [],
         "vibe_mode": "spicy",
+        "lang": "en",
     }
     if not MEMORY_PATH.exists():
         return default
@@ -311,6 +395,15 @@ class DevchatGUI(App[None]):
         width: auto;
         background: #1e1b4b;
         color: #c4b5fd;
+        text-style: bold;
+        padding: 0 1;
+        margin-right: 1;
+    }
+
+    #pill-lang {
+        width: auto;
+        background: #083344;
+        color: #67e8f9;
         text-style: bold;
         padding: 0 1;
         margin-right: 2;
@@ -463,9 +556,11 @@ class DevchatGUI(App[None]):
     def __init__(self) -> None:
         super().__init__()
         self.memory = load_memory()
+        global VIBE_MODE, UI_LANG
         saved_vibe = str(self.memory.get("vibe_mode", "spicy")).lower()
-        global VIBE_MODE
         VIBE_MODE = saved_vibe if saved_vibe in {"spicy", "classic"} else "spicy"
+        saved_lang = str(self.memory.get("lang", "en")).lower()
+        UI_LANG = saved_lang if saved_lang in UI_STRINGS else "en"
         self.entries = load_all_knowledge()
         self._busy = False
         self._splash_active = True
@@ -476,31 +571,32 @@ class DevchatGUI(App[None]):
             with Vertical(id="splash-card"):
                 yield Static(render_multicolor_logo(0, 0.25), id="splash-logo")
                 yield Label(
-                    f"OFFLINE KNOWLEDGE ENGINE  ·  {len(self.entries)} ENTRIES  ·  VIBE: {VIBE_MODE.upper()}",
+                    f"OFFLINE KNOWLEDGE ENGINE  ·  {len(self.entries)} ENTRIES  ·  LANG: {UI_LANG.upper()}",
                     id="splash-sub",
                     markup=False,
                 )
                 yield Label("░░░░░░░░░░░░░░░░░░░░░░░░  0%", id="splash-bar", markup=False)
-                yield Button("Enter DEVCHAT ↵", id="skip-splash-btn")
+                yield Button(t("skip_splash"), id="skip-splash-btn")
 
         with Container(id="main-app", classes="hidden"):
             with Horizontal(id="app-header"):
-                yield Label("◈ DEVCHAT", id="logo")
+                yield Label(t("brand"), id="logo", markup=False)
                 yield Label(f"VIBE: {VIBE_MODE.upper()}", id="pill-vibe", markup=False)
+                yield Label(f"LANG: {UI_LANG.upper()}", id="pill-lang", markup=False)
                 yield Label(self._header_text(), id="status-summary", markup=False)
-                yield Label("● READY", id="live-indicator", markup=False)
+                yield Label(t("ready"), id="live-indicator", markup=False)
 
             with Horizontal(id="body-split"):
                 with Vertical(id="left-panel"):
-                    yield Label("VAULT TELEMETRY", classes="section-lbl")
+                    yield Label(t("telemetry_title"), id="lbl-telemetry", classes="section-lbl", markup=False)
                     yield Static(self._telemetry_text(), id="vault-telemetry", classes="panel-info", markup=False)
-                    yield Label("SLASH COMMANDS", classes="section-lbl")
+                    yield Label(t("commands_title"), id="lbl-commands", classes="section-lbl", markup=False)
                     yield Static(
-                        "/help\n/stats\n/search <term>\n/vibe [spicy|classic]\n/remember <note>\n/teach t | k1,k2 | ans",
+                        "/help\n/stats\n/search <term>\n/vibe [spicy|classic]\n/lang [en|ur|ps|ar]\n/remember <note>\n/teach t | k1,k2 | ans",
                         classes="panel-info",
                         markup=False,
                     )
-                    yield Label("SHORTCUTS", classes="section-lbl")
+                    yield Label(t("shortcuts_title"), id="lbl-shortcuts", classes="section-lbl", markup=False)
                     yield Static(
                         "Enter · Send message\nCtrl+V · Switch vibe\nCtrl+L · Clear feed\nCtrl+Q · Quit app",
                         classes="panel-info",
@@ -511,20 +607,21 @@ class DevchatGUI(App[None]):
                     with VerticalScroll(id="messages-scroll"):
                         yield MessageCard(
                             DEFAULT_BOT_NAME,
-                            f"Starter sequence complete. **{len(self.entries)}** offline entries loaded. Type below, press **Enter**, or tap a quick action.",
+                            t("welcome", lang=UI_LANG.upper(), count=len(self.entries)),
                             is_user=False,
                         )
                     with Horizontal(id="quick-bar"):
                         yield Button("/stats", id="chip-stats", classes="chip-btn")
                         yield Button("/vibe", id="chip-vibe", classes="chip-btn")
+                        yield Button("/lang", id="chip-lang", classes="chip-btn")
                         yield Button("/help", id="chip-help", classes="chip-btn")
                         yield Button("Clear", id="chip-clear", classes="chip-btn")
                     with Horizontal(id="composer-row"):
                         yield Input(
-                            placeholder="Type your message or /command here...",
+                            placeholder=t("placeholder"),
                             id="chat-input",
                         )
-                        yield Button("Send ↵", id="send-action")
+                        yield Button(t("send"), id="send-action")
 
             yield Footer()
 
@@ -545,7 +642,6 @@ class DevchatGUI(App[None]):
                 self.query_one("#splash-bar", Label).update(f"{bar}  {pct:3d}%")
                 await asyncio.sleep(0.085)
 
-            # Hold a brief colorful shimmer beat before opening the workspace
             for shimmer in range(total_steps + 1, total_steps + 7):
                 if not self._splash_active:
                     return
@@ -581,6 +677,7 @@ class DevchatGUI(App[None]):
             f"Categories : {packs}\n"
             f"Entries    : {len(self.entries)}\n"
             f"Saved Notes: {notes}\n"
+            f"Lang       : {UI_LANG.upper()}\n"
             f"Mode       : {VIBE_MODE.upper()}"
         )
 
@@ -591,9 +688,17 @@ class DevchatGUI(App[None]):
         lbl.styles.color = "#fbbf24" if busy else "#34d399"
 
     def _refresh_hud(self) -> None:
+        self.query_one("#logo", Label).update(t("brand"))
         self.query_one("#pill-vibe", Label).update(f"VIBE: {VIBE_MODE.upper()}")
+        self.query_one("#pill-lang", Label).update(f"LANG: {UI_LANG.upper()}")
         self.query_one("#status-summary", Label).update(self._header_text())
+        self.query_one("#live-indicator", Label).update(t("thinking") if self._busy else t("ready"))
+        self.query_one("#lbl-telemetry", Label).update(t("telemetry_title"))
+        self.query_one("#lbl-commands", Label).update(t("commands_title"))
+        self.query_one("#lbl-shortcuts", Label).update(t("shortcuts_title"))
         self.query_one("#vault-telemetry", Static).update(self._telemetry_text())
+        self.query_one("#chat-input", Input).placeholder = t("placeholder")
+        self.query_one("#send-action", Button).label = t("send")
 
     async def _push_card(self, sender: str, text: str, is_user: bool) -> None:
         scroll = self.query_one("#messages-scroll", VerticalScroll)
@@ -614,11 +719,11 @@ class DevchatGUI(App[None]):
         handle = str(self.memory.get("handle", "Operator"))
         await self._push_card(handle, raw, is_user=True)
 
-        self._set_live_status("◐ THINKING...", busy=True)
+        self._set_live_status(t("thinking"), busy=True)
         await asyncio.sleep(0.06)
         reply = await self._route_prompt(raw)
         await self._push_card(DEFAULT_BOT_NAME, reply, is_user=False)
-        self._set_live_status("● READY", busy=False)
+        self._set_live_status(t("ready"), busy=False)
 
         hist = list(self.memory.get("history", []))
         hist.append({"ts": datetime.now().isoformat(timespec="seconds"), "q": raw, "a": reply})
@@ -628,13 +733,13 @@ class DevchatGUI(App[None]):
         inp.focus()
 
     async def _route_prompt(self, raw: str) -> str:
-        global VIBE_MODE
+        global VIBE_MODE, UI_LANG
         lower = raw.lower()
 
         if lower == "/help":
             return (
                 "**Commands:** `/stats`, `/search <term>`, `/vibe [spicy|classic]`, "
-                "`/remember <note>`, `/memory`, `/teach tag | kw1, kw2 | reply`"
+                "`/lang [en|ur|ps|ar]`, `/remember <note>`, `/memory`, `/teach tag | kw1, kw2 | reply`"
             )
 
         if lower == "/stats":
@@ -656,15 +761,29 @@ class DevchatGUI(App[None]):
                 return "Usage: `/search <keyword>`"
             hits = search_all_knowledge(term)
             if not hits:
-                return f"No matches found for **`{term}`**."
+                return t("no_matches", term=term)
             return "\n".join(f"- **[{cat}] `{tag}`** — {prev}" for cat, tag, prev in hits)
+
+        if lower.startswith("/lang"):
+            arg = raw[len("/lang"):].strip().lower()
+            if arg in UI_STRINGS:
+                UI_LANG = arg
+            elif not arg:
+                order = ["en", "ur", "ps", "ar"]
+                UI_LANG = order[(order.index(UI_LANG) + 1) % len(order)] if UI_LANG in order else "en"
+            else:
+                return t("lang_usage")
+            self.memory["lang"] = UI_LANG
+            save_memory(self.memory)
+            self._refresh_hud()
+            return t("lang_switched", lang=UI_LANG.upper())
 
         if lower.startswith("/vibe"):
             arg = raw[len("/vibe"):].strip().lower()
             VIBE_MODE = arg if arg in {"spicy", "classic"} else ("classic" if VIBE_MODE == "spicy" else "spicy")
             self.memory["vibe_mode"] = VIBE_MODE
             save_memory(self.memory)
-            return f"Vibe set to **{VIBE_MODE.upper()}** and saved to `memory.json`."
+            return t("vibe_switched", vibe=VIBE_MODE.upper())
 
         if lower.startswith("/remember "):
             note = raw[len("/remember "):].strip()
@@ -673,13 +792,13 @@ class DevchatGUI(App[None]):
                 notes.append(note)
                 self.memory["notes"] = notes
                 save_memory(self.memory)
-                return f"Saved note: *{note}*"
+                return t("saved_note", note=note)
             return "Usage: `/remember <note>`"
 
         if lower == "/memory":
             notes = self.memory.get("notes", [])
             if not notes:
-                return "No saved notes yet."
+                return t("no_notes")
             return "**Saved Notes:**\n" + "\n".join(f"- {n}" for n in notes[-10:])
 
         if lower.startswith("/teach "):
@@ -713,6 +832,8 @@ class DevchatGUI(App[None]):
             await self._send_prompt("/stats")
         elif bid == "chip-vibe":
             await self._send_prompt("/vibe")
+        elif bid == "chip-lang":
+            await self._send_prompt("/lang")
         elif bid == "chip-help":
             await self._send_prompt("/help")
         elif bid == "chip-clear":
