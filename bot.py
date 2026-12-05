@@ -21,6 +21,42 @@ DEFAULT_BOT_NAME = "DEVCHAT"
 
 VIBE_MODE = "spicy"
 UI_LANG = "en"
+UI_THEME = "cyber"
+
+THEMES: dict[str, dict[str, str]] = {
+    "cyber": {
+        "accent": "#38bdf8",
+        "accent_hover": "#7dd3fc",
+        "bot_accent": "#8b5cf6",
+        "user_bg": "#0f243e",
+        "user_label": "#7dd3fc",
+        "bot_label": "#c4b5fd",
+    },
+    "emerald": {
+        "accent": "#34d399",
+        "accent_hover": "#6ee7b7",
+        "bot_accent": "#10b981",
+        "user_bg": "#062c22",
+        "user_label": "#6ee7b7",
+        "bot_label": "#a7f3d0",
+    },
+    "amber": {
+        "accent": "#fbbf24",
+        "accent_hover": "#fcd34d",
+        "bot_accent": "#f97316",
+        "user_bg": "#2b1d07",
+        "user_label": "#fde68a",
+        "bot_label": "#fed7aa",
+    },
+    "rose": {
+        "accent": "#fb7185",
+        "accent_hover": "#fda4af",
+        "bot_accent": "#e879f9",
+        "user_bg": "#2d0b18",
+        "user_label": "#fecdd3",
+        "bot_label": "#f5d0fe",
+    },
+}
 
 UI_STRINGS: dict[str, dict[str, str]] = {
     "en": {
@@ -287,6 +323,7 @@ def load_memory() -> dict[str, Any]:
         "history": [],
         "vibe_mode": "spicy",
         "lang": "en",
+        "theme": "cyber",
     }
     if not MEMORY_PATH.exists():
         return default
@@ -562,6 +599,9 @@ class DevchatGUI(App[None]):
         VIBE_MODE = saved_vibe if saved_vibe in {"spicy", "classic"} else "spicy"
         saved_lang = str(self.memory.get("lang", "en")).lower()
         UI_LANG = saved_lang if saved_lang in UI_STRINGS else "en"
+        global UI_THEME
+        saved_theme = str(self.memory.get("theme", "cyber")).lower()
+        UI_THEME = saved_theme if saved_theme in THEMES else "cyber"
         self.entries = load_all_knowledge()
         self._busy = False
         self._splash_active = True
@@ -617,6 +657,7 @@ class DevchatGUI(App[None]):
                         yield Button("/stats", id="chip-stats", classes="chip-btn")
                         yield Button("/vibe", id="chip-vibe", classes="chip-btn")
                         yield Button("/lang", id="chip-lang", classes="chip-btn")
+                        yield Button("/theme", id="chip-theme", classes="chip-btn")
                         yield Button("/help", id="chip-help", classes="chip-btn")
                         yield Button("/export", id="chip-export", classes="chip-btn")
                         yield Button("Clear", id="chip-clear", classes="chip-btn")
@@ -664,6 +705,7 @@ class DevchatGUI(App[None]):
             self._splash_task.cancel()
         self.query_one("#splash-screen", Container).add_class("hidden")
         self.query_one("#main-app", Container).remove_class("hidden")
+        self._apply_theme()
         self.query_one("#chat-input", Input).focus()
 
     def action_skip_splash(self) -> None:
@@ -691,6 +733,23 @@ class DevchatGUI(App[None]):
         lbl.update(text)
         lbl.styles.color = "#fbbf24" if busy else "#34d399"
 
+
+    def _apply_theme(self) -> None:
+        pal = THEMES.get(UI_THEME, THEMES["cyber"])
+        self.query_one("#logo", Label).styles.color = pal["accent"]
+        self.query_one("#composer-row", Horizontal).styles.border = ("round", pal["accent"])
+        btn = self.query_one("#send-action", Button)
+        btn.styles.background = pal["accent"]
+        for card in self.query(".user-bubble"):
+            card.styles.background = pal["user_bg"]
+            card.styles.border_left = ("thick", pal["accent"])
+        for lbl in self.query(".user-sender"):
+            lbl.styles.color = pal["user_label"]
+        for card in self.query(".bot-bubble"):
+            card.styles.border_left = ("thick", pal["bot_accent"])
+        for lbl in self.query(".bot-sender"):
+            lbl.styles.color = pal["bot_label"]
+
     def _refresh_hud(self) -> None:
         self.query_one("#logo", Label).update(t("brand"))
         self.query_one("#pill-vibe", Label).update(f"VIBE: {VIBE_MODE.upper()}")
@@ -703,10 +762,12 @@ class DevchatGUI(App[None]):
         self.query_one("#vault-telemetry", Static).update(self._telemetry_text())
         self.query_one("#chat-input", Input).placeholder = t("placeholder")
         self.query_one("#send-action", Button).label = t("send")
+        self._apply_theme()
 
     async def _push_card(self, sender: str, text: str, is_user: bool) -> None:
         scroll = self.query_one("#messages-scroll", VerticalScroll)
         await scroll.mount(MessageCard(sender, text, is_user=is_user))
+        self._apply_theme()
         scroll.scroll_end(animate=True)
 
     async def _send_prompt(self, override_text: str | None = None) -> None:
@@ -785,6 +846,35 @@ class DevchatGUI(App[None]):
             self._refresh_hud()
             return t("lang_switched", lang=UI_LANG.upper())
 
+
+        if lower.startswith("/theme"):
+            arg = raw[len("/theme"):].strip().lower()
+            if arg in THEMES:
+                UI_THEME = arg
+            elif not arg:
+                order = list(THEMES.keys())
+                UI_THEME = order[(order.index(UI_THEME) + 1) % len(order)] if UI_THEME in order else "cyber"
+            else:
+                return "Usage: `/theme [cyber|emerald|amber|rose]`"
+            self.memory["theme"] = UI_THEME
+            save_memory(self.memory)
+            self._refresh_hud()
+            return f"Theme switched to **{UI_THEME.upper()}** and saved to `memory.json`."
+
+        if lower.startswith("/name"):
+            new_handle = raw[len("/name"):].strip()
+            if not new_handle:
+                return f"Current handle: **{self.memory.get('handle', 'Operator')}**. Usage: `/name <your_name>`"
+            self.memory["handle"] = new_handle
+            save_memory(self.memory)
+            self._refresh_hud()
+            return f"Display handle updated to **{new_handle}**."
+
+        if lower == "/reload":
+            self.entries = load_all_knowledge()
+            self._refresh_hud()
+            return f"Reloaded offline vault from `data/` — **{len(self.entries)}** entries active."
+
         if lower.startswith("/vibe"):
             arg = raw[len("/vibe"):].strip().lower()
             VIBE_MODE = arg if arg in {"spicy", "classic"} else ("classic" if VIBE_MODE == "spicy" else "spicy")
@@ -862,6 +952,8 @@ class DevchatGUI(App[None]):
             await self._send_prompt("/vibe")
         elif bid == "chip-lang":
             await self._send_prompt("/lang")
+        elif bid == "chip-theme":
+            await self._send_prompt("/theme")
         elif bid == "chip-export":
             await self._send_prompt("/export")
         elif bid == "chip-help":
