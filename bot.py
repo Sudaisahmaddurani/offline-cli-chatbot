@@ -223,6 +223,25 @@ SHADED_ANIMAL_FRAMES: list[list[str]] = [
 SPINNER_GLYPHS = ["⠋", "⠙", "⠹", "⠸", "⠼", "⠴", "⠦", "⠧", "⠇", "⠏"]
 
 
+
+WAVE_CHARS = ["▁", "▂", "▃", "▄", "▅", "▆", "▇", "█"]
+
+
+def render_signal_wave(frame: int, busy: bool = False) -> Text:
+    pal = THEMES.get(UI_THEME, THEMES["cyber"])
+    accent = "#fbbf24" if busy else pal["accent"]
+    out = Text()
+    cols = 20
+    for c in range(cols):
+        idx = (c * 2 + frame) % len(WAVE_CHARS)
+        if busy:
+            idx = (c * 3 + frame * 2) % len(WAVE_CHARS)
+        glyph = WAVE_CHARS[idx]
+        color = accent if idx >= 5 else "#64748b"
+        out.append(glyph, style=f"bold {color}")
+    return out
+
+
 def render_shaded_animal(frame: int, busy: bool = False) -> Text:
     grid = SHADED_ANIMAL_FRAMES[frame % len(SHADED_ANIMAL_FRAMES)]
     palette = THEMES.get(UI_THEME, THEMES["cyber"])
@@ -730,6 +749,7 @@ class DevchatGUI(App[None]):
                     yield Static(self._telemetry_text(), id="vault-telemetry", classes="panel-info", markup=False)
                     yield Static(render_shaded_animal(0, False), id="animal-box", markup=False)
                     yield Static("", id="loader-bar", markup=False)
+                    yield Static(render_signal_wave(0, False), id="wave-box", markup=False)
                     yield Label(t("commands_title"), id="lbl-commands", classes="section-lbl", markup=False)
                     yield Static(
                         "/help\n/stats\n/search <term>\n/vibe [spicy|classic]\n/lang [en|ur|ps|ar]\n/remember <note>\n/teach t | k1,k2 | ans",
@@ -831,6 +851,9 @@ class DevchatGUI(App[None]):
     def _tick_live_widgets(self) -> None:
         self._anim_tick += 1
         try:
+            self.query_one("#wave-box", Static).update(
+                render_signal_wave(self._anim_tick, self._busy)
+            )
             self.query_one("#animal-box", Static).update(
                 render_shaded_animal(self._anim_tick, self._busy)
             )
@@ -1011,6 +1034,22 @@ class DevchatGUI(App[None]):
             return f"**History Matches for `{term}`:**\n" + "\n".join(
                 f"- `[{h.get('ts', '')}]` **{h.get('q', '')}** → {str(h.get('a', '')).splitlines()[0][:85]}"
                 for h in matches[-8:]
+            )
+
+
+        if lower == "/pulse":
+            rows = get_knowledge_stats()
+            top_cats = ", ".join(f"`{c}` ({e})" for c, _, e in rows[:4]) or "none"
+            turns = len(self.memory.get("history", []))
+            notes = len(self.memory.get("notes", []))
+            goal = self.memory.get("pinned_goal") or "none"
+            return (
+                "### ⚡ DEVCHAT System Pulse\n"
+                f"- **Handle:** `{self.memory.get('handle', 'Operator')}`\n"
+                f"- **Language / Theme / Vibe:** `{UI_LANG.upper()}` · `{UI_THEME.upper()}` · `{VIBE_MODE.upper()}`\n"
+                f"- **Vault Entries:** **{len(self.entries)}** across {top_cats}\n"
+                f"- **Session Turns / Notes:** **{turns}** turns · **{notes}** notes\n"
+                f"- **Pinned Goal:** `{goal}`"
             )
 
         if lower == "/stats":
