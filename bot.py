@@ -8,6 +8,7 @@ from pathlib import Path
 from typing import Any
 
 from rich.text import Text
+from textual import events
 from textual.app import App, ComposeResult
 from textual.containers import Container, Horizontal, Vertical, VerticalScroll
 from textual.widgets import Button, Footer, Input, Label, Markdown, Static
@@ -565,6 +566,8 @@ class DevchatGUI(App[None]):
         self._busy = False
         self._splash_active = True
         self._splash_task: asyncio.Task[None] | None = None
+        self._input_history: list[str] = []
+        self._history_idx: int = -1
 
     def compose(self) -> ComposeResult:
         with Container(id="splash-screen"):
@@ -615,6 +618,7 @@ class DevchatGUI(App[None]):
                         yield Button("/vibe", id="chip-vibe", classes="chip-btn")
                         yield Button("/lang", id="chip-lang", classes="chip-btn")
                         yield Button("/help", id="chip-help", classes="chip-btn")
+                        yield Button("/export", id="chip-export", classes="chip-btn")
                         yield Button("Clear", id="chip-clear", classes="chip-btn")
                     with Horizontal(id="composer-row"):
                         yield Input(
@@ -715,6 +719,9 @@ class DevchatGUI(App[None]):
             return
         if override_text is None:
             inp.value = ""
+            if not self._input_history or self._input_history[-1] != raw:
+                self._input_history.append(raw)
+            self._history_idx = len(self._input_history)
 
         handle = str(self.memory.get("handle", "Operator"))
         await self._push_card(handle, raw, is_user=True)
@@ -795,6 +802,27 @@ class DevchatGUI(App[None]):
                 return t("saved_note", note=note)
             return "Usage: `/remember <note>`"
 
+
+        if lower == "/export":
+            export_dir = APP_DIR / "exports"
+            export_dir.mkdir(parents=True, exist_ok=True)
+            stamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+            out_file = export_dir / f"devchat_{stamp}.md"
+            recent_hist = self.memory.get("history", [])[-30:]
+            md_lines = [f"# DEVCHAT Session Export ({stamp})", ""]
+            for turn in recent_hist:
+                ts = turn.get("ts", "")
+                q = turn.get("q", "")
+                a = turn.get("a", "")
+                md_lines.append(f"### [{ts}] Operator")
+                md_lines.append(str(q))
+                md_lines.append("")
+                md_lines.append("### DEVCHAT")
+                md_lines.append(str(a))
+                md_lines.append("")
+            out_file.write_text("\n".join(md_lines).strip() + "\n", encoding="utf-8")
+            return f"Exported session transcript to `exports/{out_file.name}`."
+
         if lower == "/memory":
             notes = self.memory.get("notes", [])
             if not notes:
@@ -834,11 +862,38 @@ class DevchatGUI(App[None]):
             await self._send_prompt("/vibe")
         elif bid == "chip-lang":
             await self._send_prompt("/lang")
+        elif bid == "chip-export":
+            await self._send_prompt("/export")
         elif bid == "chip-help":
             await self._send_prompt("/help")
         elif bid == "chip-clear":
             self.action_clear_chat()
             self.query_one("#chat-input", Input).focus()
+
+
+    def on_key(self, event: events.Key) -> None:
+        if self._splash_active:
+            return
+        inp = self.query_one("#chat-input", Input)
+        if not inp.has_focus or not self._input_history:
+            return
+        if event.key == "up":
+            event.prevent_default()
+            if self._history_idx > 0:
+                self._history_idx -= 1
+            else:
+                self._history_idx = 0
+            inp.value = self._input_history[self._history_idx]
+            inp.cursor_position = len(inp.value)
+        elif event.key == "down":
+            event.prevent_default()
+            if self._history_idx < len(self._input_history) - 1:
+                self._history_idx += 1
+                inp.value = self._input_history[self._history_idx]
+                inp.cursor_position = len(inp.value)
+            else:
+                self._history_idx = len(self._input_history)
+                inp.value = ""
 
     def action_clear_chat(self) -> None:
         scroll = self.query_one("#messages-scroll", VerticalScroll)
