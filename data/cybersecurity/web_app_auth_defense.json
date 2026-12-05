@@ -1,0 +1,71 @@
+[
+  {
+    "tag": "websec_sql_injection_defense",
+    "keywords": [
+      "sql injection",
+      "sqli",
+      "parameterized queries",
+      "prepared statements",
+      "database security"
+    ],
+    "responses": [
+      "Prevent **SQL injection** by using **parameterized queries** (prepared statements) everywhere so user input is treated strictly as data, never executable SQL. Combine that with least-privilege database accounts and strict input validation."
+    ]
+  },
+  {
+    "tag": "websec_xss_and_csp",
+    "keywords": [
+      "xss",
+      "cross site scripting",
+      "csp",
+      "content security policy",
+      "httponly",
+      "samesite"
+    ],
+    "responses": [
+      "Defend against **Cross-Site Scripting (XSS)** with context-aware output encoding, safe DOM APIs (`textContent` instead of raw HTML injection), a strong **Content Security Policy (CSP)**, and `HttpOnly` + `Secure` + `SameSite` cookie flags."
+    ]
+  },
+  {
+    "tag": "websec_auth_and_sessions",
+    "keywords": [
+      "authentication",
+      "session security",
+      "password hashing",
+      "argon2",
+      "bcrypt",
+      "brute force",
+      "csrf"
+    ],
+    "responses": [
+      "Hash passwords with a modern slow key-derivation function (**Argon2id** or **bcrypt** with per-user salts), rotate session identifiers after login, enforce rate limiting on auth endpoints, and protect state-changing requests against **CSRF** using anti-CSRF tokens or `SameSite` cookies."
+    ]
+  },
+  {
+    "tag": "websec_ssrf_and_path_traversal",
+    "keywords": [
+      "ssrf",
+      "path traversal",
+      "directory traversal",
+      "url validation",
+      "file upload security"
+    ],
+    "responses": [
+      "Block **path traversal** by resolving paths (`Path.resolve()`) and verifying they stay inside the intended base directory. Mitigate **SSRF** by validating schemes/hosts/IPs, blocking internal metadata/loopback ranges, and disabling unrestricted URL redirects."
+    ]
+  },
+  {
+    "tag": "websec_security_headers_tls",
+    "keywords": [
+      "security headers",
+      "hsts",
+      "tls",
+      "https",
+      "x-frame-options",
+      "clickjacking"
+    ],
+    "responses": [
+      "Enforce **HTTPS/TLS** with modern cipher suites and **HSTS**, prevent clickjacking with `frame-ancestors` in CSP or `X-Frame-Options`, and set `X-Content-Type-Options: nosniff` so browsers do not MIME-sniff responses."
+    ]
+  }
+]

@@ -1,0 +1,68 @@
+[
+  {
+    "tag": "pycli_argument_parsing_ux",
+    "keywords": [
+      "argparse",
+      "cli flags",
+      "subcommands",
+      "exit codes",
+      "help text",
+      "cli design"
+    ],
+    "responses": [
+      "Design clean CLI tools with clear help text, sensible defaults, subcommands for distinct actions, and non-zero **exit codes** on errors. Keep interactive prompts optional or bypassable with flags so scripts can invoke your tool cleanly."
+    ]
+  },
+  {
+    "tag": "pycli_safe_file_json_io",
+    "keywords": [
+      "atomic write",
+      "json utf-8",
+      "pathlib",
+      "file corruption",
+      "encoding"
+    ],
+    "responses": [
+      "Always specify `encoding=\"utf-8\"` when reading or writing text/JSON files, validate parsed structures before mutating state, and write to a temporary file before replacing when protecting critical configuration or state files."
+    ]
+  },
+  {
+    "tag": "pycli_venvs_and_dependencies",
+    "keywords": [
+      "virtual environment",
+      "venv",
+      "requirements.txt",
+      "dependency isolation",
+      "python path"
+    ],
+    "responses": [
+      "Isolate project dependencies inside a **virtual environment** (`python3 -m venv .venv`) or pinned system packages so one project's library versions never break another tool, and explicitly check which `python3` binary launchers invoke."
+    ]
+  },
+  {
+    "tag": "pycli_error_handling_logging",
+    "keywords": [
+      "exception handling",
+      "try except",
+      "logging",
+      "traceback",
+      "graceful failure"
+    ],
+    "responses": [
+      "Catch specific exceptions near boundaries (file I/O, network, parsing) and surface clear, actionable error messages instead of silent failures or raw crashes—while preserving full tracebacks during debugging."
+    ]
+  },
+  {
+    "tag": "pycli_modular_structure",
+    "keywords": [
+      "modular code",
+      "refactoring",
+      "separation of concerns",
+      "entry point",
+      "main guard"
+    ],
+    "responses": [
+      "Separate core data/logic functions from UI or CLI presentation layers, keep `if __name__ == \"__main__\":` guards clean, and test pure functions independently before wiring them into terminal widgets or commands."
+    ]
+  }
+]
