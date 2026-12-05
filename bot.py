@@ -322,6 +322,7 @@ def load_memory() -> dict[str, Any]:
         "notes": [],
         "history": [],
         "vibe_mode": "spicy",
+        "pinned_goal": "",
         "lang": "en",
         "theme": "cyber",
     }
@@ -602,6 +603,7 @@ class DevchatGUI(App[None]):
         global UI_THEME
         saved_theme = str(self.memory.get("theme", "cyber")).lower()
         UI_THEME = saved_theme if saved_theme in THEMES else "cyber"
+        self._last_reply: str = ""
         self.entries = load_all_knowledge()
         self._busy = False
         self._splash_active = True
@@ -658,6 +660,7 @@ class DevchatGUI(App[None]):
                         yield Button("/vibe", id="chip-vibe", classes="chip-btn")
                         yield Button("/lang", id="chip-lang", classes="chip-btn")
                         yield Button("/theme", id="chip-theme", classes="chip-btn")
+                        yield Button("/random", id="chip-random", classes="chip-btn")
                         yield Button("/help", id="chip-help", classes="chip-btn")
                         yield Button("/export", id="chip-export", classes="chip-btn")
                         yield Button("Clear", id="chip-clear", classes="chip-btn")
@@ -725,6 +728,7 @@ class DevchatGUI(App[None]):
             f"Saved Notes: {notes}\n"
             f"Lang       : {UI_LANG.upper()}\n"
             f"Mode       : {VIBE_MODE.upper()}"
+            + (f"\nGoal       : {self.memory.get('pinned_goal')}" if self.memory.get("pinned_goal") else "")
         )
 
     def _set_live_status(self, text: str, busy: bool = False) -> None:
@@ -766,6 +770,8 @@ class DevchatGUI(App[None]):
 
     async def _push_card(self, sender: str, text: str, is_user: bool) -> None:
         scroll = self.query_one("#messages-scroll", VerticalScroll)
+        if not is_user:
+            self._last_reply = text
         await scroll.mount(MessageCard(sender, text, is_user=is_user))
         self._apply_theme()
         scroll.scroll_end(animate=True)
@@ -875,6 +881,42 @@ class DevchatGUI(App[None]):
             self._refresh_hud()
             return f"Reloaded offline vault from `data/` — **{len(self.entries)}** entries active."
 
+
+        if lower.startswith("/pin"):
+            goal = raw[len("/pin"):].strip()
+            if not goal:
+                self.memory["pinned_goal"] = ""
+                save_memory(self.memory)
+                self._refresh_hud()
+                return "Cleared pinned goal from sidebar telemetry."
+            self.memory["pinned_goal"] = goal
+            save_memory(self.memory)
+            self._refresh_hud()
+            return f"Pinned active goal: **{goal}**."
+
+        if lower == "/copy":
+            if not self._last_reply:
+                return "No **DEVCHAT** reply available yet to copy."
+            export_dir = APP_DIR / "exports"
+            export_dir.mkdir(parents=True, exist_ok=True)
+            out_file = export_dir / "last_reply.md"
+            out_file.write_text(self._last_reply.strip() + "\n", encoding="utf-8")
+            return "Saved latest reply to `exports/last_reply.md`."
+
+        if lower == "/random":
+            if not self.entries:
+                return "Your `data/` vault has no entries yet."
+            item = random.choice(self.entries)
+            cat = str(item.get("_category", "core"))
+            tag = str(item.get("tag", "entry"))
+            body = (
+                (item.get("responses") or [None])[0]
+                or item.get("bio")
+                or item.get("summary")
+                or ""
+            )
+            return apply_vibe(f"**[{cat} / `{tag}`]**\n\n{body}", tag)
+
         if lower.startswith("/vibe"):
             arg = raw[len("/vibe"):].strip().lower()
             VIBE_MODE = arg if arg in {"spicy", "classic"} else ("classic" if VIBE_MODE == "spicy" else "spicy")
@@ -956,6 +998,8 @@ class DevchatGUI(App[None]):
             await self._send_prompt("/theme")
         elif bid == "chip-export":
             await self._send_prompt("/export")
+        elif bid == "chip-random":
+            await self._send_prompt("/random")
         elif bid == "chip-help":
             await self._send_prompt("/help")
         elif bid == "chip-clear":
