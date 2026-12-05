@@ -816,6 +816,75 @@ class DevchatGUI(App[None]):
                 "`/lang [en|ur|ps|ar]`, `/remember <note>`, `/memory`, `/teach tag | kw1, kw2 | reply`"
             )
 
+
+        if lower == "/doctor":
+            if not DATA_DIR.exists():
+                return "Vault check: `data/` directory is missing."
+            json_files = sorted(DATA_DIR.rglob("*.json"))
+            bad_files: list[str] = []
+            thin_entries: list[str] = []
+            total_items = 0
+            for jf in json_files:
+                try:
+                    parsed = json.loads(jf.read_text(encoding="utf-8"))
+                except Exception as exc:
+                    bad_files.append(f"`{jf.relative_to(APP_DIR)}` ({exc})")
+                    continue
+                if not isinstance(parsed, list):
+                    bad_files.append(f"`{jf.relative_to(APP_DIR)}` (root is not a JSON list)")
+                    continue
+                for idx, entry in enumerate(parsed):
+                    total_items += 1
+                    if not isinstance(entry, dict):
+                        thin_entries.append(f"`{jf.name}`#{idx} (non-object)")
+                        continue
+                    kws = entry.get("keywords") or []
+                    body = (
+                        (entry.get("responses") or [None])[0]
+                        or entry.get("bio")
+                        or entry.get("summary")
+                        or ""
+                    )
+                    if not kws or not str(body).strip():
+                        thin_entries.append(f"`{jf.name}`:`{entry.get('tag', idx)}` (missing keywords or reply)")
+
+            summary = [
+                "**Vault Doctor Report**",
+                f"- JSON files scanned: **{len(json_files)}**",
+                f"- Total entries: **{total_items}**",
+                f"- Broken JSON files: **{len(bad_files)}**",
+                f"- Incomplete entries: **{len(thin_entries)}**",
+            ]
+            if bad_files:
+                summary.append("**Errors:** " + ", ".join(bad_files[:6]))
+            if thin_entries:
+                summary.append("**Warnings:** " + ", ".join(thin_entries[:6]))
+            if not bad_files and not thin_entries:
+                summary.append("- Status: **Healthy — zero structural issues found.**")
+            return "\n".join(summary)
+
+        if lower.startswith("/history"):
+            term = raw[len("/history"):].strip().lower()
+            hist = list(self.memory.get("history", []))
+            if not hist:
+                return "Session history is currently empty."
+            if not term:
+                recent = hist[-6:]
+                return "**Recent Session Turns:**\n" + "\n".join(
+                    f"- `[{h.get('ts', '')}]` **{h.get('q', '')}** → {str(h.get('a', '')).splitlines()[0][:80]}"
+                    for h in recent
+                )
+            matches = [
+                h for h in hist
+                if term in str(h.get("q", "")).lower() or term in str(h.get("a", "")).lower()
+            ]
+            if not matches:
+                return f"No history turns matched **`{term}`**."
+            return f"**History Matches for `{term}`:**\n" + "\n".join(
+                f"- `[{h.get('ts', '')}]` **{h.get('q', '')}** → {str(h.get('a', '')).splitlines()[0][:85]}"
+                for h in matches[-8:]
+            )
+
         if lower == "/stats":
             rows = get_knowledge_stats()
             if not rows:
