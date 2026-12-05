@@ -195,16 +195,64 @@ FALLBACK_RESPONSES = [
 ]
 
 
+
+SHADED_ANIMAL_FRAMES: list[list[str]] = [
+    [
+        r"  /\_/\   ░░▒▒▓▓██",
+        r" ( o.o )  ▒▓▓████▓",
+        r"  > ^ <   ░▒▓▓██▓▒",
+        r" /|   |\  ░░▒▓▓▓▒░",
+        r"(_|   |_)  ░░▒▒▒░░",
+    ],
+    [
+        r"  /\_/\   ▒▓▓████▓",
+        r" ( ^.^ )  ▓▓█████▓",
+        r"  > ~ <   ▒▓▓██▓▒░",
+        r"  |\ /|   ░▒▓▓▓▒░░",
+        r" (_| |_)   ░░▒▒░░░",
+    ],
+    [
+        r"  /\_/\   ▓▓█████▓",
+        r" ( -.- )  ▓████▓▓▒",
+        r"  > ^ <   ▓▓██▓▒░░",
+        r" /|   |\  ▒▓▓▓▒░░░",
+        r"(_|   |_)  ░▒▒░░░░",
+    ],
+]
+
+SPINNER_GLYPHS = ["⠋", "⠙", "⠹", "⠸", "⠼", "⠴", "⠦", "⠧", "⠇", "⠏"]
+
+
+def render_shaded_animal(frame: int, busy: bool = False) -> Text:
+    grid = SHADED_ANIMAL_FRAMES[frame % len(SHADED_ANIMAL_FRAMES)]
+    palette = THEMES.get(UI_THEME, THEMES["cyber"])
+    accent = "#fbbf24" if busy else palette["accent"]
+    shade_colors = ["#334155", "#475569", "#64748b", accent]
+    out = Text()
+    for r_idx, line in enumerate(grid):
+        for c_idx, ch in enumerate(line):
+            if ch == " ":
+                out.append("\n")
+            elif ch in {"░", "▒", "▓", "█"}:
+                tone = shade_colors[(c_idx // 2 + r_idx + frame) % len(shade_colors)]
+                out.append(ch, style=tone)
+            else:
+                out.append(ch, style=f"bold {accent}")
+        if r_idx < len(grid) - 1:
+            out.append("\n")
+    return out
+
+
 def render_multicolor_logo(frame: int, reveal_ratio: float = 1.0) -> Text:
     out = Text()
     for r_idx, raw_line in enumerate(LOGO_LINES):
         visible_chars = int(len(raw_line) * reveal_ratio)
         for c_idx, ch in enumerate(raw_line):
             if c_idx >= visible_chars:
-                out.append(" ")
+                out.append("\n")
                 continue
             if ch == " ":
-                out.append(" ")
+                out.append("\n")
                 continue
             color = PALETTE[(c_idx // 3 + r_idx + frame) % len(PALETTE)]
             out.append(ch, style=f"bold {color}")
@@ -492,6 +540,19 @@ class DevchatGUI(App[None]):
         margin-bottom: 1;
     }
 
+    #animal-box {
+        height: auto;
+        padding: 1;
+        margin-bottom: 1;
+        background: #070d19;
+        border: round #1e293b;
+    }
+
+    #loader-bar {
+        color: #fbbf24;
+        margin-bottom: 1;
+    }
+
     #main-column {
         width: 1fr;
         height: 100%;
@@ -635,6 +696,7 @@ class DevchatGUI(App[None]):
         saved_theme = str(self.memory.get("theme", "cyber")).lower()
         UI_THEME = saved_theme if saved_theme in THEMES else "cyber"
         self._last_reply: str = ""
+        self._anim_tick: int = 0
         self.entries = load_all_knowledge()
         self._busy = False
         self._splash_active = True
@@ -666,6 +728,8 @@ class DevchatGUI(App[None]):
                 with Vertical(id="left-panel"):
                     yield Label(t("telemetry_title"), id="lbl-telemetry", classes="section-lbl", markup=False)
                     yield Static(self._telemetry_text(), id="vault-telemetry", classes="panel-info", markup=False)
+                    yield Static(render_shaded_animal(0, False), id="animal-box", markup=False)
+                    yield Static("", id="loader-bar", markup=False)
                     yield Label(t("commands_title"), id="lbl-commands", classes="section-lbl", markup=False)
                     yield Static(
                         "/help\n/stats\n/search <term>\n/vibe [spicy|classic]\n/lang [en|ur|ps|ar]\n/remember <note>\n/teach t | k1,k2 | ans",
@@ -706,6 +770,7 @@ class DevchatGUI(App[None]):
 
     def on_mount(self) -> None:
         self._splash_task = asyncio.create_task(self._run_splash_animation())
+        self.set_interval(0.22, self._tick_live_widgets)
 
     async def _run_splash_animation(self) -> None:
         total_steps = 24
@@ -761,6 +826,24 @@ class DevchatGUI(App[None]):
             f"Mode       : {VIBE_MODE.upper()}"
             + (f"\nGoal       : {self.memory.get('pinned_goal')}" if self.memory.get("pinned_goal") else "")
         )
+
+
+    def _tick_live_widgets(self) -> None:
+        self._anim_tick += 1
+        try:
+            self.query_one("#animal-box", Static).update(
+                render_shaded_animal(self._anim_tick, self._busy)
+            )
+            loader = self.query_one("#loader-bar", Static)
+            if self._busy:
+                glyph = SPINNER_GLYPHS[self._anim_tick % len(SPINNER_GLYPHS)]
+                pos = self._anim_tick % 14
+                bar = "".join("█" if i == pos else "░" for i in range(14))
+                loader.update(f"{glyph} [{bar}]")
+            else:
+                loader.update("")
+        except Exception:
+            pass
 
     def _set_live_status(self, text: str, busy: bool = False) -> None:
         self._busy = busy
