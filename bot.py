@@ -543,6 +543,68 @@ def format_date_reply() -> str:
     )
 
 
+
+
+def search_vault_entries(entries: list[dict[str, Any]], query: str, limit: int = 6) -> list[dict[str, Any]]:
+    terms = [t.strip().lower() for t in query.lower().split() if t.strip()]
+    if not terms:
+        return entries[:limit]
+    scored: list[tuple[int, dict[str, Any]]] = []
+    for item in entries:
+        if not isinstance(item, dict):
+            continue
+        tag = str(item.get("tag", "")).lower()
+        cat = str(item.get("_category", "")).lower()
+        kws = " ".join(str(k).lower() for k in item.get("keywords", []))
+        body = " ".join(str(r).lower() for r in item.get("responses", []))
+        bio = str(item.get("bio", "")).lower()
+        summary = str(item.get("summary", "")).lower()
+        haystack = f"{tag} {cat} {kws} {body} {bio} {summary}"
+        score = 0
+        for t in terms:
+            if t in tag:
+                score += 5
+            if t in kws:
+                score += 4
+            if t in cat:
+                score += 3
+            if t in haystack:
+                score += 1
+        if score > 0:
+            scored.append((score, item))
+    scored.sort(key=lambda pair: pair[0], reverse=True)
+    return [item for _, item in scored[:limit]]
+
+
+def export_session_markdown(
+    transcript: list[tuple[str, str]],
+    saved_memories: list[str],
+    out_dir: Path = Path("data/exports"),
+) -> Path:
+    out_dir.mkdir(parents=True, exist_ok=True)
+    stamp = datetime.now().astimezone().strftime("%Y%m%d_%H%M%S")
+    out_file = out_dir / f"devchat_export_{stamp}.md"
+    lines: list[str] = [
+        "# DEVCHAT Offline Session Export",
+        f"- **Exported:** {datetime.now().astimezone().strftime('%Y-%m-%d %H:%M:%S %Z')}",
+        f"- **Messages:** {len(transcript)}",
+        "",
+        "## Saved Memories",
+    ]
+    if saved_memories:
+        lines.extend(f"- {m}" for m in saved_memories)
+    else:
+        lines.append("- *(none)*")
+    lines.extend(["", "## Conversation Log", ""])
+    for role, msg in transcript:
+        who = "Operator" if role.lower() in ("user", "you", "operator") else "DEVCHAT"
+        lines.append(f"### {who}")
+        lines.append(msg)
+        lines.append("")
+    out_file.write_text("\n".join(lines), encoding="utf-8")
+    return out_file
+
+
 def get_knowledge_stats() -> list[tuple[str, int, int]]:
     rows: list[tuple[str, int, int]] = []
     if not DATA_DIR.exists():
@@ -961,6 +1023,7 @@ class DevchatGUI(App[None]):
         self._anim_tick: int = 0
         self.voice_enabled: bool = bool(self.memory.get("voice_enabled", False))
         self._active_quiz: dict[str, Any] | None = None
+        self._session_log: list[tuple[str, str]] = []
         self.entries = load_all_knowledge()
         self._busy = False
         self._splash_active = True
@@ -1194,7 +1257,9 @@ class DevchatGUI(App[None]):
 
         self._set_live_status(t("thinking"), busy=True)
         await asyncio.sleep(0.01)
+        self._session_log.append(("user", raw))
         reply = await self._route_prompt(raw)
+        self._session_log.append(("bot", reply))
         if self.voice_enabled and not raw.lower().startswith("/voice"):
             speak_offline(reply, UI_LANG)
         await self._push_card(DEFAULT_BOT_NAME, reply, is_user=False)
