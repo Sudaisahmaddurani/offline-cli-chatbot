@@ -457,6 +457,8 @@ def load_memory() -> dict[str, Any]:
         "lang": "en",
         "theme": "cyber",
         "voice_enabled": False,
+        "quiz_score": 0,
+        "quiz_streak": 0,
     }
     if not MEMORY_PATH.exists():
         return default
@@ -774,6 +776,7 @@ class DevchatGUI(App[None]):
         self._last_reply: str = ""
         self._anim_tick: int = 0
         self.voice_enabled: bool = bool(self.memory.get("voice_enabled", False))
+        self._active_quiz: dict[str, Any] | None = None
         self.entries = load_all_knowledge()
         self._busy = False
         self._splash_active = True
@@ -835,6 +838,7 @@ class DevchatGUI(App[None]):
                         yield Button("🎨 /theme", id="chip-theme", classes="chip-btn")
                         yield Button("🔊 /voice", id="chip-voice", classes="chip-btn")
                         yield Button("🎲 /random", id="chip-random", classes="chip-btn")
+                        yield Button("🧠 /quiz", id="chip-quiz", classes="chip-btn")
                         yield Button("❓ /help", id="chip-help", classes="chip-btn")
                         yield Button("💾 /export", id="chip-export", classes="chip-btn")
                         yield Button("🧹 Clear", id="chip-clear", classes="chip-btn")
@@ -902,7 +906,8 @@ class DevchatGUI(App[None]):
             f"Entries    : {len(self.entries)}\n"
             f"Saved Notes: {notes}\n"
             f"Lang       : {UI_LANG.upper()}\n"
-            f"Mode       : {VIBE_MODE.upper()}"
+            f"Mode       : {VIBE_MODE.upper()}\n"
+            f"Quiz Score : {self.memory.get('quiz_score', 0)} (🔥 {self.memory.get('quiz_streak', 0)})"
             + (f"\nGoal       : {self.memory.get('pinned_goal')}" if self.memory.get("pinned_goal") else "")
         )
 
@@ -1219,6 +1224,78 @@ class DevchatGUI(App[None]):
             out_file.write_text(self._last_reply.strip() + "\n", encoding="utf-8")
             return "📋 Saved latest reply to `exports/last_reply.md`! ✅"
 
+
+        if lower == "/quiz":
+            candidates = [
+                e for e in self.entries
+                if (e.get("keywords") or []) and (
+                    (e.get("responses") or [None])[0] or e.get("bio") or e.get("summary")
+                )
+            ]
+            if not candidates:
+                return "No quiz-ready entries found in `data/`."
+            item = random.choice(candidates)
+            self._active_quiz = item
+            cat = str(item.get("_category", "core"))
+            kws = [str(k) for k in item.get("keywords", [])]
+            clue_kws = ", ".join(f"`{k}`" for k in kws[:3])
+            body = str(
+                (item.get("responses") or [None])[0]
+                or item.get("bio")
+                or item.get("summary")
+                or ""
+            )
+            masked_body = body
+            for k in kws:
+                if len(k) > 2:
+                    masked_body = masked_body.replace(k, "████").replace(k.title(), "████").replace(k.upper(), "████")
+            return (
+                f"### 🧠 Active Recall Quiz (`{cat}`)\n"
+                f"**Clue Keywords:** {clue_kws}\n\n"
+                f"> {masked_body}\n\n"
+                "Reply with `/answer <your guess>` or type `/quiz` for another card!"
+            )
+
+        if lower.startswith("/answer"):
+            if not self._active_quiz:
+                return "No active quiz right now — type `/quiz` or tap **🧠 /quiz** first!"
+            guess = raw[len("/answer"):].strip().lower()
+            if not guess:
+                return "Usage: `/answer <your guess>`"
+            item = self._active_quiz
+            tag = str(item.get("tag", "entry"))
+            kws = [str(k).lower() for k in item.get("keywords", [])]
+            body = str(
+                (item.get("responses") or [None])[0]
+                or item.get("bio")
+                or item.get("summary")
+                or ""
+            )
+            tag_words = [w for w in tag.lower().split("_") if len(w) > 2]
+            matched = (
+                any(guess in k or k in guess for k in kws)
+                or any(w in guess for w in tag_words)
+            )
+            self._active_quiz = None
+            if matched:
+                score = int(self.memory.get("quiz_score", 0)) + 10
+                streak = int(self.memory.get("quiz_streak", 0)) + 1
+                self.memory["quiz_score"] = score
+                self.memory["quiz_streak"] = streak
+                save_memory(self.memory)
+                self._refresh_hud()
+                return (
+                    f"✅ **Correct!** (`{tag}`) — **+10 pts** | Score: **{score}** | Streak: **🔥 {streak}**\n\n"
+                    f"{body}"
+                )
+            self.memory["quiz_streak"] = 0
+            save_memory(self.memory)
+            self._refresh_hud()
+            return (
+                f"❌ **Not quite!** The answer was **`{tag}`** (streak reset to 0).\n\n"
+                f"{body}"
+            )
+
         if lower == "/random":
             if not self.entries:
                 return "Your `data/` vault has no entries yet."
@@ -1318,6 +1395,8 @@ class DevchatGUI(App[None]):
             await self._send_prompt("/export")
         elif bid == "chip-random":
             await self._send_prompt("/random")
+        elif bid == "chip-quiz":
+            await self._send_prompt("/quiz")
         elif bid == "chip-help":
             await self._send_prompt("/help")
         elif bid == "chip-clear":

@@ -1,0 +1,71 @@
+[
+  {
+    "tag": "crypto_symmetric_vs_asymmetric",
+    "keywords": [
+      "symmetric encryption",
+      "asymmetric encryption",
+      "aes",
+      "rsa",
+      "ed25519",
+      "public key"
+    ],
+    "responses": [
+      "**Symmetric encryption** (`AES-256-GCM`, `ChaCha20-Poly1305`) uses one shared secret key for fast bulk data encryption, while **asymmetric encryption** (`RSA`, `Ed25519`, `ECDH`) uses a public/private keypair for key exchange and digital signatures."
+    ]
+  },
+  {
+    "tag": "crypto_hashing_vs_encryption",
+    "keywords": [
+      "cryptographic hash",
+      "sha256",
+      "blake3",
+      "one way function",
+      "integrity",
+      "avalanche effect"
+    ],
+    "responses": [
+      "A **cryptographic hash** (`SHA-256`, `BLAKE3`) is a deterministic one-way digest used to verify file integrity and signatures—unlike encryption, hashes cannot be reversed back into plaintext."
+    ]
+  },
+  {
+    "tag": "netsec_tls_handshake_basics",
+    "keywords": [
+      "tls handshake",
+      "ssl certificate",
+      "sni",
+      "ecdhe",
+      "forward secrecy",
+      "https"
+    ],
+    "responses": [
+      "During a **TLS 1.3 handshake**, client and server negotiate cipher suites, verify the server's X.509 certificate chain, and derive ephemeral session keys via **ECDHE** to guarantee **Perfect Forward Secrecy (PFS)**."
+    ]
+  },
+  {
+    "tag": "netsec_dns_spoofing_dnssec",
+    "keywords": [
+      "dns spoofing",
+      "dnssec",
+      "doh",
+      "dot",
+      "cache poisoning",
+      "resolver"
+    ],
+    "responses": [
+      "**DNS spoofing / cache poisoning** injects forged IP records into a resolver. Mitigate it with **DNSSEC** cryptographic record signatures and encrypted transports (**DNS-over-HTTPS** or **DNS-over-TLS**)."
+    ]
+  },
+  {
+    "tag": "netsec_arp_spoofing_vlan_defense",
+    "keywords": [
+      "arp spoofing",
+      "mitm",
+      "dynamic arp inspection",
+      "dhcp snooping",
+      "mac flooding"
+    ],
+    "responses": [
+      "**ARP spoofing** links an attacker's MAC address to a gateway IP on a local LAN to intercept traffic. Enterprise switches block it using **DHCP Snooping** paired with **Dynamic ARP Inspection (DAI)**."
+    ]
+  }
+]
