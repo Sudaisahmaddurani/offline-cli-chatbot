@@ -1,0 +1,70 @@
+[
+  {
+    "tag": "py_asyncio_nonblocking_subprocesses",
+    "keywords": [
+      "asyncio",
+      "create_subprocess_exec",
+      "non blocking",
+      "event loop",
+      "await",
+      "concurrency"
+    ],
+    "responses": [
+      "In `asyncio` apps (such as Textual TUIs), avoid blocking `time.sleep()` or synchronous `subprocess.run()` on the main loop. Use `await asyncio.sleep()` or `asyncio.create_subprocess_exec()` / `asyncio.to_thread()` so UI frames stay responsive."
+    ]
+  },
+  {
+    "tag": "py_pathlib_atomic_file_writes",
+    "keywords": [
+      "pathlib",
+      "atomic write",
+      "os.replace",
+      "temp file",
+      "json corruption",
+      "safe save"
+    ],
+    "responses": [
+      "To prevent corrupted state files (`memory.json`) on sudden power loss or interruption, write JSON to a temporary sibling file (`memory.json.tmp`), flush it, and atomically swap it into place with `os.replace(tmp_path, target_path)`."
+    ]
+  },
+  {
+    "tag": "py_streaming_generators_low_ram",
+    "keywords": [
+      "python generator",
+      "yield",
+      "low memory",
+      "4gb ram",
+      "streaming file",
+      "iterator"
+    ],
+    "responses": [
+      "On memory-constrained systems (4 GB RAM), stream large logs or datasets line-by-line using **generators** (`yield`) instead of loading entire files into lists with `.readlines()`, keeping memory usage flat regardless of file size."
+    ]
+  },
+  {
+    "tag": "py_venv_editable_cli_packaging",
+    "keywords": [
+      "venv",
+      "pyproject.toml",
+      "pip install -e",
+      "console_scripts",
+      "cli entrypoint"
+    ],
+    "responses": [
+      "Package Python CLI tools with a minimal `pyproject.toml` defining `[project.scripts]` (`devchat = \"bot:main\"`) and install with `pip install --no-build-isolation -e .` inside a dedicated `.venv` so edits take effect immediately."
+    ]
+  },
+  {
+    "tag": "py_structured_exception_handling",
+    "keywords": [
+      "exception handling",
+      "jsondecodeerror",
+      "try except",
+      "graceful fallback",
+      "logging"
+    ],
+    "responses": [
+      "Catch specific exceptions (`json.JSONDecodeError`, `OSError`, `TimeoutError`) rather than bare `except:`, log actionable context, and fall back to safe defaults so a single malformed plugin or data file never crashes the whole CLI."
+    ]
+  }
+]

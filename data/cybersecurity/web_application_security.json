@@ -1,0 +1,70 @@
+[
+  {
+    "tag": "websec_sqli_parameterized_queries",
+    "keywords": [
+      "sql injection",
+      "sqli",
+      "parameterized query",
+      "prepared statements",
+      "orm",
+      "database security"
+    ],
+    "responses": [
+      "**SQL Injection (SQLi)** occurs when untrusted input alters SQL query structure. Always use **parameterized queries / prepared statements** (`cursor.execute(\"SELECT * FROM users WHERE id = ?\", (uid,))`) rather than string interpolation, and enforce least-privilege database roles."
+    ]
+  },
+  {
+    "tag": "websec_xss_and_csp_headers",
+    "keywords": [
+      "xss",
+      "cross site scripting",
+      "content security policy",
+      "csp",
+      "dom xss",
+      "html escaping"
+    ],
+    "responses": [
+      "**Cross-Site Scripting (XSS)** injects malicious scripts into trusted web origins. Prevent it with **context-aware output encoding**, avoiding unsafe sinks like `innerHTML`, setting `HttpOnly` on session cookies, and enforcing a strict **Content-Security-Policy (CSP)** header."
+    ]
+  },
+  {
+    "tag": "websec_csrf_samesite_tokens",
+    "keywords": [
+      "csrf",
+      "cross site request forgery",
+      "samesite",
+      "anti csrf token",
+      "session cookie"
+    ],
+    "responses": [
+      "**Cross-Site Request Forgery (CSRF)** tricks an authenticated browser into sending unwanted state-changing requests. Mitigate it with **anti-CSRF synchronizer tokens**, `SameSite=Lax` or `SameSite=Strict` cookies, and verifying `Origin`/`Referer` headers on state mutations."
+    ]
+  },
+  {
+    "tag": "websec_ssrf_allowlist_defense",
+    "keywords": [
+      "ssrf",
+      "server side request forgery",
+      "metadata endpoint",
+      "169.254.169.254",
+      "url validation"
+    ],
+    "responses": [
+      "**Server-Side Request Forgery (SSRF)** abuses server-side URL fetchers to reach internal services or cloud metadata endpoints (`169.254.169.254`). Defend against SSRF by enforcing strict domain/IP allowlists, blocking private/loopback CIDR ranges after DNS resolution, and disabling unnecessary URL redirects."
+    ]
+  },
+  {
+    "tag": "websec_jwt_validation_pitfalls",
+    "keywords": [
+      "jwt",
+      "json web token",
+      "alg none",
+      "rs256",
+      "hs256",
+      "token expiration"
+    ],
+    "responses": [
+      "When validating **JSON Web Tokens (JWTs)**, explicitly pin the expected signing algorithm (`RS256` or `HS256`) to prevent algorithm-confusion or `alg: none` bypasses, verify `iss`, `aud`, and `exp` claims, and keep secrets out of client-accessible storage."
+    ]
+  }
+]

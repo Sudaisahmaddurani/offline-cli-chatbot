@@ -1,0 +1,70 @@
+[
+  {
+    "tag": "onchain_evm_tx_gas_lifecycle",
+    "keywords": [
+      "evm transaction",
+      "eip-1559",
+      "base fee",
+      "priority fee",
+      "nonce",
+      "mempool"
+    ],
+    "responses": [
+      "Under **EIP-1559**, an EVM transaction specifies `maxFeePerGas` and `maxPriorityFeePerGas`, ordered strictly per account by sequential `nonce`. Transactions sit in the public mempool until validators include them in a block paying at least the block's `baseFeePerGas`."
+    ]
+  },
+  {
+    "tag": "onchain_erc20_allowance_hygiene",
+    "keywords": [
+      "erc20 approve",
+      "token allowance",
+      "unlimited approval",
+      "revoke",
+      "permit2",
+      "wallet hygiene"
+    ],
+    "responses": [
+      "Calling `approve(spender, MAX_UINT256)` grants a smart contract unlimited spending rights over that ERC-20 token. Limit approvals to exact swap amounts and periodically audit/revoke stale allowances to reduce smart-contract exploit exposure."
+    ]
+  },
+  {
+    "tag": "onchain_dex_amm_slippage_mev",
+    "keywords": [
+      "amm",
+      "constant product",
+      "slippage",
+      "sandwich attack",
+      "mev",
+      "liquidity pool"
+    ],
+    "responses": [
+      "Constant-product **AMMs** ($x \\cdot y = k$) price swaps along a curve where larger trades relative to pool depth suffer higher **price impact**. Wide slippage tolerances expose swaps to **MEV sandwich attacks** where bots front-run and back-run the transaction."
+    ]
+  },
+  {
+    "tag": "onchain_sybil_cluster_heuristics",
+    "keywords": [
+      "sybil detection",
+      "wallet clustering",
+      "funding graph",
+      "on-chain analytics",
+      "airdrop sybil"
+    ],
+    "responses": [
+      "**On-chain Sybil clustering** identifies coordinated wallet groups by analyzing shared CEX deposit/withdrawal funding sources, synchronized transaction timestamps, identical contract call sequences, and star-shaped token distribution graphs."
+    ]
+  },
+  {
+    "tag": "onchain_rpc_rate_limits_failover",
+    "keywords": [
+      "rpc node",
+      "429 rate limit",
+      "exponential backoff",
+      "rpc failover",
+      "eth_getlogs"
+    ],
+    "responses": [
+      "When querying blockchain **RPC endpoints**, batch read calls where supported, cap `eth_getLogs` block ranges, implement **exponential backoff with jitter** on HTTP `429` responses, and rotate across backup RPC providers."
+    ]
+  }
+]
