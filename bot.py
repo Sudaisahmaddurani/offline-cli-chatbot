@@ -149,6 +149,93 @@ def is_rtl_lang(lang: str | None = None) -> bool:
     code = (lang or UI_LANG).lower()
     return code in RTL_LANGS
 
+
+
+COMMON_TYPOS: dict[str, str] = {
+    "inecurate": "inaccurate",
+    "recieve": "receive",
+    "seperate": "separate",
+    "occured": "occurred",
+    "untill": "until",
+    "wich": "which",
+    "thier": "their",
+    "teh": "the",
+    "adn": "and",
+    "becuase": "because",
+    "definately": "definitely",
+    "enviroment": "environment",
+    "fuction": "function",
+    "paramater": "parameter",
+    "paramaters": "parameters",
+    "algoritm": "algorithm",
+    "algoritms": "algorithms",
+    "secuity": "security",
+    "netwrok": "network",
+    "databse": "database",
+    "mesage": "message",
+    "messsage": "message",
+    "writting": "writing",
+    "commmand": "command",
+    "commmands": "commands",
+    "feautre": "feature",
+    "feautres": "features",
+    "lets": "let's",
+    "im": "I'm",
+    "dont": "don't",
+    "cant": "can't",
+    "wont": "won't",
+    "isnt": "isn't",
+    "arent": "aren't",
+    "doesnt": "doesn't",
+    "didnt": "didn't",
+}
+
+
+def suggest_sentence_correction(sentence: str) -> tuple[bool, str, list[str]]:
+    raw = " ".join(sentence.strip().split())
+    if not raw or raw.startswith("/") or len(raw.split()) < 3:
+        return False, raw, []
+
+    notes: list[str] = []
+    words = raw.split(" ")
+    fixed_words: list[str] = []
+
+    for w in words:
+        PUNCT_CHARS = ".,!?;:" + chr(39) + "()"
+        stripped = w.strip(PUNCT_CHARS)
+        prefix = w[: len(w) - len(w.lstrip(PUNCT_CHARS))]
+        suffix = w[len(w.rstrip(PUNCT_CHARS)) :]
+        low = stripped.lower()
+
+        if low in COMMON_TYPOS:
+            replacement = COMMON_TYPOS[low]
+            if stripped and stripped[0].isupper() and replacement and replacement[0].islower():
+                replacement = replacement[0].upper() + replacement[1:]
+            notes.append(f"`{stripped}` → `{replacement}`")
+            fixed_words.append(f"{prefix}{replacement}{suffix}")
+        elif low == "i":
+            notes.append("`i` → `I`")
+            fixed_words.append(f"{prefix}I{suffix}")
+        else:
+            fixed_words.append(w)
+
+    candidate = " ".join(fixed_words)
+    candidate = candidate.replace(" of so if ", " so that if ").replace(" of so ", " so that ")
+    if " of so " in raw.lower() or " of so if " in raw.lower():
+        notes.append("phrasing `of so` → `so that`")
+
+    if candidate and candidate[0].islower():
+        candidate = candidate[0].upper() + candidate[1:]
+        notes.append("capitalized first letter")
+
+    if candidate and candidate[-1] not in ".!?":
+        candidate = candidate + "."
+        notes.append("added ending punctuation")
+
+    changed = candidate != raw
+    return changed, candidate, notes
+
+
 def speak_offline(message: str, lang: str = "en") -> tuple[bool, str]:
     clean = " ".join(
         line.lstrip("#*>-`• ").strip()
@@ -1103,6 +1190,20 @@ class DevchatGUI(App[None]):
             )
 
 
+
+
+        if lower.startswith("/fix"):
+            target = raw[len("/fix"):].strip()
+            if not target:
+                return "Usage: `/fix <sentence to check and clean up>`"
+            changed, corrected, notes = suggest_sentence_correction(target)
+            if not changed:
+                return f"✅ Looks solid already:\n> {target}"
+            detail = ", ".join(notes) if notes else "cleaned spacing/punctuation"
+            return (
+                f"✍️ **Suggested Correction** ({detail}):\n"
+                f"> {corrected}"
+            )
 
         if lower.startswith("/voice"):
             arg = raw[len("/voice"):].strip().lower()
