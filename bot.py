@@ -605,6 +605,71 @@ def export_session_markdown(
     return out_file
 
 
+
+
+BUILTIN_SNIPPETS: dict[str, dict[str, str]] = {
+    "python-cli": {
+        "title": "Python Argparse CLI Skeleton",
+        "lang": "python",
+        "code": (
+            "#!/usr/bin/env python3\n"
+            "import argparse\n\n"
+            "def main() -> None:\n"
+            "    parser = argparse.ArgumentParser(description=\"CLI Tool\")\n"
+            "    parser.add_argument(\"target\", help=\"Target host or file\")\n"
+            "    parser.add_argument(\"-v\", \"--verbose\", action=\"store_true\")\n"
+            "    args = parser.parse_args()\n"
+            "    print(f\"Running against {args.target} (verbose={args.verbose})\")\n\n"
+            "if __name__ == \"__main__\":\n"
+            "    main()"
+        ),
+    },
+    "bash-strict": {
+        "title": "Strict Bash Script Header",
+        "lang": "bash",
+        "code": (
+            "#!/usr/bin/env bash\n"
+            "set -euo pipefail\n"
+            "IFS=$'\\n\\t'\n\n"
+            "target=\"${1:?Usage: $0 <target>}\"\n"
+            "echo \"[+] Processing: $target\""
+        ),
+    },
+    "nmap-recon": {
+        "title": "Nmap Service & Default Script Scan",
+        "lang": "bash",
+        "code": "nmap -sC -sV -Pn -T4 -oA scan_output <target_ip_or_domain>",
+    },
+    "python-http": {
+        "title": "Python Stdlib JSON GET Request",
+        "lang": "python",
+        "code": (
+            "import json\n"
+            "from urllib.request import urlopen\n\n"
+            "with urlopen(\"https://httpbin.org/get\", timeout=10) as resp:\n"
+            "    data = json.loads(resp.read().decode(\"utf-8\"))\n"
+            "print(json.dumps(data, indent=2))"
+        ),
+    },
+}
+
+
+def render_snippet(query: str) -> str:
+    q = query.strip().lower()
+    if not q or q in ("list", "help"):
+        keys = ", ".join(f"`{k}`" for k in BUILTIN_SNIPPETS)
+        return f"### 🧩 Available Snippets\nUse `/snippet <name>`: {keys}"
+    for key, spec in BUILTIN_SNIPPETS.items():
+        if q == key or q in key or all(part in key for part in q.split()):
+            fence = "```"
+            return (
+                f"### 🧩 {spec['title']} (`{key}`)\n"
+                f"{fence}{spec['lang']}\n{spec['code']}\n{fence}"
+            )
+    keys = ", ".join(f"`{k}`" for k in BUILTIN_SNIPPETS)
+    return f"No snippet matched `{query}`. Available: {keys}"
+
+
 def get_knowledge_stats() -> list[tuple[str, int, int]]:
     rows: list[tuple[str, int, int]] = []
     if not DATA_DIR.exists():
@@ -1024,6 +1089,7 @@ class DevchatGUI(App[None]):
         self.voice_enabled: bool = bool(self.memory.get("voice_enabled", False))
         self._active_quiz: dict[str, Any] | None = None
         self._session_log: list[tuple[str, str]] = []
+        self._last_topic: str = ""
         self.entries = load_all_knowledge()
         self._busy = False
         self._splash_active = True
