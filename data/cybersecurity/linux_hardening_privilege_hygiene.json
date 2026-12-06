@@ -1,0 +1,57 @@
+[
+  {
+    "tag": "linux_least_privilege_sudoers",
+    "keywords": [
+      "sudoers",
+      "least privilege",
+      "visudo",
+      "root access",
+      "privilege escalation",
+      "sudo -l"
+    ],
+    "responses": [
+      "Audit effective `sudo` permissions with `sudo -l` and edit `/etc/sudoers` exclusively via `visudo` to catch syntax errors before saving. Grant command-specific `NOPASSWD` rules only when strictly required, never wildcard shells or editors."
+    ]
+  },
+  {
+    "tag": "linux_suid_sgid_permission_audit",
+    "keywords": [
+      "suid",
+      "sgid",
+      "chmod",
+      "file permissions",
+      "find perm",
+      "sticky bit"
+    ],
+    "responses": [
+      "Locate `SUID` and `SGID` binaries across the filesystem with `find / -perm /6000 -type f 2>/dev/null`. Keep world-writable directories protected with the sticky bit (`chmod +t`, like `/tmp` at `1777`) so users cannot delete or rename other users' files."
+    ]
+  },
+  {
+    "tag": "linux_systemd_service_sandboxing",
+    "keywords": [
+      "systemd hardening",
+      "protectsystem",
+      "nonewprivileges",
+      "privatetmp",
+      "service security"
+    ],
+    "responses": [
+      "Harden custom `systemd` units by setting `NoNewPrivileges=yes`, `ProtectSystem=strict`, `ProtectHome=yes`, and `PrivateTmp=yes` inside the `[Service]` section—limiting filesystem blast radius if a daemon is compromised."
+    ]
+  },
+  {
+    "tag": "linux_listening_ports_socket_audit",
+    "keywords": [
+      "ss -tulnp",
+      "open ports",
+      "listening sockets",
+      "ufw",
+      "local exposure",
+      "firewall"
+    ],
+    "responses": [
+      "Inspect active listening TCP/UDP sockets and owning processes with `ss -tulnp`. Bind local-only development services to `127.0.0.1` instead of `0.0.0.0` so containers and LAN peers cannot reach internal endpoints."
+    ]
+  }
+]

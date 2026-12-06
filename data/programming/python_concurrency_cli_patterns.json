@@ -1,0 +1,56 @@
+[
+  {
+    "tag": "python_subprocess_safe_execution",
+    "keywords": [
+      "subprocess.run",
+      "shell=false",
+      "command injection",
+      "shlex",
+      "external commands"
+    ],
+    "responses": [
+      "Invoke external commands in Python with `subprocess.run([\"cmd\", arg1, arg2], check=True, text=True)` and keep `shell=False` (the default) so user-controlled strings are passed as literal `argv` entries rather than interpreted by `/bin/sh`."
+    ]
+  },
+  {
+    "tag": "python_asyncio_taskgroup_concurrency",
+    "keywords": [
+      "asyncio",
+      "async await",
+      "taskgroup",
+      "gather",
+      "event loop",
+      "concurrency"
+    ],
+    "responses": [
+      "Use `asyncio` for I/O-bound concurrency (network probes, multiple HTTP/DNS checks) and prefer `async with asyncio.TaskGroup() as tg:` in Python 3.11+ so sibling tasks cancel cleanly if one task raises an exception."
+    ]
+  },
+  {
+    "tag": "python_pathlib_atomic_file_write",
+    "keywords": [
+      "pathlib",
+      "atomic write",
+      "os.replace",
+      "json save",
+      "file corruption",
+      "write_text"
+    ],
+    "responses": [
+      "Prevent half-written `memory.json` or config files during crashes by writing to a temporary sibling file (`path.with_suffix('.tmp')`), flushing, and swapping it atomically into place with `os.replace(tmp_path, target_path)`."
+    ]
+  },
+  {
+    "tag": "python_structured_logging_vs_print",
+    "keywords": [
+      "logging module",
+      "log level",
+      "stderr",
+      "tui logging",
+      "debug logs"
+    ],
+    "responses": [
+      "In terminal UI apps like `Textual`, route diagnostics to a rotating file via Python's `logging` module (`logging.FileHandler`) instead of `print()`, keeping stdout clean for TUI rendering while preserving timestamps and tracebacks."
+    ]
+  }
+]
