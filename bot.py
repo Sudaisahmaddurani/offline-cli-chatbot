@@ -572,6 +572,7 @@ def load_memory() -> dict[str, Any]:
         "voice_enabled": False,
         "quiz_score": 0,
         "quiz_streak": 0,
+        "saved_memories": [],
     }
     if not MEMORY_PATH.exists():
         return default
@@ -1217,6 +1218,37 @@ class DevchatGUI(App[None]):
 
 
 
+
+
+        if lower.startswith("/remember"):
+            fact = raw[len("/remember"):].strip()
+            if not fact:
+                return "Usage: `/remember <fact or preference to save>`"
+            memories = self.memory.setdefault("saved_memories", [])
+            if any(str(m).lower() == fact.lower() for m in memories):
+                return f"🧠 Already in saved memory:\n> {fact}"
+            memories.append(fact)
+            save_memory(self.memory)
+            return f"🧠 **Saved to Memory** (`#{len(memories)}`):\n> {fact}"
+
+        if lower == "/memories":
+            memories = self.memory.get("saved_memories", [])
+            if not memories:
+                return "🧠 No saved memories yet. Add one with `/remember <fact>`."
+            lines = [f"{idx}. {m}" for idx, m in enumerate(memories, start=1)]
+            return "### 🧠 Saved Memories (`memory.json`)\n" + "\n".join(lines)
+
+        if lower.startswith("/forget"):
+            arg = raw[len("/forget"):].strip()
+            memories = self.memory.get("saved_memories", [])
+            if not arg.isdigit():
+                return "Usage: `/forget <number>` (see `/memories` for numbers)"
+            idx = int(arg) - 1
+            if idx < 0 or idx >= len(memories):
+                return f"Memory `#{arg}` not found. Run `/memories` to view valid IDs."
+            removed = memories.pop(idx)
+            save_memory(self.memory)
+            return f"🗑️ Removed memory `#{arg}`:\n> {removed}"
 
         if lower.startswith("/fix"):
             target = raw[len("/fix"):].strip()
