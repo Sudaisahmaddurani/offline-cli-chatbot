@@ -1,0 +1,60 @@
+[
+  {
+    "tag": "net_tcp_three_way_handshake",
+    "keywords": [
+      "tcp handshake",
+      "syn",
+      "syn-ack",
+      "ack",
+      "rst",
+      "fin",
+      "tcp flags"
+    ],
+    "responses": [
+      "A standard **TCP connection** opens via `SYN` → `SYN-ACK` → `ACK`. Closed ports typically reply with `RST`, while filtered ports drop packets silently or return ICMP administratively prohibited messages."
+    ]
+  },
+  {
+    "tag": "net_nmap_scan_modes",
+    "keywords": [
+      "nmap",
+      "syn scan",
+      "-ss",
+      "-sv",
+      "-sc",
+      "service detection",
+      "port scanning"
+    ],
+    "responses": [
+      "In **Nmap**, `-sS` performs a half-open TCP SYN scan, `-sV` probes open ports for service/version banners, `-sC` runs default safe NSE scripts, and `-oA` saves output in normal, XML, and grepable formats."
+    ]
+  },
+  {
+    "tag": "net_wireshark_display_filters",
+    "keywords": [
+      "wireshark",
+      "display filter",
+      "pcap",
+      "tcp.stream",
+      "http.request",
+      "dns.qry.name"
+    ],
+    "responses": [
+      "Use targeted **Wireshark display filters** such as `ip.addr == 10.0.0.5`, `tcp.flags.syn == 1 && tcp.flags.ack == 0`, `dns.qry.name`, or `http.request` to isolate relevant flows inside large packet captures."
+    ]
+  },
+  {
+    "tag": "net_cidr_subnetting_basics",
+    "keywords": [
+      "cidr",
+      "subnet mask",
+      "/24",
+      "/16",
+      "network prefix",
+      "broadcast address"
+    ],
+    "responses": [
+      "**CIDR notation** (such as `192.168.1.0/24`) specifies how many leading bits belong to the network prefix—leaving $2^{(32 - n)} - 2$ usable host addresses in IPv4 subnets smaller than `/31`."
+    ]
+  }
+]

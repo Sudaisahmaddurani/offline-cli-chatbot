@@ -1,0 +1,57 @@
+[
+  {
+    "tag": "linux_socket_port_inspection",
+    "keywords": [
+      "ss",
+      "netstat",
+      "listening ports",
+      "open sockets",
+      "ss -tulnp",
+      "port audit"
+    ],
+    "responses": [
+      "Use `ss -tulnp` to inspect all listening TCP/UDP sockets along with their owning process IDs and binary names, helping you spot unexpected services bound to `0.0.0.0` or `::`."
+    ]
+  },
+  {
+    "tag": "linux_process_tree_inspection",
+    "keywords": [
+      "ps aux",
+      "pstree",
+      "proc",
+      "/proc",
+      "suspicious process",
+      "parent pid"
+    ],
+    "responses": [
+      "Inspect running processes with `ps auxf` or `pstree -p` and check `/proc/<pid>/exe` and `/proc/<pid>/cmdline` to verify the actual binary path and arguments of unfamiliar background tasks."
+    ]
+  },
+  {
+    "tag": "linux_suid_sgid_permissions",
+    "keywords": [
+      "suid",
+      "sgid",
+      "chmod",
+      "file permissions",
+      "privilege escalation",
+      "find perm"
+    ],
+    "responses": [
+      "Audit binaries with elevated execution bits using `find / -perm -4000 -type f 2>/dev/null` for **SUID** files and ensure sensitive configuration files use strict permissions (`600` or `640`) owned by the intended service user."
+    ]
+  },
+  {
+    "tag": "linux_journalctl_auth_monitoring",
+    "keywords": [
+      "journalctl",
+      "systemd logs",
+      "ssh logs",
+      "failed logins",
+      "log monitoring"
+    ],
+    "responses": [
+      "Query systemd service logs with `journalctl -u ssh -n 50 --no-pager` or follow live events with `journalctl -f` to investigate service crashes, unit restarts, and authentication anomalies."
+    ]
+  }
+]
