@@ -1,0 +1,57 @@
+[
+  {
+    "tag": "osint_passive_vs_active_recon",
+    "keywords": [
+      "passive recon",
+      "active recon",
+      "osint",
+      "reconnaissance",
+      "footprint",
+      "target scope"
+    ],
+    "responses": [
+      "**Passive reconnaissance** gathers publicly available information (DNS records, certificate logs, public documentation) without directly touching target infrastructure, whereas **active reconnaissance** interacts directly with target hosts and should stay strictly inside authorized scope."
+    ]
+  },
+  {
+    "tag": "osint_ct_logs_subdomain_enum",
+    "keywords": [
+      "certificate transparency",
+      "crt.sh",
+      "subdomain enumeration",
+      "san",
+      "dns records"
+    ],
+    "responses": [
+      "**Certificate Transparency (CT) logs** record issued TLS certificates—including Subject Alternative Names (`SAN`)—which often expose subdomains before or alongside DNS brute-forcing and zone/record lookups."
+    ]
+  },
+  {
+    "tag": "osint_opsec_research_hygiene",
+    "keywords": [
+      "opsec",
+      "operational security",
+      "fingerprint",
+      "metadata",
+      "compartmentalization",
+      "leaks"
+    ],
+    "responses": [
+      "Strong **OpSec** in research means separating personal identities from investigative workspaces, stripping unintended metadata before sharing files, and avoiding accidental leaks of tokens, API keys, or local paths."
+    ]
+  },
+  {
+    "tag": "osint_domain_infrastructure_mapping",
+    "keywords": [
+      "asn",
+      "bgp",
+      "whois",
+      "reverse dns",
+      "cdn",
+      "origin ip"
+    ],
+    "responses": [
+      "Mapping target infrastructure involves checking **ASN** ownership, `A`/`AAAA`/`MX`/`TXT` DNS records, and whether traffic sits behind a CDN or reverse proxy—while keeping in mind that shared hosting and CDN edges often host many unrelated domains."
+    ]
+  }
+]

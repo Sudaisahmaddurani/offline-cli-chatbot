@@ -1,0 +1,57 @@
+[
+  {
+    "tag": "git_atomic_commits_clean_diff",
+    "keywords": [
+      "git commit",
+      "git status",
+      "git diff",
+      "atomic commit",
+      "commit message",
+      "staging"
+    ],
+    "responses": [
+      "Keep commits **atomic and focused** on one logical change, inspect `git status` and `git diff` before staging, and write clear imperative commit messages (`feat: ...`, `fix: ...`) so history stays easy to audit and revert."
+    ]
+  },
+  {
+    "tag": "git_prevent_secret_leaks_gitignore",
+    "keywords": [
+      "gitignore",
+      "secrets",
+      "api keys",
+      "env file",
+      "git history leak",
+      "credentials"
+    ],
+    "responses": [
+      "Use `.gitignore` to exclude `.env`, local caches, and runtime state files (`memory.json`, `__pycache__`), and scan staged diffs before committing so credentials, private keys, or tokens never enter Git history."
+    ]
+  },
+  {
+    "tag": "git_ssh_remote_dns_diagnostics",
+    "keywords": [
+      "ssh github",
+      "name resolution",
+      "getent",
+      "git push",
+      "remote origin",
+      "ssh -t"
+    ],
+    "responses": [
+      "When `git push` over SSH fails with a hostname lookup error, test DNS resolution with `getent hosts github.com`, check your remote URL with `git remote -v`, and verify SSH key auth with `ssh -T git@github.com` once connectivity returns."
+    ]
+  },
+  {
+    "tag": "linux_py_compile_smoke_check",
+    "keywords": [
+      "py_compile",
+      "syntax check",
+      "python cli",
+      "smoke test",
+      "offline check"
+    ],
+    "responses": [
+      "Before committing Python edits in **DEVCHAT**, run `python3 -m py_compile bot.py` and `python3 -m json.tool` on modified JSON packs to catch syntax or formatting errors immediately without needing network access."
+    ]
+  }
+]
