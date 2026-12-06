@@ -370,6 +370,76 @@ SPINNER_GLYPHS = ["⠋", "⠙", "⠹", "⠸", "⠼", "⠴", "⠦", "⠧", "⠇",
 WAVE_CHARS = ["▁", "▂", "▃", "▄", "▅", "▆", "▇", "█"]
 
 
+
+
+ASCII_SHADE_RAMP = " .:-=+*#%@"
+
+
+def _seed_from_prompt(prompt: str) -> int:
+    total = 0
+    for idx, ch in enumerate(prompt.encode("utf-8")):
+        total = (total * 131 + ch * (idx + 7)) & 0xFFFFFFFF
+    return total or 0xA5A5A5A5
+
+
+def generate_cli_art(prompt: str, width: int = 44, height: int = 14) -> str:
+    seed = _seed_from_prompt(prompt)
+    pal = THEMES.get(UI_THEME, THEMES["cyber"])
+    accent = pal["accent"]
+    lines: list[str] = []
+    for y in range(height):
+        row_chars: list[str] = []
+        for x in range(width):
+            nx = (x / max(1, width - 1)) * 2.0 - 1.0
+            ny = (y / max(1, height - 1)) * 2.0 - 1.0
+            dist = (nx * nx + ny * ny) ** 0.5
+            wave = ((x * 3 + y * 5 + (seed % 29)) * 7 + int(dist * 19)) % len(ASCII_SHADE_RAMP)
+            if y == 0 or y == height - 1:
+                ch = "-" if x not in (0, width - 1) else "+"
+            elif x == 0 or x == width - 1:
+                ch = "|"
+            else:
+                ch = ASCII_SHADE_RAMP[wave]
+            row_chars.append(ch)
+        lines.append("".join(row_chars))
+    return "\n".join(lines)
+
+
+def write_png_file(prompt: str, out_dir: Path = Path("data/generated_images")) -> Path:
+    import struct
+    import zlib
+
+    out_dir.mkdir(parents=True, exist_ok=True)
+    slug = "".join(ch.lower() if ch.isalnum() else "_" for ch in prompt.strip())[:32].strip("_") or "cli_art"
+    seed = _seed_from_prompt(prompt)
+    out_file = out_dir / f"{slug}_{seed & 0xFFFF:04x}.png"
+
+    w, h = 128, 64
+    r_base = 30 + (seed & 0x7F)
+    g_base = 40 + ((seed >> 8) & 0x7F)
+    b_base = 70 + ((seed >> 16) & 0x7F)
+
+    raw_rows = bytearray()
+    for y in range(h):
+        raw_rows.append(0)  # filter type 0
+        for x in range(w):
+            val = ((x ^ y) + (seed & 0xFF) + ((x * y) // 32)) & 0xFF
+            r = min(255, (r_base + (val & 0x3F)) & 0xFF)
+            g = min(255, (g_base + ((val >> 2) & 0x3F)) & 0xFF)
+            b = min(255, (b_base + ((val >> 4) & 0x3F)) & 0xFF)
+            raw_rows.extend((r, g, b))
+
+    def chunk(ctype: bytes, data: bytes) -> bytes:
+        crc = zlib.crc32(ctype + data) & 0xFFFFFFFF
+        return struct.pack(">I", len(data)) + ctype + data + struct.pack(">I", crc)
+
+    ihdr = struct.pack(">IIBBBBB", w, h, 8, 2, 0, 0, 0)
+    idat = zlib.compress(bytes(raw_rows), level=6)
+    png_bytes = b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", ihdr) + chunk(b"IDAT", idat) + chunk(b"IEND", b"")
+    out_file.write_bytes(png_bytes)
+    return out_file
+
+
 def render_signal_wave(frame: int, busy: bool = False) -> Text:
     pal = THEMES.get(UI_THEME, THEMES["cyber"])
     accent = "#fbbf24" if busy else pal["accent"]
@@ -1280,6 +1350,19 @@ class DevchatGUI(App[None]):
             save_memory(self.memory)
             state_label = "ON 🔊" if self.voice_enabled else "OFF 🔇"
             return f"Offline voice output set to **{state_label}** and saved to `memory.json`."
+
+
+        if lower.startswith("/img"):
+            img_prompt = raw[len("/img"):].strip()
+            if not img_prompt:
+                return "Usage: `/img <description of image to generate in CLI>`"
+            art_block = generate_cli_art(img_prompt)
+            png_path = write_png_file(img_prompt)
+            return (
+                f"### 🖼️ CLI Image Generated: `{img_prompt}`\n"
+                f"- **Saved PNG:** `{png_path.as_posix()}`\n\n"
+                f"```text\n{art_block}\n```"
+            )
 
         if lower == "/pulse":
             rows = get_knowledge_stats()
