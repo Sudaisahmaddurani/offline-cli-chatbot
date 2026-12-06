@@ -1,0 +1,58 @@
+[
+  {
+    "tag": "proto_dns_resolution_dnssec",
+    "keywords": [
+      "dns resolution",
+      "recursive resolver",
+      "authoritative ns",
+      "dnssec",
+      "ttl",
+      "cache poisoning"
+    ],
+    "responses": [
+      "A **DNS lookup** walks from stub resolver → recursive resolver → Root → TLD → authoritative nameserver, caching answers by `TTL`. **DNSSEC** cryptographically signs DNS records (`RRSIG`) to prevent forged responses and cache poisoning."
+    ]
+  },
+  {
+    "tag": "proto_http_security_headers",
+    "keywords": [
+      "http headers",
+      "hsts",
+      "strict-transport-security",
+      "x-frame-options",
+      "referrer-policy"
+    ],
+    "responses": [
+      "Hardening web responses includes setting `Strict-Transport-Security` (**HSTS**) to enforce HTTPS, `X-Content-Type-Options: nosniff` to block MIME sniffing, `Content-Security-Policy` to restrict script origins, and `Referrer-Policy` to limit URL leakage."
+    ]
+  },
+  {
+    "tag": "proto_arp_dhcp_lan_basics",
+    "keywords": [
+      "arp",
+      "dhcp",
+      "dora",
+      "mac address",
+      "arp spoofing",
+      "default gateway"
+    ],
+    "responses": [
+      "**DHCP** assigns IP addresses on a local subnet via `Discover` → `Offer` → `Request` → `Acknowledge` (`DORA`), while **ARP** maps IPv4 addresses to layer-2 MAC addresses—making unauthenticated LANs vulnerable to ARP spoofing without dynamic ARP inspection."
+    ]
+  },
+  {
+    "tag": "proto_http_status_code_classes",
+    "keywords": [
+      "http status codes",
+      "200",
+      "301",
+      "401",
+      "403",
+      "429",
+      "502"
+    ],
+    "responses": [
+      "HTTP status classes signal request outcomes: `2xx` success (`200 OK`), `3xx` redirects (`301`/`302`), `4xx` client/auth errors (`401 Unauthorized`, `403 Forbidden`, `404 Not Found`, `429 Too Many Requests`), and `5xx` upstream/server faults (`500`, `502`, `503`)."
+    ]
+  }
+]

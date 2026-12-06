@@ -1,0 +1,58 @@
+[
+  {
+    "tag": "crypto_symmetric_vs_asymmetric",
+    "keywords": [
+      "symmetric encryption",
+      "asymmetric encryption",
+      "aes-gcm",
+      "rsa",
+      "ed25519",
+      "public key"
+    ],
+    "responses": [
+      "**Symmetric encryption** (`AES-256-GCM`, `ChaCha20-Poly1305`) uses one shared secret key for fast bulk data encryption, whereas **asymmetric cryptography** (`Ed25519`, `X25519`, `RSA`) uses a public/private key pair for key exchange and digital signatures."
+    ]
+  },
+  {
+    "tag": "crypto_tls13_handshake_pfs",
+    "keywords": [
+      "tls 1.3",
+      "handshake",
+      "forward secrecy",
+      "pfs",
+      "ecdhe",
+      "cipher suite"
+    ],
+    "responses": [
+      "**TLS 1.3** completes key agreement in a single round trip (`1-RTT`) using ephemeral Diffie-Hellman (`ECDHE`), guaranteeing **Perfect Forward Secrecy (PFS)** so past captured traffic cannot be decrypted even if a server's long-term private key is later compromised."
+    ]
+  },
+  {
+    "tag": "crypto_password_hashing_argon2",
+    "keywords": [
+      "password hashing",
+      "argon2id",
+      "bcrypt",
+      "salt",
+      "sha256 password",
+      "rainbow table"
+    ],
+    "responses": [
+      "Never store passwords with fast raw hashes like `SHA-256` or `MD5`. Use a memory-hard key derivation function such as **Argon2id** (or `bcrypt`) with a unique cryptographic **salt** per user to resist GPU brute-force attacks."
+    ]
+  },
+  {
+    "tag": "crypto_ssh_key_hygiene",
+    "keywords": [
+      "ssh key",
+      "ed25519",
+      "ssh-keygen",
+      "authorized_keys",
+      "ssh-agent",
+      "passphrase"
+    ],
+    "responses": [
+      "Generate modern SSH keys with `ssh-keygen -t ed25519`, protect the private key with a strong passphrase, keep `~/.ssh` at `700` and private keys at `600`, and disable password authentication in `/etc/ssh/sshd_config`."
+    ]
+  }
+]
