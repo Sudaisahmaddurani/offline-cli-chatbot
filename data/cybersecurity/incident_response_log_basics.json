@@ -1,0 +1,56 @@
+[
+  {
+    "tag": "ir_triage_and_timeline",
+    "keywords": [
+      "incident response",
+      "triage",
+      "timeline",
+      "logs",
+      "auth.log",
+      "syslog",
+      "detection"
+    ],
+    "responses": [
+      "Start incident triage by preserving volatile evidence, checking timestamps in UTC, correlating authentication and network logs, and building a clear event timeline before jumping to conclusions."
+    ]
+  },
+  {
+    "tag": "ir_containment_vs_eradication",
+    "keywords": [
+      "containment",
+      "eradication",
+      "recovery",
+      "isolate host",
+      "credential rotation"
+    ],
+    "responses": [
+      "**Containment** stops active spread quickly (isolating a host or revoking compromised tokens), **eradication** removes the root cause and persistence mechanisms, and **recovery** restores clean service with closer monitoring."
+    ]
+  },
+  {
+    "tag": "ir_ioc_and_lessons_learned",
+    "keywords": [
+      "ioc",
+      "indicators of compromise",
+      "post mortem",
+      "lessons learned",
+      "hardening"
+    ],
+    "responses": [
+      "Document verified **Indicators of Compromise (IoCs)** with context, close the entry vector that allowed access, and run a blameless post-incident review to tighten alerts and runbooks."
+    ]
+  },
+  {
+    "tag": "ir_least_privilege_blast_radius",
+    "keywords": [
+      "blast radius",
+      "least privilege",
+      "segmentation",
+      "iam",
+      "privilege escalation"
+    ],
+    "responses": [
+      "Restricting accounts and services to **least privilege** plus network/account segmentation shrinks an attacker's **blast radius** so a single compromised endpoint cannot easily pivot across systems."
+    ]
+  }
+]

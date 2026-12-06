@@ -1,0 +1,54 @@
+[
+  {
+    "tag": "git_bisect_regression_hunt",
+    "keywords": [
+      "git bisect",
+      "regression",
+      "find bug commit",
+      "git log",
+      "git blame"
+    ],
+    "responses": [
+      "Use `git bisect start`, mark a known bad commit (`git bisect bad`) and known good commit (`git bisect good`), and let Git binary-search the commit history to pinpoint the exact commit that introduced a bug."
+    ]
+  },
+  {
+    "tag": "git_staging_and_clean_diffs",
+    "keywords": [
+      "git add -p",
+      "patch staging",
+      "git diff",
+      "clean commits",
+      "working tree"
+    ],
+    "responses": [
+      "Stage hunk-by-hunk with `git add -p` and inspect `git diff --staged` before committing so unrelated edits or leftover debug snippets stay out of your commit history."
+    ]
+  },
+  {
+    "tag": "git_stash_and_branch_hygiene",
+    "keywords": [
+      "git stash",
+      "git checkout",
+      "git switch",
+      "branch hygiene",
+      "merge conflict"
+    ],
+    "responses": [
+      "Use `git stash push -m \"wip\"` to park half-finished edits cleanly when switching branches or pulling updates, and keep `main` in a clean, compiling state."
+    ]
+  },
+  {
+    "tag": "debug_minimal_repro_bisect",
+    "keywords": [
+      "debugging workflow",
+      "minimal reproduction",
+      "root cause",
+      "race condition",
+      "strace"
+    ],
+    "responses": [
+      "Isolate a **minimal reproducible case**, change one variable at a time, and verify root cause rather than stacking speculative workarounds on top of an unclear failure."
+    ]
+  }
+]
