@@ -447,6 +447,32 @@ def load_all_knowledge() -> list[dict[str, Any]]:
     return entries
 
 
+
+
+def get_current_date_snapshot() -> dict[str, str]:
+    now = datetime.now().astimezone()
+    tz_label = now.tzname() or "LOCAL"
+    return {
+        "iso_date": now.strftime("%Y-%m-%d"),
+        "full_date": now.strftime("%A, %B %d, %Y"),
+        "time_24": now.strftime("%H:%M:%S"),
+        "time_12": now.strftime("%I:%M %p"),
+        "tz": tz_label,
+        "week_num": now.strftime("%W"),
+        "day_of_year": now.strftime("%j"),
+    }
+
+
+def format_date_reply() -> str:
+    snap = get_current_date_snapshot()
+    return (
+        f"### 📅 Actual System Date & Time\n"
+        f"- **Date:** **{snap['full_date']}** (`{snap['iso_date']}`)\n"
+        f"- **Time:** **{snap['time_12']}** (`{snap['time_24']}` {snap['tz']})\n"
+        f"- **Calendar Context:** Week **{snap['week_num']}** · Day **{snap['day_of_year']}** of the year"
+    )
+
+
 def get_knowledge_stats() -> list[tuple[str, int, int]]:
     rows: list[tuple[str, int, int]] = []
     if not DATA_DIR.exists():
