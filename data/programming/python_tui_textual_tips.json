@@ -1,0 +1,54 @@
+[
+  {
+    "tag": "textual_layout_1fr_auto",
+    "keywords": [
+      "textual layout",
+      "1fr",
+      "auto height",
+      "verticalscroll",
+      "css grid",
+      "tui"
+    ],
+    "responses": [
+      "In Textual CSS, use `height: 1fr` on the scrollable message feed and fixed/auto heights on headers and input bars so the composer stays pinned at the bottom while messages scroll smoothly."
+    ]
+  },
+  {
+    "tag": "textual_smooth_timers_css",
+    "keywords": [
+      "textual animation",
+      "set_interval",
+      "ui lag",
+      "flicker",
+      "render performance"
+    ],
+    "responses": [
+      "Keep small live widgets (`set_interval`) scoped to compact status or animation boxes rather than re-styling every chat card on every tick, and use `scroll_end(animate=False)` during rapid updates."
+    ]
+  },
+  {
+    "tag": "textual_focus_and_keybindings",
+    "keywords": [
+      "input focus",
+      "bindings",
+      "on_key",
+      "shortcuts",
+      "enter key"
+    ],
+    "responses": [
+      "Call `.focus()` on your primary `Input` after clearing or switching panels, guard `on_key` handlers against active modal/splash states, and keep `BINDINGS` focused on essential actions."
+    ]
+  },
+  {
+    "tag": "textual_persistent_state_json",
+    "keywords": [
+      "memory.json",
+      "state persistence",
+      "settings",
+      "utf-8 json"
+    ],
+    "responses": [
+      "Load defaults safely with `setdefault` when reading `memory.json`, write with `encoding=\"utf-8\"`, and handle malformed or missing files gracefully so UI preferences never crash startup."
+    ]
+  }
+]

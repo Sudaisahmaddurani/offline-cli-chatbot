@@ -1,0 +1,56 @@
+[
+  {
+    "tag": "osint_passive_vs_active_recon",
+    "keywords": [
+      "passive recon",
+      "active recon",
+      "osint",
+      "reconnaissance",
+      "footprint"
+    ],
+    "responses": [
+      "**Passive reconnaissance** gathers public information from third-party sources (DNS records, certificate logs, public registries) without sending direct probe packets to the target, whereas **active reconnaissance** interacts directly with target hosts or services."
+    ]
+  },
+  {
+    "tag": "osint_dns_and_cert_logs",
+    "keywords": [
+      "dns enumeration",
+      "crt.sh",
+      "certificate transparency",
+      "nslookup",
+      "dig",
+      "subdomains"
+    ],
+    "responses": [
+      "**Certificate Transparency (CT) logs** and **DNS record queries** (`A`, `AAAA`, `MX`, `TXT`, `NS`, `CNAME`) reveal exposed subdomains, mail routing, and hosting infrastructure before running heavier port or service scans."
+    ]
+  },
+  {
+    "tag": "osint_metadata_and_opsec",
+    "keywords": [
+      "metadata",
+      "exif",
+      "opsec",
+      "digital footprint",
+      "anonymity",
+      "handle hygiene"
+    ],
+    "responses": [
+      "Public files, images, and cross-linked usernames often leak timestamps, device details, or account links. Good **OPSEC** separates personal and project identities, strips unwanted metadata, and verifies authorization before testing anything."
+    ]
+  },
+  {
+    "tag": "osint_source_verification",
+    "keywords": [
+      "fact checking",
+      "source verification",
+      "osint methodology",
+      "corroboration",
+      "archive"
+    ],
+    "responses": [
+      "Strong OSINT relies on **cross-corroborating independent sources**, checking timestamps and original context, and preserving snapshots so claims are backed by verifiable evidence rather than assumptions."
+    ]
+  }
+]
