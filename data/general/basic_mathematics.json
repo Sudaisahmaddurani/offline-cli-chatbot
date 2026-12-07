@@ -1,0 +1,66 @@
+[
+  {
+    "tag": "math_arithmetic_and_number_systems",
+    "keywords": [
+      "arithmetic",
+      "order of operations",
+      "pemdas",
+      "bodmas",
+      "binary",
+      "hexadecimal",
+      "fractions",
+      "percentages"
+    ],
+    "responses": [
+      "**Arithmetic & Number Bases:** Follow order of operations (**PEMDAS / BODMAS**: Parentheses/Brackets, Exponents/Orders, Multiplication/Division, Addition/Subtraction). **Decimal** is base-10, **Binary** is base-2 (bits), **Octal** is base-8, and **Hexadecimal** is base-16 (`0-9` and `a-f`), widely used for memory addresses, permissions, and byte dumps."
+    ]
+  },
+  {
+    "tag": "math_algebra_functions_and_equations",
+    "keywords": [
+      "algebra",
+      "linear equation",
+      "quadratic",
+      "exponents",
+      "logarithms",
+      "functions",
+      "variables"
+    ],
+    "responses": [
+      "**Algebra & Functions:** A function $f(x)$ maps each input $x$ to an output. Linear equations follow $y = mx + b$ (slope $m$, intercept $b$), exponents obey $a^m \\cdot a^n = a^{m+n}$, and logarithms invert exponentiation ($\\log_b(x) = y \\iff b^y = x$), often measuring scale or complexity."
+    ]
+  },
+  {
+    "tag": "math_geometry_and_trigonometry",
+    "keywords": [
+      "geometry",
+      "area",
+      "perimeter",
+      "volume",
+      "pythagorean theorem",
+      "trigonometry",
+      "sine",
+      "cosine",
+      "tangent"
+    ],
+    "responses": [
+      "**Geometry & Trigonometry:** For a right triangle with legs $a, b$ and hypotenuse $c$, the Pythagorean theorem gives $a^2 + b^2 = c^2$. Key circle and shape measures include area $A = \\pi r^2$ and circumference $C = 2\\pi r$, while basic trigonometry relates angles to ratios: $\\sin\theta = \frac{\text{opp}}{\text{hyp}}$, $\\cos\theta = \frac{\text{adj}}{\text{hyp}}$, and $\tan\theta = \frac{\text{opp}}{\text{adj}}$."
+    ]
+  },
+  {
+    "tag": "math_discrete_probability_and_stats",
+    "keywords": [
+      "discrete math",
+      "logic",
+      "boolean",
+      "set theory",
+      "probability",
+      "mean",
+      "median",
+      "standard deviation"
+    ],
+    "responses": [
+      "**Discrete Math, Probability & Statistics:** **Boolean logic** (`AND`, `OR`, `NOT`, `XOR`) underpins digital circuits and conditions; **sets** group distinct elements ($\\cup$ union, $\\cap$ intersection); **probability** ranges from $0$ to $1$ ($P(E) = \frac{\text{favorable}}{\text{total outcomes}}$); and central tendency uses **mean** (average) and **median** (middle value)."
+    ]
+  }
+]
