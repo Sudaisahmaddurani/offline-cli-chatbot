@@ -1087,6 +1087,66 @@ def run_codec_command(action: str, raw_arg: str) -> str:
         return f"❌ Codec error: `{exc}`"
 
 
+
+
+def calculate_subnet_info(raw_cidr: str) -> str:
+    import ipaddress
+
+    cidr = raw_cidr.strip()
+    if not cidr:
+        return (
+            "### 🌐 DEVCHAT Subnet Calculator (`/subnet <cidr>`)\n"
+            "- **IPv4 Example:** `/subnet 192.168.10.0/26`\n"
+            "- **IPv6 Example:** `/subnet 2001:db8:abcd::/64`\n"
+            "- **Reports:** Network, netmask/prefix, broadcast, usable host range, and host count."
+        )
+
+    try:
+        net = ipaddress.ip_network(cidr, strict=False)
+    except ValueError as exc:
+        return f"❌ Invalid CIDR `{cidr}`: `{exc}`"
+
+    nl = chr(10)
+    total_addrs = net.num_addresses
+
+    if isinstance(net, ipaddress.IPv4Network):
+        hosts = list(net.hosts())
+        if net.prefixlen == 32:
+            usable_count = 1
+            host_range = f"`{net.network_address}` (single host `/32`)"
+        elif net.prefixlen == 31:
+            usable_count = 2
+            host_range = f"`{net.network_address}` – `{net.broadcast_address}` (point-to-point `/31`)"
+        else:
+            usable_count = max(0, len(hosts))
+            host_range = f"`{hosts[0]}` – `{hosts[-1]}`" if hosts else "none"
+
+        lines = [
+            f"### 🌐 IPv4 Subnet Breakdown (`{net.with_prefixlen}`)",
+            f"- **Network Address:** `{net.network_address}`",
+            f"- **Subnet Mask:** `{net.netmask}` (`/{net.prefixlen}`)",
+            f"- **Wildcard Mask:** `{net.hostmask}`",
+            f"- **Broadcast Address:** `{net.broadcast_address}`",
+            f"- **Usable Host Range:** {host_range}",
+            f"- **Usable Hosts / Total Addresses:** `{usable_count}` / `{total_addrs}`",
+            f"- **Scope:** `{'Private' if net.is_private else 'Global/Public'}`",
+        ]
+        return nl.join(lines)
+
+    # IPv6 network
+    first_addr = net.network_address
+    last_addr = net.broadcast_address
+    lines = [
+        f"### 🌐 IPv6 Subnet Breakdown (`{net.with_prefixlen}`)",
+        f"- **Network Prefix:** `{net.network_address}/{net.prefixlen}`",
+        f"- **First Address:** `{first_addr}`",
+        f"- **Last Address:** `{last_addr}`",
+        f"- **Total Addresses:** `{total_addrs}`",
+        f"- **Scope:** `{'Private/ULA' if net.is_private else 'Global/Special'}`",
+    ]
+    return nl.join(lines)
+
+
 def get_knowledge_stats() -> list[tuple[str, int, int]]:
     rows: list[tuple[str, int, int]] = []
     if not DATA_DIR.exists():
