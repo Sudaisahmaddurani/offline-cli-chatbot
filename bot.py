@@ -1,4 +1,5 @@
 from __future__ import annotations
+import os
 
 import asyncio
 import json
@@ -770,6 +771,8 @@ def load_memory() -> dict[str, Any]:
         "quiz_score": 0,
         "quiz_streak": 0,
         "saved_memories": [],
+        "active_project": "general",
+        "project_notes": {},
     }
     if not MEMORY_PATH.exists():
         return default
@@ -785,7 +788,9 @@ def load_memory() -> dict[str, Any]:
 
 
 def save_memory(mem: dict[str, Any]) -> None:
-    MEMORY_PATH.write_text(json.dumps(mem, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    tmp = MEMORY_PATH.with_suffix(".json.tmp")
+    tmp.write_text(json.dumps(mem, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    os.replace(tmp, MEMORY_PATH)
 
 
 class MessageCard(Static):
