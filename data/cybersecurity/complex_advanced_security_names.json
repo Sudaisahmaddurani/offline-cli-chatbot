@@ -1,0 +1,66 @@
+[
+  {
+    "tag": "complex_crypto_primitives_and_attacks",
+    "keywords": [
+      "ecdsa",
+      "ed25519",
+      "hkdf",
+      "argon2id",
+      "side-channel",
+      "padding oracle",
+      "chosen-ciphertext",
+      "ind-cca2"
+    ],
+    "responses": [
+      "Complex Cryptography Terms: Ed25519 and ECDSA provide elliptic-curve signatures; HKDF derives subkeys cleanly from shared secrets; Argon2id resists GPU/ASIC brute-force password cracking; and padding-oracle or timing side-channel flaws leak plaintext or key bits through observable behavior."
+    ]
+  },
+  {
+    "tag": "complex_kernel_and_memory_concepts",
+    "keywords": [
+      "aslr",
+      "dep",
+      "nx bit",
+      "ebpf",
+      "cgroups",
+      "namespaces",
+      "seccomp",
+      "heap overflow",
+      "use-after-free"
+    ],
+    "responses": [
+      "Complex Kernel & Memory Terms: ASLR randomizes memory layouts and NX/DEP marks data pages non-executable; Linux namespaces and cgroups isolate processes and resource limits; seccomp filters syscalls; eBPF runs sandboxed kernel programs; and use-after-free or heap-overflow bugs arise from unsafe lifetime/bounds management."
+    ]
+  },
+  {
+    "tag": "complex_web_auth_and_protocol_flaws",
+    "keywords": [
+      "ssrf",
+      "csrf",
+      "xxe",
+      "deserialization",
+      "smuggling",
+      "pkce",
+      "mtls",
+      "cors"
+    ],
+    "responses": [
+      "Complex Web & Protocol Terms: SSRF tricks a server into making outbound requests to internal services; CSRF forces unwanted authenticated state changes; XXE abuses XML entity expansion; HTTP request smuggling exploits front-end/back-end parsing desyncs; and mTLS plus PKCE strengthen transport and OAuth/OIDC flows."
+    ]
+  },
+  {
+    "tag": "complex_distributed_and_consensus_names",
+    "keywords": [
+      "raft",
+      "paxos",
+      "byzantine fault tolerance",
+      "cap theorem",
+      "idempotency",
+      "race condition",
+      "toctou"
+    ],
+    "responses": [
+      "Complex Systems & Concurrency Terms: Raft and Paxos coordinate replicated state logs; Byzantine fault tolerance handles nodes that lie or behave arbitrarily; idempotency keeps retries safe; and TOCTOU (time-of-check to time-of-use) is a race condition between validating a state and using it."
+    ]
+  }
+]
