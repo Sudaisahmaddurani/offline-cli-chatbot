@@ -775,6 +775,200 @@ def get_git_sync_status() -> str:
     return nl.join(out)
 
 
+
+
+def solve_math_query(query: str) -> str:
+    import ast
+    import math
+    import re
+
+    q = query.strip()
+    if not q:
+        return (
+            "### 🧮 DEVCHAT Math Engine (`/calc`)\n"
+            "- **Expressions:** `/calc (2**10 + sqrt(144)) / 4` or `/calc sin(pi/6) + log10(1000)`\n"
+            "- **Bases & Combinatorics:** `/calc 0xff + 0b1010`, `/calc comb(10, 3)`, `/calc gcd(84, 126)`\n"
+            "- **Linear Equation:** `/calc solve 3x + 7 = 22`\n"
+            "- **Quadratic (`ax^2 + bx + c = 0`):** `/calc quad 1 -5 6`"
+        )
+
+    low = q.lower()
+
+    # Quadratic helper: /calc quad a b c
+    if low.startswith("quad "):
+        parts = re.findall(r"[+-]?\d+(?:\.\d+)?", q[5:])
+        if len(parts) != 3:
+            return "Usage: `/calc quad <a> <b> <c>` for $ax^2 + bx + c = 0$ (e.g., `/calc quad 1 -5 6`)."
+        a, b, c = (float(x) for x in parts)
+        if a == 0:
+            return "Leading coefficient `a` cannot be zero for a quadratic equation."
+        disc = b * b - 4 * a * c
+        if disc > 0:
+            r1 = (-b + math.sqrt(disc)) / (2 * a)
+            r2 = (-b - math.sqrt(disc)) / (2 * a)
+            return f"### 🧮 Quadratic Roots (`{a}x² + {b}x + {c} = 0`)\n- Discriminant $\Delta = {disc:g} > 0$\n- $x_1 = {r1:g}$, $x_2 = {r2:g}$"
+        if disc == 0:
+            r = -b / (2 * a)
+            return f"### 🧮 Repeated Quadratic Root (`{a}x² + {b}x + {c} = 0`)\n- Discriminant $\Delta = 0$\n- $x = {r:g}$"
+        real = -b / (2 * a)
+        imag = math.sqrt(-disc) / (2 * a)
+        return f"### 🧮 Complex Quadratic Roots (`{a}x² + {b}x + {c} = 0`)\n- Discriminant $\Delta = {disc:g} < 0$\n- $x = {real:g} \pm {imag:g}i$"
+
+    # Linear single-variable solver: /calc solve 2x + 3 = 11
+    if low.startswith("solve ") and "=" in q:
+        expr_eq = q[6:].strip()
+        lhs_s, rhs_s = expr_eq.split("=", 1)
+        allowed_names = {
+            "pi": math.pi, "e": math.e, "sqrt": math.sqrt,
+            "sin": math.sin, "cos": math.cos, "tan": math.tan,
+            "abs": abs, "round": round,
+        }
+
+        def eval_lin(side: str, x_val: float) -> float:
+            norm = side.replace("^", "**").replace(" ", "")
+            norm = re.sub(r"(\d(?:\.\d+)?)([xX(])", r"\1*\2", norm)
+            norm = re.sub(r"\)([xX(0-9])", r")*\1", norm)
+            tree = ast.parse(norm, mode="eval")
+            env = dict(allowed_names)
+            env["x"] = x_val
+            env["X"] = x_val
+
+            def _ev(node: ast.AST) -> float:
+                if isinstance(node, ast.Expression):
+                    return _ev(node.body)
+                if isinstance(node, ast.Constant) and isinstance(node.value, (int, float)):
+                    return float(node.value)
+                if isinstance(node, ast.Name) and node.id in env and isinstance(env[node.id], (int, float)):
+                    return float(env[node.id])
+                if isinstance(node, ast.UnaryOp) and isinstance(node.op, (ast.UAdd, ast.USub)):
+                    val = _ev(node.operand)
+                    return val if isinstance(node.op, ast.UAdd) else -val
+                if isinstance(node, ast.BinOp):
+                    l_v, r_v = _ev(node.left), _ev(node.right)
+                    if isinstance(node.op, ast.Add):
+                        return l_v + r_v
+                    if isinstance(node.op, ast.Sub):
+                        return l_v - r_v
+                    if isinstance(node.op, ast.Mult):
+                        return l_v * r_v
+                    if isinstance(node.op, ast.Div):
+                        return l_v / r_v
+                    if isinstance(node.op, ast.Pow):
+                        return l_v ** r_v
+                raise ValueError("Unsupported linear term")
+
+            return _ev(tree)
+
+        try:
+            # For linear f(x) = LHS(x) - RHS(x) = m*x + k:
+            k0 = eval_lin(lhs_s, 0.0) - eval_lin(rhs_s, 0.0)
+            k1 = eval_lin(lhs_s, 1.0) - eval_lin(rhs_s, 1.0)
+            slope = k1 - k0
+            if abs(slope) < 1e-12:
+                return "Equation has no unique single-variable linear solution."
+            sol = -k0 / slope
+            return f"### 🧮 Solved Equation\n`{expr_eq}` $\implies$ **$x = {sol:g}$**"
+        except Exception:
+            return "Could not parse equation. Try `/calc solve 3x + 7 = 22` or `/calc quad 1 -5 6`."
+
+    # Safe AST arithmetic & math functions evaluator
+    safe_funcs = {
+        "sqrt": math.sqrt,
+        "cbrt": getattr(math, "cbrt", lambda x: x ** (1.0 / 3.0)),
+        "sin": math.sin,
+        "cos": math.cos,
+        "tan": math.tan,
+        "asin": math.asin,
+        "acos": math.acos,
+        "atan": math.atan,
+        "sinh": math.sinh,
+        "cosh": math.cosh,
+        "tanh": math.tanh,
+        "log": math.log,
+        "log10": math.log10,
+        "log2": math.log2,
+        "exp": math.exp,
+        "abs": abs,
+        "round": round,
+        "floor": math.floor,
+        "ceil": math.ceil,
+        "factorial": math.factorial,
+        "gcd": math.gcd,
+        "lcm": math.lcm,
+        "comb": math.comb,
+        "perm": math.perm,
+    }
+    safe_consts = {"pi": math.pi, "e": math.e, "tau": math.tau}
+
+    expr_clean = q.replace("^", "**")
+    try:
+        parsed = ast.parse(expr_clean, mode="eval")
+    except SyntaxError as exc:
+        return f"❌ Math syntax error: `{exc.msg}`"
+
+    def _eval_ast(node: ast.AST):
+        if isinstance(node, ast.Expression):
+            return _eval_ast(node.body)
+        if isinstance(node, ast.Constant) and isinstance(node.value, (int, float)):
+            return node.value
+        if isinstance(node, ast.Name):
+            if node.id in safe_consts:
+                return safe_consts[node.id]
+            raise ValueError(f"Unknown symbol `{node.id}`")
+        if isinstance(node, ast.UnaryOp):
+            operand = _eval_ast(node.operand)
+            if isinstance(node.op, ast.UAdd):
+                return +operand
+            if isinstance(node.op, ast.USub):
+                return -operand
+            raise ValueError("Unsupported unary operator")
+        if isinstance(node, ast.BinOp):
+            left = _eval_ast(node.left)
+            right = _eval_ast(node.right)
+            if isinstance(node.op, ast.Add):
+                return left + right
+            if isinstance(node.op, ast.Sub):
+                return left - right
+            if isinstance(node.op, ast.Mult):
+                return left * right
+            if isinstance(node.op, ast.Div):
+                if right == 0:
+                    raise ZeroDivisionError("Division by zero")
+                return left / right
+            if isinstance(node.op, ast.FloorDiv):
+                if right == 0:
+                    raise ZeroDivisionError("Floor division by zero")
+                return left // right
+            if isinstance(node.op, ast.Mod):
+                if right == 0:
+                    raise ZeroDivisionError("Modulo by zero")
+                return left % right
+            if isinstance(node.op, ast.Pow):
+                return left ** right
+            raise ValueError("Unsupported binary operator")
+        if isinstance(node, ast.Call) and isinstance(node.func, ast.Name):
+            fname = node.func.id
+            if fname not in safe_funcs:
+                raise ValueError(f"Function `{fname}` is not allowed")
+            args = [_eval_ast(a) for a in node.args]
+            return safe_funcs[fname](*args)
+        raise ValueError("Disallowed expression construct")
+
+    try:
+        result = _eval_ast(parsed)
+    except Exception as exc:
+        return f"❌ Calculation error: `{exc}`"
+
+    if isinstance(result, float):
+        formatted = f"{result:.10g}"
+    elif isinstance(result, int):
+        formatted = f"{result} (`0x{result:x}` / `0b{result:b}`)" if abs(result) < 10**18 else str(result)
+    else:
+        formatted = str(result)
+
+    return f"### 🧮 Result\n- **Input:** `{q}`\n- **Value:** **{formatted}**"
+
+
 def get_knowledge_stats() -> list[tuple[str, int, int]]:
     rows: list[tuple[str, int, int]] = []
     if not DATA_DIR.exists():
