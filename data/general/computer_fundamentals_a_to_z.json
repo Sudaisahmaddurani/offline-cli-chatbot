@@ -1,0 +1,78 @@
+[
+  {
+    "tag": "comp_a_to_z_a_to_f",
+    "keywords": [
+      "algorithm",
+      "api",
+      "binary",
+      "bit",
+      "byte",
+      "cache",
+      "compiler",
+      "cpu",
+      "dns",
+      "encryption",
+      "file system",
+      "firmware"
+    ],
+    "responses": [
+      "**A–F Core Computing:** **Algorithm** (step-by-step problem recipe), **API** (defined interface between software components), **Binary / Bit / Byte** (base-2 digits; 8 bits = 1 byte), **Cache** (fast memory layer holding frequent data), **Compiler** (translates source code into machine code), **CPU** (executes instructions via ALU, registers, and control unit), **DNS** (maps domain names to IP addresses), **Encryption** (scrambles data using cryptographic keys), **File System** (organizes files/directories on storage), and **Firmware** (low-level software stored in non-volatile hardware memory)."
+    ]
+  },
+  {
+    "tag": "comp_a_to_z_g_to_n",
+    "keywords": [
+      "gpu",
+      "hardware",
+      "http",
+      "https",
+      "ip address",
+      "json",
+      "kernel",
+      "latency",
+      "linux",
+      "memory",
+      "ram",
+      "network"
+    ],
+    "responses": [
+      "**G–N Core Computing:** **GPU** (parallel processor for graphics and compute), **Hardware** (physical components), **HTTP / HTTPS** (web application protocol; HTTPS adds TLS encryption), **IP Address** (network host identifier), **JSON** (human-readable structured data format), **Kernel** (OS core managing hardware, processes, and memory), **Latency** (delay between request and response), **Linux** (open-source Unix-like operating system), **Memory / RAM** (volatile working memory for active data), and **Network** (interconnected devices exchanging packets)."
+    ]
+  },
+  {
+    "tag": "comp_a_to_z_o_to_t",
+    "keywords": [
+      "operating system",
+      "packet",
+      "port",
+      "process",
+      "queue",
+      "router",
+      "shell",
+      "ssh",
+      "storage",
+      "tcp",
+      "terminal"
+    ],
+    "responses": [
+      "**O–T Core Computing:** **Operating System** (coordinates hardware resources and user programs), **Packet** (formatted unit of network data), **Port** (16-bit logical endpoint number on a host), **Process** (running program instance with its own address space), **Queue** (FIFO data structure), **Router** (forwards packets between networks), **Shell** (command interpreter), **SSH** (encrypted remote login/transport protocol), **Storage** (persistent SSD/HDD media), **TCP** (reliable ordered connection stream protocol), and **Terminal** (text interface to a shell or TUI)."
+    ]
+  },
+  {
+    "tag": "comp_a_to_z_u_to_z",
+    "keywords": [
+      "udp",
+      "url",
+      "user interface",
+      "virtual machine",
+      "vpn",
+      "webhook",
+      "xml",
+      "yaml",
+      "zero trust"
+    ],
+    "responses": [
+      "**U–Z Core Computing:** **UDP** (low-overhead connectionless transport protocol), **URL** (web resource address), **User Interface (UI)** (visual/text controls for user interaction), **Virtual Machine (VM)** (emulated or hypervisor-isolated computer), **VPN** (encrypted tunnel over a network), **Webhook** (event-driven HTTP callback), **XML / YAML** (structured markup/config formats), and **Zero Trust** (security model verifying every request regardless of network location)."
+    ]
+  }
+]
