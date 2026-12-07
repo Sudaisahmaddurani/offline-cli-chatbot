@@ -1,0 +1,58 @@
+[
+  {
+    "tag": "ca_2026_ai_governance_agents",
+    "keywords": [
+      "current affairs",
+      "2026",
+      "ai governance",
+      "agentic ai",
+      "ai regulation",
+      "frontier models"
+    ],
+    "responses": [
+      "2026 AI & Tech Landscape: Enterprise and developer workflows shifted rapidly toward autonomous multi-step AI agents, local/edge inference optimization, and stricter global compliance frameworks requiring audit trails, watermarking, and safety evaluations."
+    ]
+  },
+  {
+    "tag": "ca_2026_cybersecurity_pqc_supply_chain",
+    "keywords": [
+      "current affairs",
+      "post quantum",
+      "pqc",
+      "supply chain security",
+      "zero day",
+      "cyber defense 2026"
+    ],
+    "responses": [
+      "2026 Cybersecurity Trends: Organizations accelerated migration toward NIST-standardized post-quantum cryptography (ML-KEM / ML-DSA) to counter harvest-now-decrypt-later threats, alongside mandatory SBOMs and automated package-registry scanning against supply-chain attacks."
+    ]
+  },
+  {
+    "tag": "ca_2026_semiconductors_energy_grid",
+    "keywords": [
+      "current affairs",
+      "semiconductors",
+      "data centers",
+      "clean energy",
+      "grid capacity",
+      "chips"
+    ],
+    "responses": [
+      "2026 Compute & Energy Infrastructure: Rapid data-center expansion made electrical grid capacity, nuclear/renewable power purchase agreements, and regional semiconductor fabrication resilience central geopolitical priorities."
+    ]
+  },
+  {
+    "tag": "ca_2026_space_and_global_economy",
+    "keywords": [
+      "current affairs",
+      "artemis",
+      "low earth orbit",
+      "satellite internet",
+      "global economy",
+      "inflation 2026"
+    ],
+    "responses": [
+      "2026 Space & Macro Developments: Low-Earth-orbit satellite constellations expanded direct-to-cell connectivity worldwide, lunar exploration programs advanced crewed deep-space testing, and central banks balanced disinflation progress against sovereign debt and trade realignment."
+    ]
+  }
+]
