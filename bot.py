@@ -1147,6 +1147,65 @@ def calculate_subnet_info(raw_cidr: str) -> str:
     return nl.join(lines)
 
 
+
+
+def inspect_file_hash_and_entropy(raw_path: str) -> str:
+    import hashlib
+    import math
+
+    target_str = raw_path.strip().strip('"').strip("'")
+    if not target_str:
+        return (
+            "### 🔐 DEVCHAT File Hash & Entropy (`/hash <filepath>`)\n"
+            "- **Example:** `/hash bot.py` or `/hash data/exports/devchat_export.md`\n"
+            "- **Reports:** File size, `MD5`, `SHA-1`, `SHA-256`, and Shannon entropy (`0.0–8.0` bits/byte)."
+        )
+
+    target = Path(target_str).expanduser()
+    if not target.exists():
+        return f"❌ File not found: `{target}`"
+    if not target.is_file():
+        return f"❌ Path is not a regular file: `{target}`"
+
+    try:
+        data = target.read_bytes()
+    except Exception as exc:
+        return f"❌ Could not read `{target}`: `{exc}`"
+
+    size_bytes = len(data)
+    md5_hex = hashlib.md5(data).hexdigest()
+    sha1_hex = hashlib.sha1(data).hexdigest()
+    sha256_hex = hashlib.sha256(data).hexdigest()
+
+    entropy = 0.0
+    if size_bytes > 0:
+        counts = [0] * 256
+        for b in data:
+            counts[b] += 1
+        for c in counts:
+            if c:
+                prob = c / size_bytes
+                entropy -= prob * math.log2(prob)
+
+    if entropy >= 7.5:
+        profile = "High randomness (compressed, encrypted, or packed binary)"
+    elif entropy >= 5.0:
+        profile = "Moderate/mixed structure (code, JSON, or structured data)"
+    else:
+        profile = "Low entropy (repetitive text, zeros, or sparse data)"
+
+    nl = chr(10)
+    lines = [
+        f"### 🔐 File Hash & Entropy (`{target.as_posix()}`)",
+        f"- **Size:** `{size_bytes:,}` bytes",
+        f"- **Shannon Entropy:** `{entropy:.4f}` bits/byte — *{profile}*",
+        f"- **MD5:** `{md5_hex}`",
+        f"- **SHA-1:** `{sha1_hex}`",
+        f"- **SHA-256:** `{sha256_hex}`",
+    ]
+    return nl.join(lines)
+
+
 def get_knowledge_stats() -> list[tuple[str, int, int]]:
     rows: list[tuple[str, int, int]] = []
     if not DATA_DIR.exists():
