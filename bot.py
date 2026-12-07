@@ -672,6 +672,109 @@ def render_snippet(query: str) -> str:
     return f"No snippet matched `{query}`. Available: {keys}"
 
 
+
+
+def get_real_sys_snapshot(vault_count: int) -> str:
+    import platform
+    import shutil
+    import subprocess
+
+    mem_total_mb = 0
+    mem_avail_mb = 0
+    meminfo = Path("/proc/meminfo")
+    if meminfo.exists():
+        for line in meminfo.read_text(encoding="utf-8", errors="replace").splitlines():
+            if line.startswith("MemTotal:"):
+                mem_total_mb = int(line.split()[1]) // 1024
+            elif line.startswith("MemAvailable:"):
+                mem_avail_mb = int(line.split()[1]) // 1024
+
+    disk = shutil.disk_usage(Path.home())
+    free_gb = disk.free / (1024 ** 3)
+    total_gb = disk.total / (1024 ** 3)
+
+    uptime_str = "unknown"
+    uptime_file = Path("/proc/uptime")
+    if uptime_file.exists():
+        secs = int(float(uptime_file.read_text(encoding="utf-8").split()[0]))
+        hrs, rem = divmod(secs, 3600)
+        mins = rem // 60
+        uptime_str = f"{hrs}h {mins}m"
+
+    branch = "unknown"
+    try:
+        res = subprocess.run(
+            ["git", "rev-parse", "--abbrev-ref", "HEAD"],
+            capture_output=True, text=True, timeout=2, check=False
+        )
+        if res.returncode == 0:
+            branch = res.stdout.strip()
+    except Exception:
+        pass
+
+    return (
+        "### 🖥️ System & Environment Telemetry\n"
+        f"- **Host / Python:** `{platform.node()}` · Python `{platform.python_version()}`\n"
+        f"- **Memory (RAM):** `{mem_avail_mb} MB` available / `{mem_total_mb} MB` total\n"
+        f"- **Disk (`~`):** `{free_gb:.1f} GB` free / `{total_gb:.1f} GB` total\n"
+        f"- **Container Uptime:** `{uptime_str}`\n"
+        f"- **Git Branch / Vault:** `{branch}` · `{vault_count}` indexed vault cards"
+    )
+
+
+def get_git_sync_status() -> str:
+    import socket
+    import subprocess
+
+    dns_ok = False
+    dns_detail = "Unresolved (offline or container DNS hiccup)"
+    try:
+        infos = socket.getaddrinfo("github.com", 22, proto=socket.IPPROTO_TCP)
+        if infos:
+            dns_ok = True
+            dns_detail = f"Resolved (`{infos[0][4][0]}`)"
+    except Exception as exc:
+        dns_detail = f"Failed (`{type(exc).__name__}`)"
+
+    ahead_lines: list[str] = []
+    dirty_lines: list[str] = []
+    try:
+        ahead = subprocess.run(
+            ["git", "log", "--oneline", "origin/main..HEAD"],
+            capture_output=True, text=True, timeout=3, check=False
+        )
+        if ahead.returncode == 0 and ahead.stdout.strip():
+            ahead_lines = ahead.stdout.strip().splitlines()
+
+        dirty = subprocess.run(
+            ["git", "status", "--porcelain"],
+            capture_output=True, text=True, timeout=3, check=False
+        )
+        if dirty.returncode == 0 and dirty.stdout.strip():
+            dirty_lines = dirty.stdout.strip().splitlines()
+    except Exception as exc:
+        return f"⚠️ Git check failed: `{exc}`"
+
+    nl = chr(10)
+    out = [
+        "### 🔄 Git & Network Sync Check",
+        f"- **GitHub DNS:** {dns_detail}",
+        f"- **Unpushed Commits (`origin/main..HEAD`):** `{len(ahead_lines)}`",
+        f"- **Uncommitted Changes:** `{len(dirty_lines)}` file(s)",
+    ]
+    if ahead_lines:
+        out.append("- **Queued Commits:**")
+        for ln in ahead_lines[:5]:
+            out.append(f"  - `{ln}`")
+    if dns_ok and ahead_lines:
+        out.append("\n✅ DNS is reachable—run `git push origin main` in your shell to sync.")
+    elif not dns_ok and ahead_lines:
+        out.append("\n⏳ Commits are safely stored locally; retry `git push origin main` once DNS recovers.")
+    else:
+        out.append("\n✅ Local repository is clean and synced.")
+    return nl.join(out)
+
+
 def get_knowledge_stats() -> list[tuple[str, int, int]]:
     rows: list[tuple[str, int, int]] = []
     if not DATA_DIR.exists():
