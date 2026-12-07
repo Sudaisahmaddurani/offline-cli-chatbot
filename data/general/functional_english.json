@@ -1,0 +1,59 @@
+[
+  {
+    "tag": "eng_parts_of_speech_and_clauses",
+    "keywords": [
+      "parts of speech",
+      "grammar",
+      "subject",
+      "verb",
+      "clause",
+      "independent clause",
+      "sentence structure"
+    ],
+    "responses": [
+      "Grammar and Clauses: A complete sentence needs an independent clause with a subject and finite verb expressing a complete thought. Dependent clauses attach to an independent clause, and joining two independent clauses with only a comma creates a comma splice."
+    ]
+  },
+  {
+    "tag": "eng_active_passive_and_tenses",
+    "keywords": [
+      "active voice",
+      "passive voice",
+      "verb tense",
+      "tense consistency",
+      "subject verb agreement",
+      "grammar rules"
+    ],
+    "responses": [
+      "Voice and Tense Hygiene: Active voice states the actor before the action directly, while passive voice emphasizes the object or result when appropriate. Keep verb tenses consistent across steps and match verb number to the head noun of the subject."
+    ]
+  },
+  {
+    "tag": "eng_clear_technical_and_academic_writing",
+    "keywords": [
+      "technical writing",
+      "clarity",
+      "concise writing",
+      "paragraph structure",
+      "topic sentence",
+      "formal tone"
+    ],
+    "responses": [
+      "Clear Technical and Academic Prose: Open each paragraph with a clear topic sentence, use concrete verbs rather than filler phrases, keep sentences focused on one idea, and match tone to technical documentation or academic standards."
+    ]
+  },
+  {
+    "tag": "eng_vocabulary_precision_and_confusables",
+    "keywords": [
+      "vocabulary",
+      "affect vs effect",
+      "principle vs principal",
+      "its vs it's",
+      "commonly confused words",
+      "word choice"
+    ],
+    "responses": [
+      "Commonly Confused Words: Affect usually acts as a verb meaning to influence, whereas effect usually acts as a noun meaning a result. Its shows possession, while it's contracts it is or it has. Principle denotes a rule or standard, while principal denotes a main role or sum."
+    ]
+  }
+]
