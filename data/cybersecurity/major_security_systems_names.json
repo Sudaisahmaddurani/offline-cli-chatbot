@@ -1,0 +1,67 @@
+[
+  {
+    "tag": "big_names_network_packet_ids",
+    "keywords": [
+      "wireshark",
+      "nmap",
+      "zeek",
+      "suricata",
+      "snort",
+      "tcpdump",
+      "packet analysis",
+      "ids"
+    ],
+    "responses": [
+      "Network & Packet Big Names: Wireshark inspects captured packets interactively, Nmap maps live hosts and exposed services, Zeek generates rich network security logs and protocol telemetry, and Suricata / Snort perform signature and rule-based intrusion detection."
+    ]
+  },
+  {
+    "tag": "big_names_siem_endpoint_dfir",
+    "keywords": [
+      "wazuh",
+      "osquery",
+      "velociraptor",
+      "falco",
+      "yara",
+      "siem",
+      "edr",
+      "dfir"
+    ],
+    "responses": [
+      "Endpoint, SIEM & DFIR Big Names: Wazuh unifies SIEM log analysis, file integrity monitoring, and compliance checks; osquery lets you query host state with SQL; Velociraptor supports DFIR artifact collection and hunting; and YARA / YARA-X and Falco power pattern matching and runtime container/kernel event detection."
+    ]
+  },
+  {
+    "tag": "big_names_appsec_vuln_scanners",
+    "keywords": [
+      "owasp zap",
+      "trivy",
+      "semgrep",
+      "sonarqube",
+      "trufflehog",
+      "metasploit",
+      "nuclei",
+      "sast",
+      "dast"
+    ],
+    "responses": [
+      "AppSec & Vulnerability Big Names: Semgrep and SonarQube run static code analysis (SAST), TruffleHog scans for leaked secrets, OWASP ZAP tests web apps dynamically (DAST), Trivy scans containers and dependencies, and Nuclei and Metasploit support template-driven checks and authorized exploitation workflows."
+    ]
+  },
+  {
+    "tag": "big_names_linux_git_cryptography",
+    "keywords": [
+      "linux kernel",
+      "git",
+      "openssl",
+      "ssh",
+      "systemd",
+      "docker",
+      "kubernetes",
+      "python"
+    ],
+    "responses": [
+      "Core Systems & Dev Big Names: The Linux kernel and systemd manage hardware, processes, and service isolation; Git tracks distributed source history; OpenSSH secures remote shells and tunnels; Docker and Kubernetes package and orchestrate containers; and Python drives rapid CLI, automation, and security tooling."
+    ]
+  }
+]
