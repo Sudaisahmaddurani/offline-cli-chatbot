@@ -1,0 +1,54 @@
+[
+  {
+    "tag": "sec_allowlist_over_blocklist_validation",
+    "keywords": [
+      "input validation",
+      "allowlist",
+      "denylist",
+      "sanitization",
+      "untrusted input"
+    ],
+    "responses": [
+      "Validate untrusted inputs using strict **allow-lists** (expected types, length bounds, allowed characters or enums) rather than trying to patch a block-list of bad strings after the fact."
+    ]
+  },
+  {
+    "tag": "sec_path_traversal_pathlib_resolve",
+    "keywords": [
+      "path traversal",
+      "../",
+      "path.resolve",
+      "relative_to",
+      "file path security"
+    ],
+    "responses": [
+      "Prevent **path traversal** when saving user-supplied filenames or paths by resolving paths with `.resolve()` and verifying they stay inside the intended base directory (`target.resolve().is_relative_to(base_dir.resolve())`)."
+    ]
+  },
+  {
+    "tag": "sec_parameterized_queries_no_fstring_sql",
+    "keywords": [
+      "sql injection",
+      "parameterized query",
+      "prepared statement",
+      "f-string query",
+      "database security"
+    ],
+    "responses": [
+      "Never build SQL or shell commands by interpolating untrusted values via f-strings or string concatenation; always use **parameterized queries** (bound placeholders) or argument arrays so data stays distinct from executable syntax."
+    ]
+  },
+  {
+    "tag": "sec_safe_json_and_config_parsing",
+    "keywords": [
+      "json parsing",
+      "config validation",
+      "malformed json",
+      "defaults",
+      "exception handling"
+    ],
+    "responses": [
+      "Treat local JSON files and user configs as untrusted on disk: parse inside `try/except`, validate expected types (`isinstance(..., dict)` / `list`), and fall back cleanly to safe defaults instead of crashing on malformed entries."
+    ]
+  }
+]

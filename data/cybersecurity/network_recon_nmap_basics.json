@@ -1,0 +1,57 @@
+[
+  {
+    "tag": "nmap_host_discovery_vs_port_scan",
+    "keywords": [
+      "nmap",
+      "host discovery",
+      "port scan",
+      "reconnaissance",
+      "live hosts",
+      "service detection"
+    ],
+    "responses": [
+      "Effective network reconnaissance separates **host discovery** (identifying responsive targets on a subnet) from **port and service enumeration** (`-sV` for service/version banners, `-sC` for safe default scripts), always restricted to authorized targets and written scope."
+    ]
+  },
+  {
+    "tag": "nmap_tcp_syn_vs_connect_scan",
+    "keywords": [
+      "syn scan",
+      "connect scan",
+      "tcp handshake",
+      "nmap flags",
+      "-ss",
+      "-st"
+    ],
+    "responses": [
+      "A **TCP connect scan** (`-sT`) completes the full three-way handshake through the OS socket API, whereas a **SYN scan** (`-sS`) sends a `SYN` packet and resets or avoids completing the handshake when a port is open—requiring raw socket privileges."
+    ]
+  },
+  {
+    "tag": "nmap_timing_and_output_formats",
+    "keywords": [
+      "nmap timing",
+      "-t4",
+      "-oa",
+      "scan output",
+      "xml",
+      "greppable"
+    ],
+    "responses": [
+      "Use `-oA <basename>` in Nmap to save normal, grep-friendly, and XML outputs together for later review, and tune timing (`-T3` to `-T4`) carefully so fast scans do not overload fragile lab hosts or drop packets on noisy links."
+    ]
+  },
+  {
+    "tag": "recon_authorized_scope_discipline",
+    "keywords": [
+      "authorized scope",
+      "rules of engagement",
+      "target validation",
+      "ethical scanning",
+      "cidr"
+    ],
+    "responses": [
+      "Always verify target IP ranges, domains, and **rules of engagement** before running active scans so probes never hit unintended networks, external cloud edges, or production systems outside scope."
+    ]
+  }
+]
