@@ -969,6 +969,124 @@ def solve_math_query(query: str) -> str:
     return f"### 🧮 Result\n- **Input:** `{q}`\n- **Value:** **{formatted}**"
 
 
+
+
+def run_codec_command(action: str, raw_arg: str) -> str:
+    import base64
+    import binascii
+    import codecs
+    import hashlib
+    import json
+    from urllib.parse import quote, unquote
+
+    arg = raw_arg.strip()
+    if not arg:
+        return (
+            "### 🔐 DEVCHAT Decoder / Encoder (`/decode` & `/encode`)\n"
+            "- **Auto-Detect Decode:** `/decode <payload>` (tries Base64, Hex, URL, JWT)\n"
+            "- **Explicit Modes:** `b64`, `url`, `hex`, `bin`, `rot13`, `jwt`, `sha256`\n"
+            "- **Examples:** `/decode b64 SGVsbG8=`, `/decode jwt <token>`, `/encode b64 devchat`"
+        )
+
+    parts = arg.split(None, 1)
+    known_modes = {"b64", "base64", "url", "hex", "bin", "binary", "rot13", "jwt", "sha256", "md5"}
+    if len(parts) == 2 and parts[0].lower() in known_modes:
+        mode, payload = parts[0].lower(), parts[1].strip()
+    else:
+        mode, payload = "auto", arg
+
+    def _b64_decode(s: str) -> str:
+        padded = s + "=" * (-len(s) % 4)
+        return base64.urlsafe_b64decode(padded.encode("utf-8")).decode("utf-8")
+
+    try:
+        if action == "encode":
+            if mode in ("b64", "base64", "auto"):
+                res = base64.b64encode(payload.encode("utf-8")).decode("ascii")
+                label = "Base64 Encode"
+            elif mode == "url":
+                res = quote(payload, safe="")
+                label = "URL Encode"
+            elif mode == "hex":
+                res = payload.encode("utf-8").hex()
+                label = "Hex Encode"
+            elif mode in ("bin", "binary"):
+                res = " ".join(f"{b:08b}" for b in payload.encode("utf-8"))
+                label = "Binary (8-bit) Encode"
+            elif mode == "rot13":
+                res = codecs.encode(payload, "rot_13")
+                label = "ROT13"
+            elif mode == "sha256":
+                res = hashlib.sha256(payload.encode("utf-8")).hexdigest()
+                label = "SHA-256 Digest"
+            elif mode == "md5":
+                res = hashlib.md5(payload.encode("utf-8")).hexdigest()
+                label = "MD5 Digest"
+            else:
+                return f"Unsupported encode mode `{mode}`."
+            return f"### 🔐 {label}\n- **Input:** `{payload}`\n- **Output:** `{res}`"
+
+        # Decode modes
+        if mode == "jwt" or (mode == "auto" and payload.count(".") == 2 and payload.startswith("eyJ")):
+            segs = payload.split(".")
+            if len(segs) != 3:
+                return "❌ Invalid JWT format (expected 3 dot-separated segments)."
+            hdr = json.loads(_b64_decode(segs[0]))
+            body = json.loads(_b64_decode(segs[1]))
+            fence = "```"
+            return (
+                "### 🔐 JWT Decoded (Unverified Offline Inspection)\n"
+                f"**Header:**\n{fence}json\n{json.dumps(hdr, indent=2)}\n{fence}\n"
+                f"**Payload:**\n{fence}json\n{json.dumps(body, indent=2)}\n{fence}"
+            )
+
+        if mode in ("b64", "base64"):
+            return f"### 🔐 Base64 Decoded\n- **Output:** `{_b64_decode(payload)}`"
+
+        if mode == "url":
+            return f"### 🔐 URL Decoded\n- **Output:** `{unquote(payload)}`"
+
+        if mode == "hex":
+            clean_hex = payload.replace("0x", "").replace(" ", "").replace(":", "")
+            decoded = binascii.unhexlify(clean_hex).decode("utf-8")
+            return f"### 🔐 Hex Decoded\n- **Output:** `{decoded}`"
+
+        if mode in ("bin", "binary"):
+            bits = "".join(ch for ch in payload if ch in "01")
+            if not bits or len(bits) % 8 != 0:
+                return "❌ Binary input must be a multiple of 8 bits."
+            raw_bytes = bytes(int(bits[i : i + 8], 2) for i in range(0, len(bits), 8))
+            return f"### 🔐 Binary Decoded\n- **Output:** `{raw_bytes.decode('utf-8')}`"
+
+        if mode == "rot13":
+            return f"### 🔐 ROT13 Decoded\n- **Output:** `{codecs.encode(payload, 'rot_13')}`"
+
+        # Auto-detect fallback
+        guesses: list[str] = []
+        if "%" in payload or "+" in payload:
+            u = unquote(payload)
+            if u != payload:
+                guesses.append(f"- **URL:** `{u}`")
+        clean_hex = payload.replace("0x", "").replace(" ", "")
+        if len(clean_hex) >= 4 and len(clean_hex) % 2 == 0 and all(c in "0123456789abcdefABCDEF" for c in clean_hex):
+            try:
+                guesses.append(f"- **Hex:** `{binascii.unhexlify(clean_hex).decode('utf-8')}`")
+            except Exception:
+                pass
+        try:
+            b = _b64_decode(payload)
+            if b and all(ch.isprintable() or ch in "\n\r\t" for ch in b):
+                guesses.append(f"- **Base64:** `{b}`")
+        except Exception:
+            pass
+        if guesses:
+            nl = chr(10)
+            return f"### 🔐 Auto-Decoded Candidates\n{nl.join(guesses)}"
+        return "❌ Could not auto-decode payload. Specify mode: `/decode <b64|url|hex|bin|rot13|jwt> <text>`."
+    except Exception as exc:
+        return f"❌ Codec error: `{exc}`"
+
+
 def get_knowledge_stats() -> list[tuple[str, int, int]]:
     rows: list[tuple[str, int, int]] = []
     if not DATA_DIR.exists():
