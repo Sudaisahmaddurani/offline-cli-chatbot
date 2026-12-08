@@ -1206,6 +1206,44 @@ def inspect_file_hash_and_entropy(raw_path: str) -> str:
     return nl.join(lines)
 
 
+
+
+def run_repo_audit(repo_root: Path) -> str:
+    import json
+    data_dir = repo_root / 'data'
+    files = sorted(data_dir.rglob('*.json')) if data_dir.exists() else []
+    cards, tags, warns, errs, big = 0, set(), [], [], []
+    for jf in files:
+        rel = jf.relative_to(repo_root).as_posix()
+        try:
+            data = json.loads(jf.read_text(encoding='utf-8'))
+        except Exception as e:
+            errs.append(f'`{rel}`: `{e}`'); continue
+        if not isinstance(data, list) or not data:
+            warns.append(f'`{rel}`: empty or non-list JSON'); continue
+        for i, item in enumerate(data):
+            if not isinstance(item, dict): continue
+            cards += 1
+            t = str(item.get('tag', '')).strip()
+            if not t: warns.append(f'`{rel}` #{i}: missing tag')
+            elif t in tags: warns.append(f'`{rel}`: duplicate tag `{t}`')
+            else: tags.add(t)
+    for f in repo_root.rglob('*'):
+        if '.git' in f.parts or '__pycache__' in f.parts: continue
+        if f.is_file() and f.stat().st_size > 262144:
+            big.append(f'`{f.relative_to(repo_root).as_posix()}`')
+    out = [
+        '### 🛡️ DEVCHAT Audit (/audit)',
+        f'- **Packs:** `{len(files)}` | **Cards:** `{cards}` | **Tags:** `{len(tags)}`',
+        f'- **Errors:** `{len(errs)}` | **Warnings:** `{len(warns)}` | **Large (>256KB):** `{len(big)}`',
+    ]
+    out.extend(f'  - ❌ {x}' for x in errs[:5])
+    out.extend(f'  - ⚠️ {x}' for x in warns[:5])
+    out.extend(f'  - 📦 {x}' for x in big[:5])
+    if not (errs or warns or big):
+        out.append('\n✅ Vault and repository checks passed.')
+    return '\n'.join(out)
+
 def get_knowledge_stats() -> list[tuple[str, int, int]]:
     rows: list[tuple[str, int, int]] = []
     if not DATA_DIR.exists():
