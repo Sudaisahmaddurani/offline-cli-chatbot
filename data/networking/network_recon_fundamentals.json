@@ -1,0 +1,64 @@
+[
+  {
+    "tag": "net_tcp_udp_and_handshakes",
+    "keywords": [
+      "tcp",
+      "udp",
+      "three way handshake",
+      "syn",
+      "ack",
+      "fin",
+      "rst",
+      "ports"
+    ],
+    "responses": [
+      "TCP vs. UDP & Handshakes: TCP is connection-oriented with ordered delivery, flow/congestion control, and a three-way handshake (SYN, SYN-ACK, ACK); UDP is connectionless and lower-overhead for DNS, VoIP, and real-time streams. Common ports include 22 (SSH), 53 (DNS), 80 (HTTP), and 443 (HTTPS)."
+    ]
+  },
+  {
+    "tag": "net_dns_records_and_recon",
+    "keywords": [
+      "dns",
+      "a record",
+      "aaaa",
+      "cname",
+      "mx",
+      "txt",
+      "subdomain enumeration",
+      "reconnaissance"
+    ],
+    "responses": [
+      "DNS & Passive/Active Recon: Core records map names to IPv4 (A), IPv6 (AAAA), aliases (CNAME), mail servers (MX), and verification/policy data (TXT/SPF/DMARC). Structured reconnaissance separates passive OSINT and certificate/DNS lookups from authorized active probing with clear scope and rate limits."
+    ]
+  },
+  {
+    "tag": "net_routing_cidr_and_nat",
+    "keywords": [
+      "cidr",
+      "routing",
+      "default gateway",
+      "nat",
+      "arp",
+      "subnet mask",
+      "vlan"
+    ],
+    "responses": [
+      "Routing, ARP & NAT: ARP resolves IPv4 addresses to MAC addresses on a local link; routers forward packets across subnets using longest-prefix match toward the default gateway; VLANs segment broadcast domains; and NAT translates private RFC 1918 addresses for external routing."
+    ]
+  },
+  {
+    "tag": "net_tls_http_and_headers",
+    "keywords": [
+      "tls",
+      "https",
+      "certificate",
+      "hsts",
+      "csp",
+      "http headers",
+      "status codes"
+    ],
+    "responses": [
+      "TLS & HTTP Inspection: TLS negotiates encryption and verifies server identity via X.509 certificates and trust chains, while HTTP status classes (2xx success, 3xx redirect, 4xx client error, 5xx server error) and headers (Host, Cache-Control, CSP, HSTS) reveal routing and security posture."
+    ]
+  }
+]
