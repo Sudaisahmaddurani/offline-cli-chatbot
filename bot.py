@@ -806,13 +806,13 @@ def solve_math_query(query: str) -> str:
         if disc > 0:
             r1 = (-b + math.sqrt(disc)) / (2 * a)
             r2 = (-b - math.sqrt(disc)) / (2 * a)
-            return f"### 🧮 Quadratic Roots (`{a}x² + {b}x + {c} = 0`)\n- Discriminant $\Delta = {disc:g} > 0$\n- $x_1 = {r1:g}$, $x_2 = {r2:g}$"
+            return f"### 🧮 Quadratic Roots (`{a}x² + {b}x + {c} = 0`)\n- Discriminant $Δ = {disc:g} > 0$\n- $x_1 = {r1:g}$, $x_2 = {r2:g}$"
         if disc == 0:
             r = -b / (2 * a)
-            return f"### 🧮 Repeated Quadratic Root (`{a}x² + {b}x + {c} = 0`)\n- Discriminant $\Delta = 0$\n- $x = {r:g}$"
+            return f"### 🧮 Repeated Quadratic Root (`{a}x² + {b}x + {c} = 0`)\n- Discriminant $Δ = 0$\n- $x = {r:g}$"
         real = -b / (2 * a)
         imag = math.sqrt(-disc) / (2 * a)
-        return f"### 🧮 Complex Quadratic Roots (`{a}x² + {b}x + {c} = 0`)\n- Discriminant $\Delta = {disc:g} < 0$\n- $x = {real:g} \pm {imag:g}i$"
+        return f"### 🧮 Complex Quadratic Roots (`{a}x² + {b}x + {c} = 0`)\n- Discriminant $Δ = {disc:g} < 0$\n- $x = {real:g} ± {imag:g}i$"
 
     # Linear single-variable solver: /calc solve 2x + 3 = 11
     if low.startswith("solve ") and "=" in q:
@@ -867,7 +867,7 @@ def solve_math_query(query: str) -> str:
             if abs(slope) < 1e-12:
                 return "Equation has no unique single-variable linear solution."
             sol = -k0 / slope
-            return f"### 🧮 Solved Equation\n`{expr_eq}` $\implies$ **$x = {sol:g}$**"
+            return f"### 🧮 Solved Equation\n`{expr_eq}` $⇒$ **$x = {sol:g}$**"
         except Exception:
             return "Could not parse equation. Try `/calc solve 3x + 7 = 22` or `/calc quad 1 -5 6`."
 
