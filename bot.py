@@ -1244,6 +1244,25 @@ def run_repo_audit(repo_root: Path) -> str:
         out.append('\n✅ Vault and repository checks passed.')
     return '\n'.join(out)
 
+
+
+
+def export_session_notes(repo_root: Path, note_text: str) -> str:
+    import os
+    from datetime import datetime
+    exports_dir = repo_root / 'data' / 'exports'
+    exports_dir.mkdir(parents=True, exist_ok=True)
+    stamp = datetime.now().strftime('%Y%m%d_%H%M%S')
+    target = exports_dir / f'devchat_note_{stamp}.md'
+    tmp_path = exports_dir / f'.tmp_{stamp}.md'
+    body = note_text.strip() or 'DEVCHAT offline study snapshot.'
+    now_str = datetime.now().strftime('%Y-%m-%d %H:%M:%S')
+    content = f'# DEVCHAT Export ({now_str})\n\n{body}\n'
+    tmp_path.write_text(content, encoding='utf-8')
+    os.replace(tmp_path, target)
+    rel = target.relative_to(repo_root).as_posix()
+    return f'### 📄 Exported Note\n- **File:** `{rel}`\n- **Bytes:** `{target.stat().st_size}`'
+
 def get_knowledge_stats() -> list[tuple[str, int, int]]:
     rows: list[tuple[str, int, int]] = []
     if not DATA_DIR.exists():
