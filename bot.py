@@ -1400,6 +1400,32 @@ def convert_encoding(raw_args: str) -> str:
         return f'❌ Codec error (`{mode}`): `{exc}`'
     return f'### 🔤 Codec (`{mode}`)\n- **Input:** `{payload}`\n- **Output:** `{out}`'
 
+
+def analyze_password_strength(raw_pw: str) -> str:
+    import math
+    pw = raw_pw.strip()
+    if not pw:
+        return '### 🔒 Password Strength (`/pw <password>`)\n- **Usage:** `/pw <candidate_string>` (evaluated locally offline)'
+    pool = 0
+    classes = []
+    if any(c.islower() for c in pw): pool += 26; classes.append('lower')
+    if any(c.isupper() for c in pw): pool += 26; classes.append('upper')
+    if any(c.isdigit() for c in pw): pool += 10; classes.append('digits')
+    if any(not c.isalnum() for c in pw): pool += 32; classes.append('symbols')
+    pool = pool or 95
+    bits = len(pw) * math.log2(pool)
+    combos = float(pool) ** min(len(pw), 64)
+    secs = (combos / 2.0) / 1e10
+    if secs < 1: eta = '< 1 second'
+    elif secs < 60: eta = f'{secs:.1f} seconds'
+    elif secs < 3600: eta = f'{secs/60:.1f} minutes'
+    elif secs < 86400: eta = f'{secs/3600:.1f} hours'
+    elif secs < 31536000: eta = f'{secs/86400:.1f} days'
+    else: eta = f'{secs/31536000:.1e} years'
+    rating = 'Weak' if bits < 40 else ('Fair' if bits < 60 else ('Strong' if bits < 80 else 'Very Strong'))
+    cls_str = ', '.join(classes) if classes else 'ascii'
+    return f'### 🔒 Password Check (`{rating}`)\n- **Length:** `{len(pw)}` · **Charset:** `{cls_str}` (pool `{pool}`)\n- **Estimated Entropy:** `{bits:.1f} bits` · **Avg Est. @10B/s:** `{eta}`'
+
 def get_knowledge_stats() -> list[tuple[str, int, int]]:
     rows: list[tuple[str, int, int]] = []
     if not DATA_DIR.exists():
