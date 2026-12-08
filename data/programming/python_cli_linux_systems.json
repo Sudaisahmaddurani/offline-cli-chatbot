@@ -1,0 +1,59 @@
+[
+  {
+    "tag": "py_safe_parsing_and_file_io",
+    "keywords": [
+      "python",
+      "ast",
+      "safe parsing",
+      "file io",
+      "atomic write",
+      "pathlib"
+    ],
+    "responses": [
+      "Safe Python CLI & File I/O: Use `pathlib.Path` for cross-platform paths, validate user inputs before parsing or file access, prefer safe structured parsers like `ast.literal_eval` or strict AST nodes over arbitrary code evaluation, and write state via temporary files plus atomic replacement."
+    ]
+  },
+  {
+    "tag": "linux_permissions_and_processes",
+    "keywords": [
+      "linux",
+      "permissions",
+      "chmod",
+      "umask",
+      "systemd",
+      "processes",
+      "least privilege"
+    ],
+    "responses": [
+      "Linux Permissions & Process Hygiene: Enforce least privilege with minimal file modes (`chmod`), sane `umask` defaults, and dedicated service users rather than running tools as `root` unnecessarily; inspect active services and resource limits cleanly before changing system state."
+    ]
+  },
+  {
+    "tag": "cli_ux_and_modular_design",
+    "keywords": [
+      "cli",
+      "textual",
+      "argparse",
+      "modular design",
+      "error handling",
+      "exit codes"
+    ],
+    "responses": [
+      "Modular CLI Architecture: Separate command routing, core data loaders, and formatting helpers across focused modules (`src/core`, `src/commands`, `src/utils`), surface clear error messages on invalid input, and return explicit non-zero exit codes from validation scripts."
+    ]
+  },
+  {
+    "tag": "defensive_auditing_and_integrity",
+    "keywords": [
+      "audit",
+      "integrity",
+      "sha256",
+      "entropy",
+      "schema validation",
+      "secrets hygiene"
+    ],
+    "responses": [
+      "Defensive Auditing & Integrity: Verify JSON schemas and unique identifiers before loading data, track file checksums (`SHA-256`) to detect unexpected changes, and keep credentials or tokens out of tracked repository files."
+    ]
+  }
+]
