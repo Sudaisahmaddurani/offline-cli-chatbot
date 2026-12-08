@@ -1,0 +1,60 @@
+[
+  {
+    "tag": "dsa_complexity_and_big_o",
+    "keywords": [
+      "algorithms",
+      "big o",
+      "time complexity",
+      "space complexity",
+      "asymptotic",
+      "amortized"
+    ],
+    "responses": [
+      "Time & Space Complexity: Big-O describes asymptotic upper-bound growth as input size n increases—common tiers are O(1) constant, O(log n) logarithmic, O(n) linear, O(n log n) linearithmic, and O(n^2) quadratic. Amortized analysis averages cost across a sequence of operations, such as dynamic array resizing."
+    ]
+  },
+  {
+    "tag": "dsa_linear_and_hash_structures",
+    "keywords": [
+      "array",
+      "linked list",
+      "stack",
+      "queue",
+      "hash table",
+      "hash map",
+      "collision"
+    ],
+    "responses": [
+      "Linear & Hash Structures: Arrays give O(1) index access but O(n) middle shifts; linked lists insert/remove cleanly at known nodes without contiguous reallocation; stacks follow LIFO and queues follow FIFO; and hash tables target O(1) average lookup using hash functions and collision handling (chaining or open addressing)."
+    ]
+  },
+  {
+    "tag": "dsa_trees_heaps_and_graphs",
+    "keywords": [
+      "binary search tree",
+      "heap",
+      "priority queue",
+      "graph",
+      "bfs",
+      "dfs",
+      "dijkstra"
+    ],
+    "responses": [
+      "Trees, Heaps & Graphs: Balanced binary search trees support O(log n) search/insert/delete; binary heaps maintain min/max priority in O(log n) push/pop with O(1) peek; graphs model vertices and edges; and BFS explores shortest unweighted hops while DFS traverses deep paths with cycle tracking."
+    ]
+  },
+  {
+    "tag": "dsa_sorting_search_and_dp",
+    "keywords": [
+      "binary search",
+      "merge sort",
+      "quicksort",
+      "recursion",
+      "dynamic programming",
+      "memoization"
+    ],
+    "responses": [
+      "Searching, Sorting & DP: Binary search halves a sorted search space in O(log n); merge sort guarantees O(n log n) time with O(n) extra space; quicksort averages O(n log n) in-place; and dynamic programming solves overlapping subproblems with optimal substructure via memoization (top-down) or tabulation (bottom-up)."
+    ]
+  }
+]
