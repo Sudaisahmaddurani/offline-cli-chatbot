@@ -1341,6 +1341,37 @@ def inspect_file_hash(repo_root: Path, raw_path: str) -> str:
         f'- **MD5:** `{h_md5.hexdigest()}`',
     ])
 
+
+def calculate_ipv4_subnet(raw_cidr: str) -> str:
+    import ipaddress
+    expr = raw_cidr.strip()
+    if not expr:
+        return '### 🌐 CIDR Subnet Calculator (`/subnet <cidr>`)\n- **Usage:** `/subnet 192.168.1.0/24` or `/subnet 10.10.0.5/28`'
+    try:
+        net = ipaddress.ip_network(expr, strict=False)
+    except ValueError as exc:
+        return f'❌ Invalid IPv4 CIDR `{expr}`: `{exc}`'
+    if net.version != 4:
+        return f'❌ Only IPv4 CIDR blocks are supported right now (got `{expr}`).'
+    mask = str(net.netmask)
+    wildcard = str(net.hostmask)
+    total_addrs = net.num_addresses
+    hosts = list(net.hosts())
+    if net.prefixlen == 32:
+        host_range = f'{net.network_address} (single host /32)'
+    elif net.prefixlen == 31:
+        host_range = f'{net.network_address} – {net.broadcast_address} (point-to-point /31)'
+    else:
+        host_range = f'{hosts[0]} – {hosts[-1]}' if hosts else 'None'
+    nl = chr(10)
+    return nl.join([
+        f'### 🌐 IPv4 Subnet (`{net.with_prefixlen}`)',
+        f'- **Network:** `{net.network_address}` · **Broadcast:** `{net.broadcast_address}`',
+        f'- **Subnet Mask:** `{mask}` · **Wildcard:** `{wildcard}`',
+        f'- **Usable Hosts:** `{len(hosts):,}` (Total addresses: `{total_addrs:,}`)',
+        f'- **Host Range:** `{host_range}`',
+    ])
+
 def get_knowledge_stats() -> list[tuple[str, int, int]]:
     rows: list[tuple[str, int, int]] = []
     if not DATA_DIR.exists():
