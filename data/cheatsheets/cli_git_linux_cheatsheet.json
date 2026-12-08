@@ -1,0 +1,64 @@
+[
+  {
+    "tag": "sheet_git_daily_workflow",
+    "keywords": [
+      "cheatsheet",
+      "git",
+      "status",
+      "log",
+      "diff",
+      "branch",
+      "commit"
+    ],
+    "responses": [
+      "Git Quick-Reference: Check working tree state with `git status -s`, inspect recent commits with `git log -n 5 --oneline --stat`, review staged/unstaged changes with `git diff`, and stage targeted files before committing on `main`."
+    ]
+  },
+  {
+    "tag": "sheet_linux_files_and_processes",
+    "keywords": [
+      "cheatsheet",
+      "linux",
+      "ps",
+      "df",
+      "du",
+      "chmod",
+      "grep",
+      "find"
+    ],
+    "responses": [
+      "Linux Shell & Disk Cheatsheet: Check disk space with `df -h` and folder sizes with `du -sh *`, filter process lists with `ps aux | grep <name>`, search text recursively with `grep -rn '<pattern>' <dir>`, and set strict permissions (`chmod 644` files, `chmod 755` scripts)."
+    ]
+  },
+  {
+    "tag": "sheet_network_and_sockets",
+    "keywords": [
+      "cheatsheet",
+      "network",
+      "ip addr",
+      "ss",
+      "ping",
+      "curl",
+      "dns",
+      "ports"
+    ],
+    "responses": [
+      "Network Inspection Cheatsheet: View IP addresses and routes with `ip addr` and `ip route`, inspect listening sockets with `ss -tulnp`, test reachability cleanly, and verify HTTP headers/status codes or DNS resolution before troubleshooting."
+    ]
+  },
+  {
+    "tag": "sheet_python_cli_and_testing",
+    "keywords": [
+      "cheatsheet",
+      "python",
+      "py_compile",
+      "json.tool",
+      "venv",
+      "unittest",
+      "cli"
+    ],
+    "responses": [
+      "Python CLI Check Cheatsheet: Validate syntax and warnings with `python3 -W error -m py_compile bot.py`, validate JSON files with `python3 -m json.tool <file>`, and run repository verification scripts (`scripts/check_repo.py` and `tests/test_vault_smoke.py`) before pushing."
+    ]
+  }
+]
