@@ -1306,6 +1306,41 @@ def lookup_port_service(raw_query: str) -> str:
     nl = chr(10)
     return f'### 🔌 Port Reference (`{raw_query.strip()}`)' + nl + nl.join(matches[:8])
 
+
+def inspect_file_hash(repo_root: Path, raw_path: str) -> str:
+    import hashlib, math
+    rel = raw_path.strip()
+    if not rel:
+        return '### 🔐 File Hash & Entropy (`/hash <path>`)\n- **Usage:** `/hash bot.py` or `/hash data/cybersecurity/major_security_systems_names.json`'
+    target = (repo_root / rel).resolve()
+    if not target.exists() or not target.is_file():
+        return f'❌ File not found: `{rel}`'
+    h_md5, h_sha1, h_sha256 = hashlib.md5(), hashlib.sha1(), hashlib.sha256()
+    counts = [0] * 256
+    total = 0
+    with target.open('rb') as fh:
+        for chunk in iter(lambda: fh.read(65536), b''):
+            total += len(chunk)
+            h_md5.update(chunk)
+            h_sha1.update(chunk)
+            h_sha256.update(chunk)
+            for b in chunk:
+                counts[b] += 1
+    entropy = 0.0
+    if total > 0:
+        for c in counts:
+            if c:
+                prob = c / total
+                entropy -= prob * math.log2(prob)
+    nl = chr(10)
+    return nl.join([
+        f'### 🔐 Integrity & Entropy (`{rel}`)',
+        f'- **Size:** `{total:,} bytes` · **Shannon Entropy:** `{entropy:.3f} bits/byte`',
+        f'- **SHA-256:** `{h_sha256.hexdigest()}`',
+        f'- **SHA-1:** `{h_sha1.hexdigest()}`',
+        f'- **MD5:** `{h_md5.hexdigest()}`',
+    ])
+
 def get_knowledge_stats() -> list[tuple[str, int, int]]:
     rows: list[tuple[str, int, int]] = []
     if not DATA_DIR.exists():
