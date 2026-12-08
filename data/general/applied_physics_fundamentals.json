@@ -1,0 +1,63 @@
+[
+  {
+    "tag": "phys_kinematics_and_newtons_laws",
+    "keywords": [
+      "physics",
+      "kinematics",
+      "newton",
+      "velocity",
+      "acceleration",
+      "force",
+      "inertia"
+    ],
+    "responses": [
+      "Kinematics & Newton's Laws: Velocity is rate of change of displacement and acceleration is rate of change of velocity; under constant acceleration a, v = v0 + at and s = v0*t + 0.5*a*t^2. Newton's three laws cover inertia, F = ma (net force equals mass times acceleration), and equal-and-opposite action-reaction pairs."
+    ]
+  },
+  {
+    "tag": "phys_work_energy_and_momentum",
+    "keywords": [
+      "physics",
+      "work",
+      "kinetic energy",
+      "potential energy",
+      "momentum",
+      "conservation"
+    ],
+    "responses": [
+      "Work, Energy & Momentum: Mechanical work is W = F*d*cos(theta), kinetic energy is KE = 0.5*m*v^2, and gravitational potential energy near Earth is PE = m*g*h. Total mechanical energy is conserved when non-conservative forces like friction are negligible, while linear momentum p = m*v is conserved in isolated collisions."
+    ]
+  },
+  {
+    "tag": "phys_waves_sound_and_optics",
+    "keywords": [
+      "physics",
+      "wave",
+      "frequency",
+      "wavelength",
+      "doppler",
+      "refraction",
+      "snell",
+      "optics"
+    ],
+    "responses": [
+      "Waves & Optics: Wave speed satisfies v = f*lambda where f is frequency and lambda is wavelength; transverse waves oscillate perpendicular to propagation while longitudinal waves (like sound) oscillate along the propagation axis. Snell's law (n1*sin(theta1) = n2*sin(theta2)) governs refraction across media boundaries."
+    ]
+  },
+  {
+    "tag": "phys_electricity_and_circuits",
+    "keywords": [
+      "physics",
+      "ohm",
+      "voltage",
+      "current",
+      "resistance",
+      "capacitor",
+      "power",
+      "circuit"
+    ],
+    "responses": [
+      "Electricity & DC Circuits: Ohm's law relates voltage V, current I, and resistance R via V = I*R, and electrical power is P = V*I = I^2*R. In series circuits current is shared and resistances sum (R_eq = R1 + R2 + ...), whereas in parallel circuits voltage is shared across branches."
+    ]
+  }
+]
