@@ -1372,6 +1372,34 @@ def calculate_ipv4_subnet(raw_cidr: str) -> str:
         f'- **Host Range:** `{host_range}`',
     ])
 
+
+def convert_encoding(raw_args: str) -> str:
+    import base64, urllib.parse
+    parts = raw_args.strip().split(None, 1)
+    if len(parts) < 2:
+        return '### 🔤 Codec Converter (`/encode <mode> <text>`)\n- **Modes:** `b64`, `b64d`, `hex`, `hexd`, `bin`, `url`, `urld`\n- **Example:** `/encode b64 devchat-offline`'
+    mode, payload = parts[0].lower(), parts[1]
+    try:
+        if mode == 'b64':
+            out = base64.b64encode(payload.encode('utf-8')).decode('ascii')
+        elif mode == 'b64d':
+            out = base64.b64decode(payload.encode('ascii'), validate=True).decode('utf-8', errors='replace')
+        elif mode == 'hex':
+            out = payload.encode('utf-8').hex()
+        elif mode == 'hexd':
+            out = bytes.fromhex(payload.strip()).decode('utf-8', errors='replace')
+        elif mode == 'bin':
+            out = ' '.join(f'{b:08b}' for b in payload.encode('utf-8'))
+        elif mode == 'url':
+            out = urllib.parse.quote(payload, safe='')
+        elif mode == 'urld':
+            out = urllib.parse.unquote(payload)
+        else:
+            return f'❌ Unsupported mode `{mode}`. Use `b64`, `b64d`, `hex`, `hexd`, `bin`, `url`, or `urld`.'
+    except Exception as exc:
+        return f'❌ Codec error (`{mode}`): `{exc}`'
+    return f'### 🔤 Codec (`{mode}`)\n- **Input:** `{payload}`\n- **Output:** `{out}`'
+
 def get_knowledge_stats() -> list[tuple[str, int, int]]:
     rows: list[tuple[str, int, int]] = []
     if not DATA_DIR.exists():
