@@ -1,0 +1,62 @@
+[
+  {
+    "tag": "ck_world_geography_and_landmarks",
+    "keywords": [
+      "common knowledge",
+      "geography",
+      "continents",
+      "oceans",
+      "highest mountain",
+      "longest river",
+      "capitals"
+    ],
+    "responses": [
+      "World Geography Essentials: Earth has 7 continents (Asia, Africa, North America, South America, Antarctica, Europe, Australia/Oceania) and 5 oceans (Pacific, Atlantic, Indian, Southern, Arctic). Mount Everest (8,848.86 m) is the highest peak above sea level, the Mariana Trench (~10,984 m) is the deepest ocean trench, and the Nile and Amazon are the longest and largest-volume rivers."
+    ]
+  },
+  {
+    "tag": "ck_everyday_science_and_constants",
+    "keywords": [
+      "common knowledge",
+      "science",
+      "speed of light",
+      "boiling point",
+      "gravity",
+      "solar system",
+      "elements"
+    ],
+    "responses": [
+      "Everyday Science & Constants: Pure water freezes at 0°C (32°F) and boils at 100°C (212°F) at 1 atm; standard Earth gravity is ~9.81 m/s²; light travels at ~299,792 km/s in a vacuum; Earth's atmosphere is roughly 78% nitrogen and 21% oxygen; and the Solar System has 8 planets (Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune)."
+    ]
+  },
+  {
+    "tag": "ck_human_biology_and_nutrition",
+    "keywords": [
+      "common knowledge",
+      "human body",
+      "bones",
+      "heart",
+      "blood types",
+      "vitamins",
+      "organs"
+    ],
+    "responses": [
+      "Human Biology Basics: An adult human skeleton typically has 206 bones, a resting heart beats around 60–100 times per minute, the skin is the body's largest organ, red blood cells carry oxygen via hemoglobin, and ABO/Rh blood groups determine transfusion compatibility (O-negative is the universal red-cell donor)."
+    ]
+  },
+  {
+    "tag": "ck_world_history_and_institutions",
+    "keywords": [
+      "common knowledge",
+      "history",
+      "united nations",
+      "printing press",
+      "industrial revolution",
+      "time zones",
+      "units"
+    ],
+    "responses": [
+      "World History & Global Systems: Gutenberg's movable-type printing press (~1440) accelerated mass literacy; the Industrial Revolution transformed manufacturing and transport in the 18th–19th centuries; the United Nations was founded in 1945; and the International System of Units (SI) standardizes global science around the meter, kilogram, second, ampere, kelvin, mole, and candela."
+    ]
+  }
+]
