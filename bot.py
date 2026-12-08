@@ -1263,6 +1263,49 @@ def export_session_notes(repo_root: Path, note_text: str) -> str:
     rel = target.relative_to(repo_root).as_posix()
     return f'### 📄 Exported Note\n- **File:** `{rel}`\n- **Bytes:** `{target.stat().st_size}`'
 
+
+def lookup_port_service(raw_query: str) -> str:
+    q = raw_query.strip().lower()
+    ports = [
+        (20, 'FTP Data', 'TCP', 'Active-mode file transfer data channel'),
+        (21, 'FTP Control', 'TCP', 'File Transfer Protocol command channel'),
+        (22, 'SSH', 'TCP', 'Secure Shell remote login and port forwarding'),
+        (23, 'Telnet', 'TCP', 'Unencrypted legacy remote terminal access'),
+        (25, 'SMTP', 'TCP', 'Simple Mail Transfer Protocol message relay'),
+        (53, 'DNS', 'TCP/UDP', 'Domain Name System queries (UDP) and zone transfers/large replies (TCP)'),
+        (67, 'DHCP Server', 'UDP', 'Dynamic Host Configuration Protocol server lease assignment'),
+        (68, 'DHCP Client', 'UDP', 'Dynamic Host Configuration Protocol client lease request'),
+        (80, 'HTTP', 'TCP', 'Unencrypted Hypertext Transfer Protocol web traffic'),
+        (110, 'POP3', 'TCP', 'Post Office Protocol v3 mail retrieval'),
+        (123, 'NTP', 'UDP', 'Network Time Protocol clock synchronization'),
+        (143, 'IMAP', 'TCP', 'Internet Message Access Protocol mailbox sync'),
+        (161, 'SNMP', 'UDP', 'Simple Network Management Protocol agent polling'),
+        (389, 'LDAP', 'TCP/UDP', 'Lightweight Directory Access Protocol directory queries'),
+        (443, 'HTTPS', 'TCP/UDP', 'TLS-encrypted web traffic (HTTP/1.1, HTTP/2 over TCP; HTTP/3 QUIC over UDP)'),
+        (445, 'SMB', 'TCP', 'Server Message Block file and printer sharing'),
+        (636, 'LDAPS', 'TCP', 'LDAP over TLS/SSL'),
+        (993, 'IMAPS', 'TCP', 'IMAP over TLS/SSL'),
+        (995, 'POP3S', 'TCP', 'POP3 over TLS/SSL'),
+        (1433, 'MSSQL', 'TCP', 'Microsoft SQL Server default listener port'),
+        (3306, 'MySQL', 'TCP', 'MySQL / MariaDB relational database port'),
+        (3389, 'RDP', 'TCP/UDP', 'Remote Desktop Protocol graphical session'),
+        (5432, 'PostgreSQL', 'TCP', 'PostgreSQL relational database port'),
+        (6379, 'Redis', 'TCP', 'In-memory key-value data store'),
+        (8080, 'HTTP-Alt', 'TCP', 'Common alternative HTTP / proxy / dev server port'),
+        (8443, 'HTTPS-Alt', 'TCP', 'Common alternative TLS web or management port'),
+    ]
+    if not q:
+        sample = ', '.join(f'{num}/{svc}' for num, svc, _, _ in ports[:8])
+        return f'### 🔌 Port Lookup (`/port <number|service>`)\n- **Try:** `/port 443`, `/port ssh`, `/port 53`\n- **Includes:** {sample}, and more.'
+    matches = []
+    for num, svc, proto, desc in ports:
+        if q == str(num) or q in svc.lower() or q in desc.lower():
+            matches.append(f'- **`{num}` ({proto}) — {svc}:** {desc}')
+    if not matches:
+        return f'❌ No built-in port match for `{raw_query.strip()}`.'
+    nl = chr(10)
+    return f'### 🔌 Port Reference (`{raw_query.strip()}`)' + nl + nl.join(matches[:8])
+
 def get_knowledge_stats() -> list[tuple[str, int, int]]:
     rows: list[tuple[str, int, int]] = []
     if not DATA_DIR.exists():
