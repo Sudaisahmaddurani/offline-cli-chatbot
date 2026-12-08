@@ -1,22 +1,17 @@
-# DEVCHAT
-
-**DEVCHAT** is an offline Python CLI chatbot, study vault, and engineering utility toolkit for terminal workflows without relying on external APIs.
-
-## Overview
-DEVCHAT combines local JSON knowledge search, offline quizzes, network and security helpers, file integrity checks, encoding utilities, and atomic Markdown note export in a fast local terminal workflow.
-
-## Core Capabilities
-- Offline JSON knowledge vault search and quiz recall
-- IPv4 CIDR subnet checks (/subnet), port lookups (/port), and password strength checks (/pw)
-- File digest and Shannon entropy inspection (/hash) plus base64, hex, binary, and URL conversion (/encode)
-- Atomic Markdown session notes under data/exports (/export)
-- Automated syntax, unit test, and vault validation checks
-
-## Repository Structure
-- bot.py: CLI entry point and command dispatcher
-- src/: Modular core, command, and utility packages
-- data/: Domain JSON knowledge packs and exported Markdown notes
-- scripts/ and tests/: Repository validation and unit test suites
-
-## Verification
-Run py_compile, unittest, and scripts/check_repo.py before pushing to main.
+DEVCHATDEVCHAT is an offline Python command-line chatbot, personal study vault, and everyday engineering toolkit. It runs completely on your own computer inside the terminal—no internet connection, API keys, or cloud accounts required.Why I Built DEVCHATMost modern AI and study tools stop working the moment your Wi-Fi drops, or they require paid subscriptions and send your notes to external servers. DEVCHAT solves that by keeping everything local, fast, and lightweight:100% Offline: Works anywhere—on trains, in classrooms, or in low-connectivity environments.Fast & Lightweight: Built in Python with minimal overhead so it runs smoothly even on older hardware or Linux containers (such as ChromeOS Flex).Private by Design: Your study notes, files, and password checks never leave your machine.What DEVCHAT Can Do1. Local Knowledge Vault & Study SearchDEVCHAT stores organized JSON knowledge packs covering a wide range of topics—including Cybersecurity & Networking, Linux & Git Cheatsheets, Python, Data Structures & Algorithms, Physics, Chemistry, English Literature, and Common Knowledge. You can search across hundreds of entries instantly and test yourself with built-in offline quizzes.2. Built-In Networking & Security UtilitiesInstead of opening a browser or memorizing reference tables, you can run quick engineering checks directly inside the chat prompt:IPv4 Subnet Calculator (/subnet): Enter any CIDR block (for example, 192.168.1.0/24) to see the network address, broadcast address, subnet mask, wildcard mask, usable host count, and first/last usable IP range.Port & Protocol Lookup (/port): Search by port number (443, 22, 53) or service name (ssh, dns, https) to see whether it uses TCP or UDP and what it does.Local Password Strength Analyzer (/pw): Check how strong a password or token is by measuring its character variety, total entropy in bits, and estimated brute-force crack time—completely offline.3. File Integrity & Text Encoding ToolsFile Hash & Entropy Inspector (/hash): Point DEVCHAT at any local file to calculate its exact byte size, MD5, SHA-1, and SHA-256 checksums, and Shannon byte entropy (useful for spotting compressed or encrypted files).Text Codec Converter (/encode): Convert text back and forth between Base64 (b64 / b64d), Hexadecimal (hex / hexd), Binary (bin), and URL encoding (url / urld).4. Session Note ExportingMarkdown Note Logger (/export): Save your study summaries, command outputs, or quick thoughts straight into clean, timestamped Markdown files inside data/exports/ so you can review them later.Quick Command GuideCommandWhat It DoesExample/find <topic>Searches the local JSON knowledge packs for matching notes/find binary search/subnet <cidr>Calculates IPv4 subnet details and usable host ranges/subnet 10.0.0.0/28/port <num|name>Looks up common TCP/UDP ports and default services/port 443/hash <filepath>Generates MD5, SHA-1, SHA-256 hashes and file entropy/hash bot.py/encode <mode> <text>Encodes or decodes Base64, Hex, Binary, or URL strings/encode b64 hello world/pw <password>Estimates password entropy and brute-force resistance/pw MyS3cure!Pass2026/calc <expression>Evaluates math expressions right inside the terminal/calc (128 * 4) / 16/export <note>Saves a timestamped Markdown note to data/exports//export Reviewed DNS portsHow the Project Is OrganizedPlaintextoffline-cli-chatbot/
+├── bot.py              # Main CLI entry point and command router
+├── src/                # Modular Python packages (core logic, commands, utilities)
+├── data/               # Offline JSON knowledge packs and saved session notes
+│   ├── networking/     # Networking and reconnaissance reference packs
+│   ├── cheatsheets/    # Terminal, Git, and Linux command cheatsheets
+│   ├── general/        # Science, math, literature, algorithms, and general knowledge
+│   └── exports/        # Timestamped Markdown notes created by /export
+├── scripts/            # Repository health and JSON validation scripts
+└── tests/              # Automated unit tests and vault smoke tests
+Getting StartedClone the repository:Bashgit clone https://github.com/Sudaisahmaddurani/offline-cli-chatbot.git
+cd offline-cli-chatbot
+Start DEVCHAT:Bashpython3 bot.py
+Run health checks & tests (optional for contributors):Bashpython3 -W error -m py_compile bot.py
+python3 -m unittest discover -s tests -v
+python3 scripts/check_repo.py
+LicenseOpen-source for personal study, experimentation, and terminal productivity.
