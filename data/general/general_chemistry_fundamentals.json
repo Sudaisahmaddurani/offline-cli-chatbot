@@ -1,0 +1,65 @@
+[
+  {
+    "tag": "chem_atomic_structure_and_periodic_trends",
+    "keywords": [
+      "chemistry",
+      "atom",
+      "periodic table",
+      "electronegativity",
+      "ionization energy",
+      "isotopes",
+      "valence"
+    ],
+    "responses": [
+      "Atomic Structure & Periodic Trends: Atoms contain protons and neutrons in the nucleus with electrons in orbitals; isotopes share the same atomic number (proton count) but differ in neutron count. Across a period left-to-right, effective nuclear charge rises, increasing electronegativity and ionization energy while atomic radius generally decreases."
+    ]
+  },
+  {
+    "tag": "chem_bonding_and_stoichiometry",
+    "keywords": [
+      "chemistry",
+      "ionic",
+      "covalent",
+      "mole",
+      "molar mass",
+      "stoichiometry",
+      "intermolecular",
+      "hydrogen bond"
+    ],
+    "responses": [
+      "Chemical Bonding & Stoichiometry: Ionic bonds form via electron transfer and electrostatic attraction, covalent bonds share electron pairs, and metallic bonds involve delocalized electrons. One mole equals Avogadro's number (~6.022e23 entities), and balanced equations govern mole ratios and limiting-reagent yields."
+    ]
+  },
+  {
+    "tag": "chem_thermodynamics_and_kinetics",
+    "keywords": [
+      "chemistry",
+      "enthalpy",
+      "exothermic",
+      "endothermic",
+      "entropy",
+      "gibbs",
+      "activation energy",
+      "catalyst"
+    ],
+    "responses": [
+      "Thermodynamics & Kinetics: Exothermic reactions release heat (negative delta H) while endothermic reactions absorb heat (positive delta H); spontaneity depends on Gibbs free energy (delta G = delta H - T*delta S). Catalysts lower activation energy to speed reaction rates without being consumed."
+    ]
+  },
+  {
+    "tag": "chem_acids_bases_and_equilibrium",
+    "keywords": [
+      "chemistry",
+      "acid",
+      "base",
+      "ph",
+      "buffer",
+      "equilibrium",
+      "le chatelier",
+      "redox"
+    ],
+    "responses": [
+      "Acids, Bases, Equilibrium & Redox: In aqueous solutions at 25°C, pH = -log10[H+] with pH + pOH = 14; buffers resist pH shifts using a weak acid/base conjugate pair. Le Chatelier's principle predicts equilibrium shifts under concentration, pressure, or temperature changes, while redox tracks electron loss (oxidation) and gain (reduction)."
+    ]
+  }
+]
