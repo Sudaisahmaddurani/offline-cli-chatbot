@@ -1,0 +1,64 @@
+[
+  {
+    "tag": "lit_major_movements_and_periods",
+    "keywords": [
+      "english literature",
+      "renaissance",
+      "romanticism",
+      "victorian",
+      "modernism",
+      "postmodernism",
+      "movements"
+    ],
+    "responses": [
+      "English Literary Periods: The Renaissance (Shakespeare, Marlowe) centered on humanism and drama; Romanticism (Wordsworth, Coleridge, Keats, Shelley) emphasized nature, emotion, and imagination; Victorian literature (Dickens, Bronte, Tennyson) examined industrial society and morality; Modernism (Eliot, Woolf, Joyce) experimented with fragmented perspective and stream of consciousness; and Postmodernism leans on metafiction, irony, and intertextuality."
+    ]
+  },
+  {
+    "tag": "lit_figurative_language_and_devices",
+    "keywords": [
+      "english literature",
+      "metaphor",
+      "simile",
+      "irony",
+      "allegory",
+      "symbolism",
+      "allusion",
+      "foreshadowing"
+    ],
+    "responses": [
+      "Core Literary Devices: Metaphor and simile draw comparisons (implicit vs. using 'like' or 'as'); irony contrasts expectation with reality (verbal, situational, or dramatic); allegory sustains an extended symbolic meaning across an entire work; allusion references external history, myth, or texts; and foreshadowing plants early clues for later plot turns."
+    ]
+  },
+  {
+    "tag": "lit_poetic_and_dramatic_forms",
+    "keywords": [
+      "english literature",
+      "sonnet",
+      "iambic pentameter",
+      "blank verse",
+      "soliloquy",
+      "tragedy",
+      "epic",
+      "elegy"
+    ],
+    "responses": [
+      "Poetic & Dramatic Forms: A sonnet is a 14-line poem—Shakespearean (three quatrains and a rhyming couplet in iambic pentameter) or Petrarchan (octave and sestet); blank verse uses unrhymed iambic pentameter; a soliloquy lets a dramatic character voice inner thoughts aloud alone onstage; and an elegy mourns loss while an epic narrates heroic deeds."
+    ]
+  },
+  {
+    "tag": "lit_narrative_structure_and_perspective",
+    "keywords": [
+      "english literature",
+      "protagonist",
+      "point of view",
+      "unreliable narrator",
+      "motif",
+      "tone",
+      "catharsis"
+    ],
+    "responses": [
+      "Narrative Craft & Structure: Point of view shapes reader distance through first-person, third-person limited, or omniscient narration, while an unreliable narrator distorts events; motif tracks recurring images or ideas that reinforce a central theme; tone reflects the author's attitude; and tragedy builds toward catharsis—emotional release at the climax or resolution."
+    ]
+  }
+]
