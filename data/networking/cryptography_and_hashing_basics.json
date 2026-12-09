@@ -1,0 +1,63 @@
+[
+  {
+    "tag": "crypto_encoding_hashing_encryption",
+    "keywords": [
+      "cryptography",
+      "hash",
+      "encoding",
+      "encryption",
+      "sha256",
+      "md5",
+      "base64",
+      "one-way"
+    ],
+    "responses": [
+      "Encoding vs. Hashing vs. Encryption: Encoding (such as Base64 or hex) is reversible format conversion without a key; hashing (such as SHA-256) is a fixed-size one-way digest for integrity checks; and encryption protects confidentiality using keys."
+    ]
+  },
+  {
+    "tag": "crypto_symmetric_and_asymmetric",
+    "keywords": [
+      "symmetric",
+      "asymmetric",
+      "aes",
+      "rsa",
+      "ecc",
+      "public key",
+      "private key"
+    ],
+    "responses": [
+      "Symmetric vs. Asymmetric Crypto: Symmetric ciphers (such as AES) use one shared secret key for fast bulk encryption, while asymmetric cryptography (such as RSA or ECC) uses a public/private key pair for key exchange, identity, and digital signatures."
+    ]
+  },
+  {
+    "tag": "crypto_salts_and_password_kdfs",
+    "keywords": [
+      "salt",
+      "password",
+      "bcrypt",
+      "argon2",
+      "pbkdf2",
+      "rainbow table",
+      "kdf"
+    ],
+    "responses": [
+      "Salts & Password KDFs: Plain fast hashes like MD5 or SHA-256 are poor for passwords; use slow key-derivation functions such as Argon2id, bcrypt, or PBKDF2 with a unique random salt per user to resist precomputed lookup tables and high-speed guessing."
+    ]
+  },
+  {
+    "tag": "crypto_tls_and_certificates",
+    "keywords": [
+      "tls",
+      "ssl",
+      "https",
+      "certificate",
+      "ca",
+      "x509",
+      "handshake"
+    ],
+    "responses": [
+      "TLS & Certificates: TLS secures transport channels by verifying server identity via X.509 certificates signed by trusted Certificate Authorities (CAs), negotiating cipher suites and keys, and protecting integrity and confidentiality in transit."
+    ]
+  }
+]
