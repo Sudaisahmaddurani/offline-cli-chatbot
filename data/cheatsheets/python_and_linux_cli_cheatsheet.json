@@ -1,0 +1,64 @@
+[
+  {
+    "tag": "cli_linux_files_and_processes",
+    "keywords": [
+      "linux",
+      "bash",
+      "grep",
+      "find",
+      "ps",
+      "kill",
+      "df",
+      "du",
+      "tar"
+    ],
+    "responses": [
+      "Linux CLI Essentials: Use rg or grep -rn to search text, find or fd to locate files, ps aux and top/htop to inspect processes, df -h and du -sh * for disk usage, and tar -czvf / tar -xzvf for archives."
+    ]
+  },
+  {
+    "tag": "cli_permissions_and_ssh",
+    "keywords": [
+      "chmod",
+      "chown",
+      "ssh",
+      "scp",
+      "permissions",
+      "key",
+      "sudo"
+    ],
+    "responses": [
+      "Permissions & SSH: Use chmod 600 for private keys and chmod 755 for executable scripts; generate keys with ssh-keygen -t ed25519; copy public keys with ssh-copy-id user@host; and transfer files cleanly with scp or rsync -avz."
+    ]
+  },
+  {
+    "tag": "cli_python_venv_and_testing",
+    "keywords": [
+      "python",
+      "venv",
+      "pip",
+      "unittest",
+      "py_compile",
+      "pytest",
+      "virtualenv"
+    ],
+    "responses": [
+      "Python Workflow: Create an isolated environment with python3 -m venv .venv && source .venv/bin/activate, syntax-check with python3 -W error -m py_compile bot.py, and run tests via python3 -m unittest discover -s tests -v."
+    ]
+  },
+  {
+    "tag": "cli_git_workflow_basics",
+    "keywords": [
+      "git",
+      "branch",
+      "rebase",
+      "cherry-pick",
+      "stash",
+      "diff",
+      "status"
+    ],
+    "responses": [
+      "Git Workflow: Check state with git status and git log --oneline -n 10, stage changes with git add, save work-in-progress with git stash, and sync branches cleanly with git pull --rebase origin main."
+    ]
+  }
+]
