@@ -1,0 +1,63 @@
+[
+  {
+    "tag": "web_http_status_and_headers",
+    "keywords": [
+      "http",
+      "status code",
+      "headers",
+      "csp",
+      "hsts",
+      "401",
+      "403",
+      "404",
+      "500"
+    ],
+    "responses": [
+      "HTTP Status & Headers: 2xx indicates success, 3xx redirects, 4xx client errors (401 unauthenticated, 403 unauthorized, 404 not found, 429 rate limited), and 5xx server errors. Security headers like HSTS, Content-Security-Policy, and X-Content-Type-Options harden browser responses."
+    ]
+  },
+  {
+    "tag": "web_auth_sessions_and_cors",
+    "keywords": [
+      "authentication",
+      "authorization",
+      "session",
+      "cookie",
+      "jwt",
+      "cors",
+      "csrf"
+    ],
+    "responses": [
+      "Auth, Sessions & CORS: Authentication verifies identity while authorization checks permissions. Protect session cookies with HttpOnly, Secure, and SameSite flags, and configure CORS strictly to trusted origins rather than wildcard reflections on credentialed endpoints."
+    ]
+  },
+  {
+    "tag": "web_injection_and_validation",
+    "keywords": [
+      "sql injection",
+      "xss",
+      "ssrf",
+      "injection",
+      "validation",
+      "parameterized",
+      "output encoding"
+    ],
+    "responses": [
+      "Injection & Validation: Validate input types, lengths, and allowlists at boundaries, use parameterized queries or prepared statements to separate data from SQL commands, context-encode output to mitigate XSS, and block internal/link-local targets on server-side fetchers to reduce SSRF risk."
+    ]
+  },
+  {
+    "tag": "web_rate_limiting_and_errors",
+    "keywords": [
+      "rate limit",
+      "api security",
+      "error handling",
+      "stack trace",
+      "idempotency",
+      "pagination"
+    ],
+    "responses": [
+      "API Hardening: Enforce per-IP and per-account rate limits, return generic error messages without internal stack traces or database details in production, and apply strict pagination and payload limits to prevent resource exhaustion."
+    ]
+  }
+]
