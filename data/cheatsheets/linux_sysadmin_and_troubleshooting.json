@@ -1,0 +1,62 @@
+[
+  {
+    "tag": "sys_services_and_logs",
+    "keywords": [
+      "systemd",
+      "systemctl",
+      "journalctl",
+      "service",
+      "daemon",
+      "logs"
+    ],
+    "responses": [
+      "Services & Logs: Inspect unit status with systemctl status <unit>, start or restart services with systemctl restart <unit>, and filter logs live via journalctl -u <unit> -f or by time window with --since \"1 hour ago\"."
+    ]
+  },
+  {
+    "tag": "sys_cpu_memory_and_io",
+    "keywords": [
+      "memory",
+      "ram",
+      "swap",
+      "cpu",
+      "load average",
+      "free",
+      "vmstat",
+      "iostat"
+    ],
+    "responses": [
+      "CPU, Memory & I/O: Check RAM and swap via free -h, inspect load average and run queue pressure with uptime and vmstat 1, and spot disk wait or throughput bottlenecks using iostat -xz 1 or lsblk."
+    ]
+  },
+  {
+    "tag": "sys_sockets_and_ports_live",
+    "keywords": [
+      "ss",
+      "netstat",
+      "listening",
+      "socket",
+      "connections",
+      "ip addr",
+      "ip route"
+    ],
+    "responses": [
+      "Live Sockets & Interfaces: List listening TCP/UDP sockets and owning processes with ss -tulpn, view active connections via ss -tup, check interface addresses with ip -br addr, and verify routes with ip route."
+    ]
+  },
+  {
+    "tag": "sys_env_path_and_exit_codes",
+    "keywords": [
+      "env",
+      "export",
+      "path",
+      "exit code",
+      "dmesg",
+      "permissions",
+      "troubleshooting"
+    ],
+    "responses": [
+      "Environment & Exit Codes: Inspect PATH with echo $PATH, set session variables via export VAR=value, check the previous command status with echo $?, and read kernel ring messages using dmesg -T | tail -n 30."
+    ]
+  }
+]
