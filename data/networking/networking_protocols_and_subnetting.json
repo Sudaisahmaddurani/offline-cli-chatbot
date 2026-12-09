@@ -1,0 +1,63 @@
+[
+  {
+    "tag": "net_cidr_and_ipv4_ipv6",
+    "keywords": [
+      "cidr",
+      "subnet",
+      "ipv4",
+      "ipv6",
+      "netmask",
+      "broadcast",
+      "host"
+    ],
+    "responses": [
+      "CIDR & IP Addressing: IPv4 uses 32-bit dotted-decimal addresses and IPv6 uses 128-bit hexadecimal addresses. A CIDR prefix like /24 reserves 24 network bits and leaves 8 host bits (2^8 - 2 = 254 usable IPv4 hosts after network and broadcast addresses)."
+    ]
+  },
+  {
+    "tag": "net_tcp_vs_udp_and_ports",
+    "keywords": [
+      "tcp",
+      "udp",
+      "port",
+      "22",
+      "53",
+      "80",
+      "443",
+      "transport"
+    ],
+    "responses": [
+      "TCP vs. UDP & Ports: TCP is connection-oriented, reliable, ordered, and flow/congestion-controlled (used by SSH 22, HTTP 80, HTTPS 443), whereas UDP is connectionless and low-overhead for real-time or query traffic (used by DNS 53, NTP 123, VoIP/gaming)."
+    ]
+  },
+  {
+    "tag": "net_arp_dhcp_and_nat",
+    "keywords": [
+      "arp",
+      "dhcp",
+      "nat",
+      "mac address",
+      "ip lease",
+      "pat",
+      "gateway"
+    ],
+    "responses": [
+      "ARP, DHCP & NAT: ARP resolves a local IPv4 address to a MAC address on the LAN; DHCP assigns IP leases, subnet masks, gateways, and DNS servers automatically; NAT/PAT translates private RFC 1918 addresses to a public IP for outbound internet access."
+    ]
+  },
+  {
+    "tag": "net_osi_and_tcpip_models",
+    "keywords": [
+      "osi model",
+      "tcp/ip model",
+      "layers",
+      "encapsulation",
+      "frame",
+      "packet",
+      "segment"
+    ],
+    "responses": [
+      "OSI & TCP/IP Layers: Data encapsulates from application payloads down to segments/datagrams (transport), packets (network/IP), frames (data link/Ethernet), and bits (physical). Comparing OSI (7 layers) and TCP/IP (4 layers) helps isolate whether a fault is physical, link, routing, transport, or application."
+    ]
+  }
+]
