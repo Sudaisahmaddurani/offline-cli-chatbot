@@ -1,0 +1,64 @@
+[
+  {
+    "tag": "net_dns_records_and_lookup",
+    "keywords": [
+      "dns",
+      "nslookup",
+      "dig",
+      "a record",
+      "aaaa",
+      "mx",
+      "txt",
+      "cname",
+      "ptr"
+    ],
+    "responses": [
+      "DNS Essentials: A maps IPv4, AAAA maps IPv6, CNAME aliases one domain to another, MX routes mail, TXT holds SPF/DKIM/verification data, and PTR maps IPs to hostnames. Test resolution quickly with dig or nslookup."
+    ]
+  },
+  {
+    "tag": "net_tcp_handshake_and_flags",
+    "keywords": [
+      "tcp",
+      "handshake",
+      "syn",
+      "ack",
+      "fin",
+      "rst",
+      "three-way",
+      "ports"
+    ],
+    "responses": [
+      "TCP Handshake & Flags: Connections open via SYN -> SYN-ACK -> ACK. FIN requests graceful teardown, RST aborts or resets a connection immediately, and PSH/URG signal immediate payload push or urgent data."
+    ]
+  },
+  {
+    "tag": "net_routing_arp_and_diagnostics",
+    "keywords": [
+      "arp",
+      "route",
+      "routing",
+      "traceroute",
+      "ping",
+      "gateway",
+      "icmp"
+    ],
+    "responses": [
+      "Network Diagnostics: Use ip a and ip r to check interfaces and routes, arp -n or ip neigh to inspect MAC-to-IP mappings, ping for ICMP reachability, and traceroute or mtr to spot latency hops."
+    ]
+  },
+  {
+    "tag": "net_nmap_scan_concepts",
+    "keywords": [
+      "nmap",
+      "port scan",
+      "syn scan",
+      "service detection",
+      "banner",
+      "firewall"
+    ],
+    "responses": [
+      "Nmap Concepts: A TCP SYN scan (-sS) sends SYN packets without completing full handshakes on every port, -sV probes service versions, -O estimates OS fingerprints, and open/filtered/closed states reflect port and firewall responses."
+    ]
+  }
+]
