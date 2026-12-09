@@ -1,0 +1,58 @@
+[
+  {
+    "tag": "pkt_capture_vs_display_filters",
+    "keywords": [
+      "wireshark",
+      "display filter",
+      "capture filter",
+      "bpf",
+      "pcap",
+      "packet"
+    ],
+    "responses": [
+      "Capture vs. Display Filters: Capture filters use Berkeley Packet Filter (BPF) syntax (such as tcp port 80 or host 10.0.0.1) to drop unwanted traffic before writing to disk, while Wireshark display filters (such as tcp.flags.syn == 1 or dns.qry.name) filter already-captured packets."
+    ]
+  },
+  {
+    "tag": "pkt_tcpdump_cli_workflows",
+    "keywords": [
+      "tcpdump",
+      "sniff",
+      "interface",
+      "pcapng",
+      "snaplen",
+      "packet capture"
+    ],
+    "responses": [
+      "tcpdump CLI Essentials: Capture raw packets without DNS lookups using tcpdump -i eth0 -nn -w capture.pcap, read saved captures via tcpdump -nn -r capture.pcap, and filter by host or port with expressions like host 192.168.1.10 and port 53."
+    ]
+  },
+  {
+    "tag": "pkt_tcp_anomalies_and_retransmissions",
+    "keywords": [
+      "retransmission",
+      "duplicate ack",
+      "zero window",
+      "tcp reset",
+      "latency",
+      "packet loss"
+    ],
+    "responses": [
+      "TCP Stream Diagnostics: Frequent TCP retransmissions and duplicate ACKs indicate packet loss or congestion, TCP ZeroWindow signals a full receiver buffer, and unexpected RST packets show closed ports, firewall drops, or aborted sessions."
+    ]
+  },
+  {
+    "tag": "pkt_dns_and_tls_inspection",
+    "keywords": [
+      "tls handshake",
+      "sni",
+      "client hello",
+      "dns query",
+      "nxdomain",
+      "cleartext"
+    ],
+    "responses": [
+      "DNS & TLS Inspection: Filter DNS queries and NXDOMAIN failures with dns.flags.response == 1, inspect unencrypted HTTP methods with http.request, and view TLS Client Hello SNI hostnames and negotiated versions via tls.handshake.type == 1."
+    ]
+  }
+]
