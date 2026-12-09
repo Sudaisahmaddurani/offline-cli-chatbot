@@ -1,0 +1,62 @@
+[
+  {
+    "tag": "dsa_big_o_time_and_space",
+    "keywords": [
+      "big o",
+      "complexity",
+      "time complexity",
+      "space complexity",
+      "o(n)",
+      "o(log n)",
+      "asymptotic"
+    ],
+    "responses": [
+      "Big-O Complexity: Big-O describes upper-bound growth as input size n increases. Common tiers from fastest to slowest are O(1) constant, O(log n) logarithmic, O(n) linear, O(n log n) linearithmic, O(n^2) quadratic, and O(2^n) exponential, alongside auxiliary space complexity."
+    ]
+  },
+  {
+    "tag": "dsa_arrays_hashmaps_stacks_queues",
+    "keywords": [
+      "array",
+      "hash map",
+      "dictionary",
+      "stack",
+      "queue",
+      "lifo",
+      "fifo"
+    ],
+    "responses": [
+      "Linear & Hash Structures: Arrays give O(1) index access; hash maps/dictionaries offer average O(1) key lookup and insertion; stacks follow Last-In, First-Out (LIFO) for call stacks and undo history; queues follow First-In, First-Out (FIFO) for scheduling and buffers."
+    ]
+  },
+  {
+    "tag": "dsa_binary_search_and_sorting",
+    "keywords": [
+      "binary search",
+      "sorting",
+      "quicksort",
+      "mergesort",
+      "divide and conquer",
+      "sorted"
+    ],
+    "responses": [
+      "Search & Sorting: Binary search runs in O(log n) time on sorted data by halving the search space each step. Merge sort guarantees O(n log n) time with O(n) extra space, while quicksort averages O(n log n) in-place but can degrade to O(n^2) on poor pivots."
+    ]
+  },
+  {
+    "tag": "dsa_trees_graphs_bfs_dfs",
+    "keywords": [
+      "tree",
+      "binary tree",
+      "graph",
+      "bfs",
+      "dfs",
+      "breadth first",
+      "depth first",
+      "traversal"
+    ],
+    "responses": [
+      "Trees & Graph Traversals: Trees model hierarchical parent-child relationships; graphs model vertices and edges (directed/undirected, weighted/unweighted). Breadth-First Search (BFS) uses a queue for shortest unweighted paths/level order, while Depth-First Search (DFS) uses recursion or a stack to explore deep paths."
+    ]
+  }
+]
