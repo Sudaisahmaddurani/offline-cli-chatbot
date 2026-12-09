@@ -1,0 +1,60 @@
+[
+  {
+    "tag": "py_argparse_and_cli_flags",
+    "keywords": [
+      "argparse",
+      "cli",
+      "flags",
+      "subcommands",
+      "sys.argv",
+      "python cli"
+    ],
+    "responses": [
+      "Python CLI Arguments: Use argparse.ArgumentParser for clear flags, help text, and subcommands instead of raw sys.argv indexing, validating required paths or numeric ranges early before running logic."
+    ]
+  },
+  {
+    "tag": "py_pathlib_and_file_io",
+    "keywords": [
+      "pathlib",
+      "path",
+      "read_text",
+      "write_text",
+      "mkdir",
+      "glob",
+      "files"
+    ],
+    "responses": [
+      "pathlib File Operations: Use pathlib.Path for cross-platform paths, Path.mkdir(parents=True, exist_ok=True) to ensure parent folders exist, Path.glob or rglob to match files, and explicit encoding=\"utf-8\" on read_text and write_text."
+    ]
+  },
+  {
+    "tag": "py_subprocess_and_json_safety",
+    "keywords": [
+      "subprocess",
+      "json",
+      "run",
+      "check=True",
+      "capture_output",
+      "timeout",
+      "serialization"
+    ],
+    "responses": [
+      "Subprocess & JSON Safety: Call subprocess.run([\"cmd\", \"arg\"], capture_output=True, text=True, check=True, timeout=15) using argument lists rather than shell=True on untrusted input, and use json.load/json.dump with clear error handling."
+    ]
+  },
+  {
+    "tag": "py_atomic_writes_and_tempfile",
+    "keywords": [
+      "atomic write",
+      "tempfile",
+      "NamedTemporaryFile",
+      "os.replace",
+      "crash safety",
+      "temp file"
+    ],
+    "responses": [
+      "Atomic File Writes: Write new content to a temporary file in the target directory (such as tempfile.NamedTemporaryFile), flush and fsync if durability matters, and swap it into place with os.replace(tmp_path, target_path) so partial writes never corrupt files."
+    ]
+  }
+]
