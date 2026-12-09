@@ -1,0 +1,60 @@
+[
+  {
+    "tag": "soc_alert_triage_and_iocs",
+    "keywords": [
+      "soc",
+      "triage",
+      "ioc",
+      "indicator of compromise",
+      "false positive",
+      "alert",
+      "siem"
+    ],
+    "responses": [
+      "Alert Triage & IOCs: Separate true alerts from noise by checking asset criticality, user context, command lines, and network destinations. Correlate Indicators of Compromise (IOCs) such as suspicious hashes, domains, IPs, and registry or scheduled-task changes across logs."
+    ]
+  },
+  {
+    "tag": "soc_log_analysis_and_timelines",
+    "keywords": [
+      "logs",
+      "timeline",
+      "auth log",
+      "syslog",
+      "audit",
+      "lateral movement",
+      "persistence"
+    ],
+    "responses": [
+      "Logs & Timeline Reconstruction: Build a chronological incident timeline using UTC timestamps across authentication logs, process execution events, DNS queries, and firewall/proxy records to trace initial access, privilege escalation, lateral movement, and persistence."
+    ]
+  },
+  {
+    "tag": "ir_containment_eradication_recovery",
+    "keywords": [
+      "incident response",
+      "containment",
+      "eradication",
+      "recovery",
+      "isolation",
+      "credentials"
+    ],
+    "responses": [
+      "Containment, Eradication & Recovery: Contain active threats first (network isolation, blocking malicious indicators, disabling compromised accounts) before eradicating persistence and malware, then recover cleanly using verified backups, rotated secrets, and heightened monitoring."
+    ]
+  },
+  {
+    "tag": "ir_lessons_learned_and_playbooks",
+    "keywords": [
+      "lessons learned",
+      "postmortem",
+      "playbook",
+      "detection engineering",
+      "mean time to detect",
+      "mttd"
+    ],
+    "responses": [
+      "Post-Incident Improvement: Document root cause, detection gaps, and response bottlenecks during post-incident reviews. Turn findings into repeatable runbooks/playbooks and SIEM/EDR detection rules to reduce mean time to detect (MTTD) and respond (MTTR)."
+    ]
+  }
+]
