@@ -1,0 +1,60 @@
+[
+  {
+    "tag": "git_staging_commits_and_branches",
+    "keywords": [
+      "git commit",
+      "git add",
+      "branch",
+      "checkout",
+      "switch",
+      "commit message"
+    ],
+    "responses": [
+      "Staging & Branches: Inspect working tree state with git status, stage specific files with git add <file>, create or switch branches with git switch -c <branch> or git switch <branch>, and write concise imperative commit messages."
+    ]
+  },
+  {
+    "tag": "git_rebase_merge_and_conflicts",
+    "keywords": [
+      "rebase",
+      "merge",
+      "conflict",
+      "rebase --continue",
+      "rebase --abort",
+      "ours",
+      "theirs"
+    ],
+    "responses": [
+      "Rebase, Merge & Conflicts: Rebasing replays local commits linearly onto an updated base branch, while merging joins histories with a merge commit. If a conflict pauses a rebase, inspect markers, stage resolved files with git add, and run git rebase --continue (or git rebase --abort to reset)."
+    ]
+  },
+  {
+    "tag": "git_history_diff_and_stash",
+    "keywords": [
+      "git log",
+      "git diff",
+      "git stash",
+      "show",
+      "revert",
+      "reset"
+    ],
+    "responses": [
+      "History, Diffs & Stash: Review compact history with git log --oneline -n 15, inspect unstaged or staged changes via git diff and git diff --staged, temporarily park edits with git stash push -m \"wip\", and restore them with git stash pop."
+    ]
+  },
+  {
+    "tag": "git_remote_fetch_pull_push",
+    "keywords": [
+      "remote",
+      "origin",
+      "fetch",
+      "pull --rebase",
+      "push",
+      "upstream",
+      "sync"
+    ],
+    "responses": [
+      "Remote Sync: Download remote branch updates safely with git fetch origin, integrate upstream changes cleanly via git pull --rebase origin main, and publish commits with git push origin main."
+    ]
+  }
+]
