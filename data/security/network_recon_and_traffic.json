@@ -1,0 +1,60 @@
+[
+  {
+    "tag": "net_nmap_scan_modes",
+    "keywords": [
+      "nmap",
+      "port scan",
+      "syn scan",
+      "service detection",
+      "recon",
+      "enumeration"
+    ],
+    "responses": [
+      "Nmap Scan Modes: Use -sS for TCP SYN stealth scans, -sT for full TCP connect scans without raw sockets, -sV for service/version detection, -p- to scan all 65,535 ports, and -oA <name> to save normal, XML, and grepable outputs."
+    ]
+  },
+  {
+    "tag": "net_tcpdump_and_packet_filters",
+    "keywords": [
+      "tcpdump",
+      "pcap",
+      "wireshark",
+      "bpf",
+      "packet capture",
+      "traffic analysis"
+    ],
+    "responses": [
+      "Packet Capture & BPF Filters: Capture traffic cleanly with tcpdump -i <iface> -nn -w capture.pcap, narrow streams using Berkeley Packet Filters (host, net, port, tcp, udp, and/or), and inspect captured frames in Wireshark or tshark."
+    ]
+  },
+  {
+    "tag": "net_dns_and_http_diagnostics",
+    "keywords": [
+      "dig",
+      "nslookup",
+      "dns",
+      "curl",
+      "http headers",
+      "traceroute",
+      "ss"
+    ],
+    "responses": [
+      "DNS & HTTP Diagnostics: Query DNS records with dig +short or dig @1.1.1.1 <domain> ANY, inspect response headers and TLS handshakes with curl -I -v <url>, and check active local sockets via ss -tulnp."
+    ]
+  },
+  {
+    "tag": "net_arp_and_layer2_basics",
+    "keywords": [
+      "arp",
+      "mac address",
+      "vlan",
+      "layer 2",
+      "switch",
+      "gateway",
+      "ip neigh"
+    ],
+    "responses": [
+      "Layer 2 & ARP Diagnostics: Resolve local IP-to-MAC mappings with ip neigh show or arp -a, verify default gateway reachability before testing external DNS, and watch for duplicate MACs or unexpected gateway changes on shared LANs."
+    ]
+  }
+]
