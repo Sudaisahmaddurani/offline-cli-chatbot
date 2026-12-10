@@ -1,0 +1,63 @@
+[
+  {
+    "tag": "crypto_symmetric_vs_asymmetric",
+    "keywords": [
+      "encryption",
+      "aes",
+      "rsa",
+      "ecc",
+      "symmetric",
+      "asymmetric",
+      "key exchange"
+    ],
+    "responses": [
+      "Symmetric vs. Asymmetric Encryption: Symmetric ciphers (such as AES) use one shared secret key for fast bulk data encryption, while asymmetric cryptography (such as RSA or ECC) uses a public/private key pair for key exchange, digital signatures, and identity verification."
+    ]
+  },
+  {
+    "tag": "crypto_hashing_and_password_storage",
+    "keywords": [
+      "hash",
+      "sha256",
+      "bcrypt",
+      "argon2",
+      "salt",
+      "password hashing",
+      "integrity"
+    ],
+    "responses": [
+      "Hashing vs. Password Storage: Fast cryptographic hashes (such as SHA-256) check file integrity but are unsuitable for raw passwords; store passwords using slow, salted memory-hard key derivation functions like Argon2id or bcrypt to resist brute-force and GPU cracking."
+    ]
+  },
+  {
+    "tag": "crypto_tls_and_certificates",
+    "keywords": [
+      "tls",
+      "https",
+      "certificate",
+      "ca",
+      "x509",
+      "mitm",
+      "handshake"
+    ],
+    "responses": [
+      "TLS & Certificates: Transport Layer Security encrypts traffic in transit and authenticates servers via X.509 certificates signed by trusted Certificate Authorities (CAs); always validate certificate chains and hostnames rather than disabling verification."
+    ]
+  },
+  {
+    "tag": "auth_mfa_and_token_hygiene",
+    "keywords": [
+      "authentication",
+      "mfa",
+      "2fa",
+      "totp",
+      "fido2",
+      "session",
+      "api key",
+      "token"
+    ],
+    "responses": [
+      "Authentication & Token Hygiene: Pair strong unique credentials with phishing-resistant MFA (such as FIDO2/WebAuthn or TOTP), scope API keys and session tokens to minimum privileges with short lifetimes, and never commit secrets into Git repositories."
+    ]
+  }
+]
