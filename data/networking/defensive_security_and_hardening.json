@@ -1,0 +1,61 @@
+[
+  {
+    "tag": "def_least_privilege_and_sudo",
+    "keywords": [
+      "least privilege",
+      "sudo",
+      "permissions",
+      "privilege escalation",
+      "service account",
+      "access control"
+    ],
+    "responses": [
+      "Least Privilege & Sudo: Grant accounts and services only the permissions needed for their task. Avoid broad NOPASSWD rules when avoidable, audit SUID/SGID binaries and sudoers entries periodically, and separate daily user accounts from administrative roles."
+    ]
+  },
+  {
+    "tag": "def_attack_surface_and_firewall",
+    "keywords": [
+      "attack surface",
+      "firewall",
+      "ufw",
+      "nftables",
+      "iptables",
+      "exposed ports",
+      "hardening"
+    ],
+    "responses": [
+      "Attack Surface & Firewalls: Disable unused services and close unnecessary listening ports so fewer entry points exist. Enforce default-deny inbound firewall policies (such as ufw or nftables) while allowing only required management or application traffic."
+    ]
+  },
+  {
+    "tag": "def_patch_and_vuln_triage",
+    "keywords": [
+      "patching",
+      "vulnerability",
+      "cve",
+      "triage",
+      "exposure",
+      "update",
+      "remediation"
+    ],
+    "responses": [
+      "Patch & Vulnerability Triage: Prioritize updates using exploitability, asset exposure, and business criticality rather than severity scores alone. Test updates in staging when possible and verify package states after applying security patches."
+    ]
+  },
+  {
+    "tag": "def_backups_and_recovery_testing",
+    "keywords": [
+      "backup",
+      "restore",
+      "ransomware",
+      "recovery",
+      "rpo",
+      "rto",
+      "immutable"
+    ],
+    "responses": [
+      "Backups & Recovery Testing: Follow a multi-copy backup strategy with offline or immutable copies isolated from routine credential compromise. Test restores regularly and measure Recovery Point Objective (RPO) and Recovery Time Objective (RTO) so recovery works under pressure."
+    ]
+  }
+]
