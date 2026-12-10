@@ -1,0 +1,60 @@
+[
+  {
+    "tag": "fs_inodes_and_disk_space",
+    "keywords": [
+      "inode",
+      "disk space",
+      "df",
+      "du",
+      "no space left",
+      "filesystem"
+    ],
+    "responses": [
+      "Inodes & Disk Space: A filesystem can run out of inodes even when free megabytes remain. Check block usage with df -h, inode counts with df -i, and large directories with du -sh * | sort -hr."
+    ]
+  },
+  {
+    "tag": "fs_mounts_and_block_devices",
+    "keywords": [
+      "mount",
+      "umount",
+      "lsblk",
+      "blkid",
+      "fstab",
+      "partition",
+      "block device"
+    ],
+    "responses": [
+      "Mounts & Block Devices: List block devices and mount points with lsblk -f, inspect UUIDs via blkid, view active mounts with findmnt or mount, and define persistent mounts safely using UUIDs in /etc/fstab."
+    ]
+  },
+  {
+    "tag": "fs_hard_vs_symbolic_links",
+    "keywords": [
+      "symlink",
+      "symbolic link",
+      "hard link",
+      "ln",
+      "ln -s",
+      "readlink"
+    ],
+    "responses": [
+      "Hard vs. Symbolic Links: Hard links (ln target link) point directly to the same inode and keep data alive if the original path is removed (same filesystem only); symbolic links (ln -s target link) store a path string and break if moved or deleted."
+    ]
+  },
+  {
+    "tag": "fs_permissions_umask_and_special_bits",
+    "keywords": [
+      "chmod",
+      "umask",
+      "suid",
+      "sgid",
+      "sticky bit",
+      "rwx",
+      "octal"
+    ],
+    "responses": [
+      "Permissions, Umask & Special Bits: Octal modes combine read (4), write (2), and execute (1) for owner, group, and others; umask masks default creation bits; SUID (4000) runs as file owner, SGID (2000) inherits group/executes as group, and sticky bit (1000) restricts deletion in shared directories."
+    ]
+  }
+]
