@@ -1575,72 +1575,102 @@ class DevchatGUI(App[None]):
     }
 
     #main-column {
+        width: 100%;
+        max-width: 104;
+        height: 1fr;
         padding: 1 3;
     }
 
     #messages-scroll {
+        height: 1fr;
         padding: 1 2;
         scrollbar-size: 1 1;
-    }
-
-    .user-bubble, .bot-bubble {
-        padding: 1 2;
-        margin: 0 0 1 0;
-        border: round #2b2c2f;
+        scrollbar-color: #3c4043;
+        scrollbar-color-hover: #5f6368;
     }
 
     .user-bubble {
-        background: #1e1f22;
+        background: #1e1f20;
+        color: #e3e3e3;
+        border: round #33363b;
+        padding: 1 2;
+        margin: 0 0 1 8;
     }
 
     .bot-bubble {
         background: #131314;
+        color: #e3e3e3;
         border: none;
-        border-left: tall #3c4043;
+        border-left: thick #8ab4f8;
+        padding: 1 2;
+        margin: 0 4 1 0;
     }
 
-    .user-sender, .bot-sender {
-        color: #9aa0a6;
+    .user-sender {
+        color: #c58af9;
+        text-style: bold;
+        margin-bottom: 1;
+    }
+
+    .bot-sender {
+        color: #a8c7fa;
         text-style: bold;
         margin-bottom: 1;
     }
 
     #quick-bar {
         height: auto;
-        padding: 0 2 1 2;
+        padding: 1 1 0 1;
     }
 
     .chip-btn {
-        background: #1a1b1e;
+        background: #1a1c20;
         color: #c4c7c5;
-        border: round #2b2c2f;
-        margin-right: 1;
-        min-width: 8;
+        border: round #2d3139;
+        margin: 0 1 1 0;
+        min-width: 9;
+    }
+
+    .chip-btn:hover {
+        background: #252930;
+        color: #a8c7fa;
+        border: round #8ab4f8;
     }
 
     #composer-row {
         height: auto;
-        padding: 1 2;
-        background: #1e1f22;
-        border: round #2f3033;
+        background: #1e1f20;
+        border: round #3c4043;
+        padding: 0 1;
+        margin-top: 1;
+    }
+
+    #composer-row:focus-within {
+        border: round #a8c7fa;
     }
 
     #chat-input {
-        background: #1e1f22;
+        width: 1fr;
+        background: #1e1f20;
         color: #e3e3e3;
         border: none;
     }
 
     #send-action {
-        background: #e3e3e3;
-        color: #131314;
+        background: #a8c7fa;
+        color: #0b1426;
+        text-style: bold;
         border: none;
         min-width: 10;
     }
 
+    #send-action:hover {
+        background: #c2d7fc;
+    }
+
     Footer {
         background: #131314;
-        color: #8e918f;
+        color: #9aa0a6;
     }
     """
 
@@ -1839,13 +1869,8 @@ class DevchatGUI(App[None]):
 
 
     def _apply_theme(self, target_card: MessageCard | None = None) -> None:
-        pal = THEMES.get(UI_THEME, THEMES["cyber"])
-        rtl = is_rtl_lang(UI_LANG)
-        main_app = self.query_one("#main-app", Container)
-        if rtl:
-            main_app.add_class("rtl-mode")
-        else:
-            main_app.remove_class("rtl-mode")
+        return
+
 
         self.query_one("#logo", Label).styles.color = pal["accent"]
         self.query_one("#composer-row", Horizontal).styles.border = ("round", pal["accent"])
