@@ -1,0 +1,59 @@
+[
+  {
+    "tag": "py_tracebacks_and_debugging",
+    "keywords": [
+      "traceback",
+      "pdb",
+      "breakpoint",
+      "debug",
+      "exception",
+      "stack trace"
+    ],
+    "responses": [
+      "Tracebacks & Debugging: Read Python tracebacks from the bottom up to find the exact exception type, message, and line; drop into an interactive debugger with breakpoint() or python3 -m pdb script.py, and inspect state rather than guessing."
+    ]
+  },
+  {
+    "tag": "py_unittest_and_isolation",
+    "keywords": [
+      "unittest",
+      "test",
+      "assert",
+      "mock",
+      "tempfile",
+      "isolation",
+      "regression"
+    ],
+    "responses": [
+      "Unit Tests & Isolation: Structure tests around arrange-act-assert with clear failure messages, use tmp_path or tempfile.TemporaryDirectory so tests never pollute real files, and run suites via python3 -m unittest discover -s tests -v."
+    ]
+  },
+  {
+    "tag": "py_type_hints_and_guardrails",
+    "keywords": [
+      "type hints",
+      "typing",
+      "validation",
+      "edge case",
+      "none",
+      "error handling"
+    ],
+    "responses": [
+      "Type Hints & Guardrails: Annotate function parameters and return types so intent and data shapes stay clear, validate inputs and empty/boundary cases early, and catch specific exceptions instead of bare except blocks."
+    ]
+  },
+  {
+    "tag": "py_prepush_verification_loop",
+    "keywords": [
+      "py_compile",
+      "check_repo",
+      "lint",
+      "prepush",
+      "ci",
+      "verification"
+    ],
+    "responses": [
+      "Pre-Push Verification: Run syntax checks (python3 -W error -m py_compile), unit tests, and repository/JSON validators together before committing so broken syntax, duplicate tags, or malformed JSON never reach main."
+    ]
+  }
+]
