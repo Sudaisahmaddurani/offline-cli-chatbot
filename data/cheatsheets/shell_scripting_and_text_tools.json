@@ -1,0 +1,60 @@
+[
+  {
+    "tag": "sh_pipes_and_redirection",
+    "keywords": [
+      "pipe",
+      "redirection",
+      "stdout",
+      "stderr",
+      "2>&1",
+      "tee",
+      "xargs"
+    ],
+    "responses": [
+      "Pipes & Redirection: Chain commands with | so stdout feeds stdin, use > to overwrite or >> to append stdout, redirect stderr with 2> or merge streams via 2>&1, and split output to screen and file using tee."
+    ]
+  },
+  {
+    "tag": "sh_awk_sed_and_text_pipelines",
+    "keywords": [
+      "awk",
+      "sed",
+      "cut",
+      "sort",
+      "uniq",
+      "tr",
+      "text processing"
+    ],
+    "responses": [
+      "Text Pipelines: Extract columns with awk or cut, substitute text in-place or in streams with sed, count repeated lines via sort | uniq -c | sort -nr, and translate or squeeze characters using tr."
+    ]
+  },
+  {
+    "tag": "sh_strict_mode_and_quoting",
+    "keywords": [
+      "bash script",
+      "set -euo pipefail",
+      "quoting",
+      "variables",
+      "globbing",
+      "shebang"
+    ],
+    "responses": [
+      "Bash Guardrails: Start scripts with #!/usr/bin/env bash and set -euo pipefail to exit on errors, unset variables, or pipeline failures; always quote variable expansions (\"$var\") to prevent accidental word splitting and globbing."
+    ]
+  },
+  {
+    "tag": "sh_cron_and_scheduled_jobs",
+    "keywords": [
+      "cron",
+      "crontab",
+      "schedule",
+      "timer",
+      "systemd timer",
+      "automation"
+    ],
+    "responses": [
+      "Scheduled Automation: Manage user cron jobs with crontab -l and crontab -e using five fields (minute hour day-of-month month day-of-week), log outputs to a file, and use full paths or explicit PATH inside scripts."
+    ]
+  }
+]
