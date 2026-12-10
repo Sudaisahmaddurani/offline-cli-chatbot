@@ -1556,7 +1556,7 @@ class MessageCard(Static):
 
     def compose(self) -> ComposeResult:
         yield Label(
-            f"🧑‍💻 {self._sender}" if self.has_class("user-bubble") else f"🤖 {self._sender}",
+            self._sender,
             classes="user-sender" if self.has_class("user-bubble") else "bot-sender",
             markup=False,
         )
@@ -1566,263 +1566,81 @@ class MessageCard(Static):
 class DevchatGUI(App[None]):
     CSS = """
     Screen {
-        background: #070b14;
-        color: #e2e8f0;
+        background: #131314;
+        color: #e3e3e3;
     }
 
     #splash-screen {
-        width: 100%;
-        height: 100%;
-        background: #050811;
-        align: center middle;
-    }
-
-    #splash-card {
-        width: auto;
-        height: auto;
-        align: center middle;
-        padding: 2 4;
-    }
-
-    #splash-logo {
-        width: auto;
-        height: auto;
-        content-align: center middle;
-        margin-bottom: 2;
-    }
-
-    #splash-sub {
-        width: auto;
-        color: #94a3b8;
-        margin-bottom: 2;
-    }
-
-    #splash-bar {
-        width: 54;
-        color: #38bdf8;
-        text-style: bold;
-        margin-bottom: 2;
-    }
-
-    #skip-splash-btn {
-        width: auto;
-        min-width: 18;
-        height: 3;
-        background: #1e1b4b;
-        color: #e9d5ff;
-        border: solid #a855f7;
-        text-style: bold;
-    }
-
-    #skip-splash-btn:hover {
-        background: #312e81;
-        color: #ffffff;
-    }
-
-    #app-header {
-        height: 3;
-        width: 100%;
-        background: #0d1424;
-        border-bottom: solid #1e293b;
-        padding: 0 2;
-        align: left middle;
-    }
-
-    #logo {
-        width: auto;
-        color: #38bdf8;
-        text-style: bold;
-        margin-right: 2;
-    }
-
-    #pill-vibe {
-        width: auto;
-        background: #1e1b4b;
-        color: #c4b5fd;
-        text-style: bold;
-        padding: 0 1;
-        margin-right: 1;
-    }
-
-    #pill-lang {
-        width: auto;
-        background: #083344;
-        color: #67e8f9;
-        text-style: bold;
-        padding: 0 1;
-        margin-right: 2;
-    }
-
-    #status-summary {
-        width: 1fr;
-        color: #94a3b8;
-    }
-
-    #live-indicator {
-        width: auto;
-        color: #34d399;
-        text-style: bold;
-    }
-
-    #body-split {
-        width: 100%;
-        height: 1fr;
-    }
-
-    #left-panel {
-        width: 28;
-        height: 100%;
-        background: #0b1120;
-        border-right: solid #1e293b;
-        padding: 1 2;
-    }
-
-    .section-lbl {
-        color: #64748b;
-        text-style: bold;
-        margin-top: 1;
-        margin-bottom: 1;
-    }
-
-    .panel-info {
-        color: #cbd5e1;
-        margin-bottom: 1;
-    }
-
-    #animal-box {
-        height: auto;
-        padding: 1;
-        margin-bottom: 1;
-        background: #070d19;
-        border: round #1e293b;
-    }
-
-    #loader-bar {
-        color: #fbbf24;
-        margin-bottom: 1;
+        display: none;
     }
 
     #main-column {
-        width: 1fr;
-        height: 100%;
-        background: #070b14;
         padding: 1 3;
     }
 
     #messages-scroll {
-        width: 100%;
-        height: 1fr;
-        padding: 0 1;
-        margin-bottom: 1;
+        padding: 1 2;
+        scrollbar-size: 1 1;
+    }
+
+    .user-bubble, .bot-bubble {
+        padding: 1 2;
+        margin: 0 0 1 0;
+        border: round #2b2c2f;
     }
 
     .user-bubble {
-        width: 82%;
-        align-horizontal: right;
-        background: #0f2942;
-        border: round #1d4ed8;
-        border-right: thick #38bdf8;
-        padding: 1 2;
-        margin-bottom: 1;
+        background: #1e1f22;
     }
 
     .bot-bubble {
-        width: 86%;
-        align-horizontal: left;
-        background: #111827;
-        border: round #1f2937;
-        border-left: thick #8b5cf6;
-        padding: 1 2;
+        background: #131314;
+        border: none;
+        border-left: tall #3c4043;
+    }
+
+    .user-sender, .bot-sender {
+        color: #9aa0a6;
+        text-style: bold;
         margin-bottom: 1;
-    }
-
-    .rtl-mode .user-bubble {
-        align-horizontal: left;
-        border-right: round #1d4ed8;
-        border-left: thick #38bdf8;
-    }
-
-    .rtl-mode .bot-bubble {
-        align-horizontal: right;
-        border-left: round #1f2937;
-        border-right: thick #8b5cf6;
-    }
-
-    .rtl-mode #left-panel {
-        border-right: none;
-        border-left: solid #1e293b;
-    }
-
-    .user-sender {
-        color: #7dd3fc;
-        text-style: bold;
-        margin-bottom: 0;
-    }
-
-    .bot-sender {
-        color: #c4b5fd;
-        text-style: bold;
-        margin-bottom: 0;
     }
 
     #quick-bar {
-        width: 100%;
-        height: 3;
-        margin-bottom: 1;
-        align: left middle;
+        height: auto;
+        padding: 0 2 1 2;
     }
 
     .chip-btn {
-        width: auto;
-        min-width: 10;
-        height: 3;
+        background: #1a1b1e;
+        color: #c4c7c5;
+        border: round #2b2c2f;
         margin-right: 1;
-        background: #111827;
-        color: #cbd5e1;
-        border: solid #1e293b;
-        padding: 0 2;
-    }
-
-    .chip-btn:hover {
-        background: #1e293b;
-        color: #f8fafc;
-        border: solid #38bdf8;
+        min-width: 8;
     }
 
     #composer-row {
-        width: 100%;
-        height: 3;
-        background: #0f172a;
-        border: round #38bdf8;
-        padding: 0 1;
-        align: left middle;
+        height: auto;
+        padding: 1 2;
+        background: #1e1f22;
+        border: round #2f3033;
     }
 
     #chat-input {
-        width: 1fr;
-        height: 100%;
+        background: #1e1f22;
+        color: #e3e3e3;
         border: none;
-        background: #0f172a;
-        color: #f8fafc;
     }
 
     #send-action {
-        width: auto;
-        min-width: 12;
-        height: 100%;
-        background: #38bdf8;
-        color: #051018;
-        text-style: bold;
+        background: #e3e3e3;
+        color: #131314;
         border: none;
-        margin-left: 1;
+        min-width: 10;
     }
 
-    #send-action:hover {
-        background: #7dd3fc;
-    }
-
-    .hidden {
-        display: none;
+    Footer {
+        background: #131314;
+        color: #8e918f;
     }
     """
 
@@ -1925,8 +1743,16 @@ class DevchatGUI(App[None]):
             yield Footer()
 
     def on_mount(self) -> None:
-        self._splash_task = asyncio.create_task(self._run_splash_animation())
-        self.set_interval(0.22, self._tick_live_widgets)
+        self._splash_active = False
+        try:
+            self.query_one("#splash-screen").display = False
+        except Exception:
+            pass
+
+    def _tick_live_widgets(self) -> None:
+        return
+    def _tick_live_widgets(self) -> None:
+        return
 
     async def _run_splash_animation(self) -> None:
         total_steps = 24
