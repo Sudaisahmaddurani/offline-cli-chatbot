@@ -1,0 +1,62 @@
+[
+  {
+    "tag": "bash_safe_scripting_defaults",
+    "keywords": [
+      "bash",
+      "shell script",
+      "set -euo pipefail",
+      "quoting",
+      "exit status",
+      "shellcheck"
+    ],
+    "responses": [
+      "Safe Bash Scripting: Start scripts with #!/usr/bin/env bash and set -euo pipefail so unset variables and failed pipeline commands abort early, always double-quote expansions (\"$var\"), and lint scripts with shellcheck."
+    ]
+  },
+  {
+    "tag": "bash_grep_awk_sed_pipelines",
+    "keywords": [
+      "grep",
+      "awk",
+      "sed",
+      "regex",
+      "text processing",
+      "pipeline",
+      "cut"
+    ],
+    "responses": [
+      "Text Processing Pipelines: Filter lines with grep -En 'pattern' file, extract or sum columns with awk '{print $1, $NF}', perform targeted stream replacements with sed -E 's/old/new/g', and preview edits before using sed -i."
+    ]
+  },
+  {
+    "tag": "sys_process_and_open_files_triage",
+    "keywords": [
+      "ps",
+      "lsof",
+      "pkill",
+      "kill",
+      "pid",
+      "open files",
+      "zombie",
+      "htop"
+    ],
+    "responses": [
+      "Process & Open-File Triage: Inspect process trees with ps auxf or pgrep -af <name>, check which process holds a port or locked file via lsof -i :8080 or lsof +D /path, and send graceful SIGTERM (kill <pid>) before resorting to SIGKILL (-9)."
+    ]
+  },
+  {
+    "tag": "sys_find_du_df_disk_triage",
+    "keywords": [
+      "find",
+      "du",
+      "df",
+      "disk space",
+      "inode",
+      "large files",
+      "chmod"
+    ],
+    "responses": [
+      "Disk & File Triage: Check mount usage and inodes with df -h and df -i, rank top directories via du -sh * | sort -hr | head -n 10, and locate large or recently modified files safely using find . -type f -size +50M -mtime -7."
+    ]
+  }
+]
