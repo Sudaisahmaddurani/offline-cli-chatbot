@@ -1,0 +1,59 @@
+[
+  {
+    "tag": "py_pathlib_and_safe_io",
+    "keywords": [
+      "pathlib",
+      "file io",
+      "open",
+      "encoding",
+      "utf-8",
+      "atomic write",
+      "path"
+    ],
+    "responses": [
+      "Pathlib & Safe File I/O: Use pathlib.Path for cross-platform path joins, mkdir(parents=True, exist_ok=True), and rglob(), always pass encoding=\"utf-8\" to read_text/write_text/open, and write temporary files before replacing critical targets."
+    ]
+  },
+  {
+    "tag": "py_subprocess_without_shell",
+    "keywords": [
+      "subprocess",
+      "run",
+      "shell=True",
+      "command injection",
+      "timeout",
+      "stderr"
+    ],
+    "responses": [
+      "Subprocess Safety: Prefer subprocess.run([\"cmd\", arg], capture_output=True, text=True, check=True, timeout=30) with an argument list rather than shell=True to avoid shell injection, and inspect returncode, stdout, and stderr explicitly."
+    ]
+  },
+  {
+    "tag": "py_argparse_and_json_cli",
+    "keywords": [
+      "argparse",
+      "json",
+      "cli",
+      "subparsers",
+      "exit code",
+      "argument parsing"
+    ],
+    "responses": [
+      "CLI Arguments & JSON: Build clear CLI flags and subcommands with argparse.ArgumentParser, validate parsed JSON types (isinstance(data, list) or dict) before indexing, and return non-zero exit codes on invalid input or missing files."
+    ]
+  },
+  {
+    "tag": "py_logging_and_context_managers",
+    "keywords": [
+      "logging",
+      "context manager",
+      "with",
+      "traceback",
+      "exception",
+      "debug"
+    ],
+    "responses": [
+      "Logging & Context Managers: Use the logging module with explicit levels (INFO, WARNING, ERROR) instead of scattered debug prints, use with blocks so file descriptors and locks always release, and catch narrow exceptions rather than bare except:."
+    ]
+  }
+]
