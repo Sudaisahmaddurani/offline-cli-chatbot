@@ -1,0 +1,61 @@
+[
+  {
+    "tag": "sys_users_groups_and_login_shells",
+    "keywords": [
+      "useradd",
+      "usermod",
+      "groupadd",
+      "nologin",
+      "passwd",
+      "etc/passwd",
+      "account"
+    ],
+    "responses": [
+      "Users, Groups & Service Accounts: Create service accounts with non-login shells (/usr/sbin/nologin or /bin/false) and no home directory unless required, manage supplementary groups via usermod -aG <group> <user>, and inspect accounts in /etc/passwd and /etc/group."
+    ]
+  },
+  {
+    "tag": "sys_chmod_chown_and_umask",
+    "keywords": [
+      "chmod",
+      "chown",
+      "umask",
+      "permissions",
+      "rwx",
+      "octal",
+      "sticky bit"
+    ],
+    "responses": [
+      "File Modes, Ownership & Umask: Set directory ownership with chown -R user:group <dir>, use symbolic or octal modes (such as 0750 for private directories and 0600 for keys), and verify default creation masks with umask."
+    ]
+  },
+  {
+    "tag": "sys_sudoers_and_visudo_hygiene",
+    "keywords": [
+      "sudo",
+      "sudoers",
+      "visudo",
+      "nopasswd",
+      "privilege",
+      "wheel",
+      "sudo_ers.d"
+    ],
+    "responses": [
+      "Sudoers & Privilege Hygiene: Edit /etc/sudoers or drop-in files in /etc/sudoers.d/ strictly via visudo so syntax errors are caught before saving, scope allowed commands to exact binary paths, and avoid broad NOPASSWD: ALL rules."
+    ]
+  },
+  {
+    "tag": "sys_locked_accounts_and_shadow_audit",
+    "keywords": [
+      "shadow",
+      "passwd -S",
+      "chage",
+      "lock account",
+      "inactive user",
+      "lastlog"
+    ],
+    "responses": [
+      "Account & Password Audit: Check password lock states and aging via passwd -S <user> or chage -l <user>, lock unused accounts with usermod -L <user> and expire shells if needed, and review recent login activity with lastlog."
+    ]
+  }
+]
