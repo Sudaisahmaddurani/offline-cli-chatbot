@@ -1,0 +1,60 @@
+[
+  {
+    "tag": "py_asyncio_tasks_and_timeouts",
+    "keywords": [
+      "asyncio",
+      "async",
+      "await",
+      "gather",
+      "taskgroup",
+      "timeout",
+      "event loop"
+    ],
+    "responses": [
+      "Asyncio Tasks & Timeouts: Use asyncio.TaskGroup (or asyncio.gather) for structured concurrent I/O coroutines, wrap external calls in async with asyncio.timeout(10):, and never call blocking time.sleep() or synchronous requests inside an event loop."
+    ]
+  },
+  {
+    "tag": "py_threads_vs_processes_executors",
+    "keywords": [
+      "threadpoolexecutor",
+      "processpoolexecutor",
+      "gil",
+      "concurrency",
+      "multiprocessing",
+      "cpu-bound"
+    ],
+    "responses": [
+      "Threads vs. Processes: Use ThreadPoolExecutor for network or disk I/O-bound workloads where threads wait on syscalls, and ProcessPoolExecutor for CPU-bound hashing, parsing, or number crunching to bypass the GIL across multiple cores."
+    ]
+  },
+  {
+    "tag": "py_cprofile_and_timeit_benchmarking",
+    "keywords": [
+      "cprofile",
+      "timeit",
+      "profiling",
+      "bottleneck",
+      "benchmark",
+      "pstats"
+    ],
+    "responses": [
+      "Profiling & Benchmarking: Measure micro-benchmarks with python3 -m timeit -s 'setup' 'stmt' and profile whole scripts with python3 -m cProfile -s tottime script.py to locate real hot functions before optimizing."
+    ]
+  },
+  {
+    "tag": "py_generators_and_streaming_memory",
+    "keywords": [
+      "generator",
+      "yield",
+      "itertools",
+      "memory",
+      "streaming",
+      "islice",
+      "deque"
+    ],
+    "responses": [
+      "Generators & Streaming Memory: Stream large files line-by-line or yield records incrementally rather than materializing huge lists in RAM, use collections.deque(maxlen=N) for bounded sliding windows, and chain lazy transforms via itertools."
+    ]
+  }
+]
