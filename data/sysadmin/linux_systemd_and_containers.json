@@ -1,0 +1,61 @@
+[
+  {
+    "tag": "sys_systemd_units_and_journalctl",
+    "keywords": [
+      "systemctl",
+      "journalctl",
+      "systemd",
+      "daemon",
+      "service",
+      "unit file",
+      "logs"
+    ],
+    "responses": [
+      "Systemd Units & Logs: Manage services with systemctl status/start/restart/enable <unit>, reload modified unit definitions via systemctl daemon-reload, and inspect structured service logs using journalctl -u <unit> -n 100 --no-pager or -f for live tailing."
+    ]
+  },
+  {
+    "tag": "sys_systemd_service_hardening",
+    "keywords": [
+      "systemd hardening",
+      "protectsystem",
+      "nonewprivileges",
+      "privatetmp",
+      "sandbox",
+      "systemd-analyze"
+    ],
+    "responses": [
+      "Systemd Service Hardening: Restrict daemon privileges in [Service] using NoNewPrivileges=yes, ProtectSystem=strict, ProtectHome=yes, PrivateTmp=yes, and CapabilityBoundingSet=, then score unit exposure with systemd-analyze security <unit>."
+    ]
+  },
+  {
+    "tag": "sys_containers_and_oci_hygiene",
+    "keywords": [
+      "container",
+      "docker",
+      "podman",
+      "rootless",
+      "oci",
+      "readonly",
+      "image"
+    ],
+    "responses": [
+      "Container & OCI Hygiene: Run containers rootless or as a non-root USER, mount root filesystems read-only (--read-only) with explicit tmpfs/volumes, drop unused Linux capabilities (--cap-drop=ALL), and pin base image digests."
+    ]
+  },
+  {
+    "tag": "sys_cgroups_and_resource_limits",
+    "keywords": [
+      "cgroups",
+      "ulimit",
+      "memorymax",
+      "cpuquota",
+      "oom",
+      "resource limits",
+      "nofile"
+    ],
+    "responses": [
+      "Cgroups & Resource Limits: Bound runaway processes in systemd units with MemoryMax=, CPUQuota=, and TasksMax=, inspect per-process limits via /proc/<pid>/limits or ulimit -a, and check kernel OOM events in dmesg -T or journalctl -k."
+    ]
+  }
+]
