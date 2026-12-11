@@ -1,0 +1,60 @@
+[
+  {
+    "tag": "git_branch_merge_vs_rebase",
+    "keywords": [
+      "git branch",
+      "git merge",
+      "git rebase",
+      "fast-forward",
+      "merge conflict",
+      "checkout",
+      "switch"
+    ],
+    "responses": [
+      "Git Branch, Merge & Rebase: Create feature branches with git switch -c <branch>, merge branches to preserve full branch history, or rebase onto an updated base for a linear commit history\u2014and avoid rewriting shared public branches."
+    ]
+  },
+  {
+    "tag": "git_history_diff_and_bisect",
+    "keywords": [
+      "git log",
+      "git diff",
+      "git bisect",
+      "git blame",
+      "commit history",
+      "regression"
+    ],
+    "responses": [
+      "Git History, Diff & Bisect: Inspect compact graphs with git log --oneline --graph --decorate, compare working changes vs. staged changes via git diff and git diff --staged, and binary-search regressions with git bisect start/good/bad."
+    ]
+  },
+  {
+    "tag": "git_stash_restore_and_reset",
+    "keywords": [
+      "git stash",
+      "git restore",
+      "git reset",
+      "git revert",
+      "undo commit",
+      "working tree"
+    ],
+    "responses": [
+      "Git Stash, Restore & Reset: Shelve uncommitted edits with git stash push -m \"wip\", discard unstaged file edits via git restore <file>, use git revert <sha> to safely undo pushed commits, and reserve git reset --hard for local unpushed branches."
+    ]
+  },
+  {
+    "tag": "git_remotes_tags_and_gitignore",
+    "keywords": [
+      "git remote",
+      "git fetch",
+      "git pull",
+      "git tag",
+      "gitignore",
+      "upstream",
+      "push"
+    ],
+    "responses": [
+      "Git Remotes, Tags & .gitignore: Always run git fetch before rebasing or merging, use git push --tags for version releases, and keep build artifacts, caches, and secrets out of commits with .gitignore and clean staging checks."
+    ]
+  }
+]
