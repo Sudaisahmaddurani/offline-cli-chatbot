@@ -1,0 +1,62 @@
+[
+  {
+    "tag": "net_iproute2_interface_management",
+    "keywords": [
+      "ip addr",
+      "ip link",
+      "ip route",
+      "iproute2",
+      "interface",
+      "mtu",
+      "gateway"
+    ],
+    "responses": [
+      "Interface & Route Management: Inspect link states and addresses with ip -br addr, bring interfaces up or down via ip link set <iface> up, check the active routing table with ip route show, and trace path MTU issues using ping -M do -s 1472 <host>."
+    ]
+  },
+  {
+    "tag": "net_ssh_local_remote_socks_tunnels",
+    "keywords": [
+      "ssh tunnel",
+      "port forwarding",
+      "local forward",
+      "remote forward",
+      "socks",
+      "-L",
+      "-R",
+      "-D"
+    ],
+    "responses": [
+      "SSH Port Forwarding & Tunnels: Forward a local port to a remote service with ssh -N -L 127.0.0.1:8080:127.0.0.1:80 user@host, expose a local service remotely with -R, or spin up an encrypted SOCKS5 proxy via ssh -N -D 127.0.0.1:1080 user@host."
+    ]
+  },
+  {
+    "tag": "net_wireguard_keys_and_peers",
+    "keywords": [
+      "wireguard",
+      "wg",
+      "wg-quick",
+      "vpn",
+      "allowedips",
+      "persistentkeepalive",
+      "privatekey"
+    ],
+    "responses": [
+      "WireGuard Keys & Peer Config: Generate keypairs with wg genkey | tee private.key | wg pubkey > public.key, restrict peer routing in AllowedIPs to exact target CIDRs, set PersistentKeepalive = 25 behind NAT, and verify handshakes with wg show."
+    ]
+  },
+  {
+    "tag": "net_sysctl_forwarding_and_hardening",
+    "keywords": [
+      "sysctl",
+      "ip_forward",
+      "rp_filter",
+      "syncookies",
+      "net.ipv4",
+      "kernel network"
+    ],
+    "responses": [
+      "Kernel Network Sysctls: Enable packet routing with sysctl -w net.ipv4.ip_forward=1 when acting as a gateway, enable SYN flood protection via net.ipv4.tcp_syncookies=1, and enforce reverse-path filtering with net.ipv4.conf.all.rp_filter=1."
+    ]
+  }
+]
