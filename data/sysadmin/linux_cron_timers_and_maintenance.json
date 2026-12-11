@@ -1,0 +1,58 @@
+[
+  {
+    "tag": "sys_cron_schedule_and_env_hygiene",
+    "keywords": [
+      "cron",
+      "crontab",
+      "schedule",
+      "min hour dom mon dow",
+      "path",
+      "cron job"
+    ],
+    "responses": [
+      "Cron Schedules & Environment Hygiene: Cron fields run as minute, hour, day-of-month, month, and day-of-week; always set an explicit PATH and full executable paths inside cron scripts because cron runs with a minimal default environment."
+    ]
+  },
+  {
+    "tag": "sys_systemd_timers_vs_cron",
+    "keywords": [
+      "systemd timer",
+      "oncalendar",
+      "persistent",
+      "randomizeddelaysec",
+      "timer",
+      "systemctl list-timers"
+    ],
+    "responses": [
+      "Systemd Timers: Pair a .timer unit with a matching .service unit using OnCalendar= expressions, set Persistent=true so missed runs execute after downtime, add RandomizedDelaySec= to avoid thundering herds, and inspect schedules via systemctl list-timers --all."
+    ]
+  },
+  {
+    "tag": "sys_logrotate_and_disk_cleanup",
+    "keywords": [
+      "logrotate",
+      "journald",
+      "vacuum",
+      "disk cleanup",
+      "retention",
+      "logs"
+    ],
+    "responses": [
+      "Log Retention & Cleanup: Cap journald disk usage with journalctl --vacuum-size=500M or --vacuum-time=14d, configure logrotate rules with compression and bounded retention counts, and prune stale build caches or temporary artifacts safely."
+    ]
+  },
+  {
+    "tag": "sys_scheduled_job_failure_handling",
+    "keywords": [
+      "exit code",
+      "failure",
+      "lockfile",
+      "flock",
+      "overlap",
+      "monitoring"
+    ],
+    "responses": [
+      "Preventing Overlapping & Silent Failures: Use flock -n /var/lock/job.lock to prevent overlapping cron/timer runs, log timestamps and non-zero exit codes clearly, and verify recent unit failures using systemctl --failed."
+    ]
+  }
+]
