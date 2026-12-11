@@ -1,0 +1,62 @@
+[
+  {
+    "tag": "crypto_authenticated_symmetric_encryption",
+    "keywords": [
+      "aes-gcm",
+      "chacha20-poly1305",
+      "aead",
+      "nonce",
+      "iv",
+      "symmetric encryption",
+      "ecb"
+    ],
+    "responses": [
+      "Authenticated Symmetric Encryption (AEAD): Always use authenticated ciphers such as AES-256-GCM or ChaCha20-Poly1305 (never ECB or unauthenticated CBC), generate a fresh cryptographically random nonce per encryption, and never reuse a nonce under the same key."
+    ]
+  },
+  {
+    "tag": "crypto_password_kdf_vs_fast_hashes",
+    "keywords": [
+      "argon2id",
+      "bcrypt",
+      "scrypt",
+      "pbkdf2",
+      "salt",
+      "sha256",
+      "password hashing"
+    ],
+    "responses": [
+      "Password Hashing vs. Fast Digests: Hash passwords with memory-hard KDFs like Argon2id (or bcrypt/scrypt) paired with a unique random salt per user; reserve fast hashes like SHA-256 and BLAKE3 for file integrity, content addressing, and HMAC."
+    ]
+  },
+  {
+    "tag": "crypto_ed25519_x25519_asymmetric",
+    "keywords": [
+      "ed25519",
+      "x25519",
+      "ecdsa",
+      "rsa",
+      "digital signature",
+      "key exchange",
+      "public key"
+    ],
+    "responses": [
+      "Asymmetric Signatures & Key Exchange: Prefer Ed25519 for fast deterministic digital signatures and X25519 for Diffie-Hellman key agreement; when RSA is required for legacy compatibility, use at least 2048/3072-bit keys with RSA-OAEP for encryption and RSA-PSS for signing."
+    ]
+  },
+  {
+    "tag": "crypto_gpg_and_openssl_cli_hygiene",
+    "keywords": [
+      "gpg",
+      "openssl",
+      "pgp",
+      "sign",
+      "encrypt file",
+      "random",
+      "csprng"
+    ],
+    "responses": [
+      "GPG & OpenSSL CLI Hygiene: Generate cryptographically secure random tokens with openssl rand -hex 32 or Python's secrets.token_urlsafe(32), sign release artifacts with gpg --detach-sign --armor <file>, and verify key fingerprints out-of-band before trusting public keys."
+    ]
+  }
+]
