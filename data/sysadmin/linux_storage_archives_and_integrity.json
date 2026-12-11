@@ -1,0 +1,60 @@
+[
+  {
+    "tag": "sys_lsblk_blkid_and_mounts",
+    "keywords": [
+      "lsblk",
+      "blkid",
+      "findmnt",
+      "mount",
+      "fstab",
+      "uuid",
+      "filesystem"
+    ],
+    "responses": [
+      "Block Devices & Mounts: Inspect partitions, filesystems, and mountpoints with lsblk -f, read stable UUIDs via blkid before editing /etc/fstab, and verify active mount options with findmnt -T /path."
+    ]
+  },
+  {
+    "tag": "sys_tar_zstd_and_gzip_archives",
+    "keywords": [
+      "tar",
+      "zstd",
+      "gzip",
+      "archive",
+      "extract",
+      "compress",
+      "tarball"
+    ],
+    "responses": [
+      "Archives & Compression: Create compressed tarballs with tar -czf backup.tar.gz dir/ or fast Zstandard archives via tar --zstd -cf backup.tar.zst dir/, list archive contents safely with tar -tf before extracting, and extract to a target folder using -C /dest."
+    ]
+  },
+  {
+    "tag": "sys_rsync_incremental_sync",
+    "keywords": [
+      "rsync",
+      "backup",
+      "sync",
+      "dry-run",
+      "incremental",
+      "mirror"
+    ],
+    "responses": [
+      "Incremental Sync with rsync: Preview transfers first using rsync -avh --dry-run src/ dest/ (noting trailing slashes on source directories), preserve permissions and timestamps with -a, and add --delete only after verifying the dry-run output."
+    ]
+  },
+  {
+    "tag": "sys_sha256sum_verification_manifests",
+    "keywords": [
+      "sha256sum",
+      "checksum",
+      "verify",
+      "integrity",
+      "manifest",
+      "b2sum"
+    ],
+    "responses": [
+      "Checksum Manifests & Verification: Generate recursive verification manifests with find . -type f -exec sha256sum {} + > SHA256SUMS, verify later via sha256sum -c SHA256SUMS, and store signed manifests separately from backup volumes."
+    ]
+  }
+]
