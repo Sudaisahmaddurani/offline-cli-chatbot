@@ -1,0 +1,59 @@
+[
+  {
+    "tag": "ir_auth_and_system_log_triage",
+    "keywords": [
+      "auth.log",
+      "secure",
+      "last",
+      "lastb",
+      "failed login",
+      "log triage",
+      "journalctl"
+    ],
+    "responses": [
+      "Authentication & System Log Triage: Review successful and failed logins with last -a and lastb -a, filter SSH and sudo events in /var/log/auth.log (or journalctl -u ssh -u sudo), and correlate timestamps in UTC across host logs."
+    ]
+  },
+  {
+    "tag": "ir_persistence_mechanisms_audit",
+    "keywords": [
+      "persistence",
+      "crontab",
+      "systemd timer",
+      "authorized_keys",
+      "rc.local",
+      "profile"
+    ],
+    "responses": [
+      "Linux Persistence Audit: Check scheduled tasks across /etc/crontab, /etc/cron.*, and crontab -l, inspect systemd timers via systemctl list-timers --all, and audit ~/.ssh/authorized_keys and shell startup files (~/.bashrc, /etc/profile) for unauthorized entries."
+    ]
+  },
+  {
+    "tag": "ir_suid_sgid_and_permission_audit",
+    "keywords": [
+      "suid",
+      "sgid",
+      "permissions",
+      "world-writable",
+      "find",
+      "privilege escalation"
+    ],
+    "responses": [
+      "SUID/SGID & Permission Audit: Locate SUID/SGID binaries with find / -perm /6000 -type f 2>/dev/null, check world-writable directories missing the sticky bit via find / -xdev -type d \\( -perm -0002 -a ! -perm -1000 \\) 2>/dev/null, and compare unexpected binaries against package manager manifests."
+    ]
+  },
+  {
+    "tag": "ir_volatile_state_preservation",
+    "keywords": [
+      "incident response",
+      "triage",
+      "volatile",
+      "evidence",
+      "sha256",
+      "chain of custody"
+    ],
+    "responses": [
+      "Volatile State Preservation: Capture volatile data in order of volatility\u2014network connections (ss -tulnp), running processes (ps auxww), and open file descriptors (lsof -nP)\u2014into an external write-protected directory and record SHA-256 hashes of every collected artifact."
+    ]
+  }
+]
