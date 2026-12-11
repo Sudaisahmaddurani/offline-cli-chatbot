@@ -1,0 +1,61 @@
+[
+  {
+    "tag": "net_tcp_udp_states_and_routing",
+    "keywords": [
+      "tcp",
+      "udp",
+      "three-way handshake",
+      "time_wait",
+      "ip route",
+      "cidr",
+      "subnet"
+    ],
+    "responses": [
+      "TCP/UDP States & Routing: Inspect active TCP/UDP sockets and states (LISTEN, ESTAB, TIME-WAIT) with ss -tan or ss -uan, check kernel routing tables via ip route get <ip>, and verify subnet/CIDR boundaries before opening firewall ports."
+    ]
+  },
+  {
+    "tag": "net_ufw_and_nftables_firewall",
+    "keywords": [
+      "firewall",
+      "ufw",
+      "nftables",
+      "iptables",
+      "ingress",
+      "egress",
+      "port policy"
+    ],
+    "responses": [
+      "Host Firewall Rules: Default incoming traffic to deny and outgoing to allow with ufw default deny incoming && ufw default allow outgoing (or equivalent nftables base chains), allow only required ports/IPs, and verify active rules with ufw status numbered or nft list ruleset."
+    ]
+  },
+  {
+    "tag": "sec_ssh_keys_and_sshd_hardening",
+    "keywords": [
+      "ssh",
+      "sshd_config",
+      "ed25519",
+      "known_hosts",
+      "port forwarding",
+      "key auth"
+    ],
+    "responses": [
+      "SSH Keys & Daemon Hardening: Generate Ed25519 keys with ssh-keygen -t ed25519 -C \"label\", keep ~/.ssh permissions tight (700 on ~/.ssh, 600 on private keys), and set PasswordAuthentication no and PermitRootLogin prohibit-password in /etc/ssh/sshd_config after testing key login."
+    ]
+  },
+  {
+    "tag": "net_dns_resolution_and_port_reachability",
+    "keywords": [
+      "dns",
+      "resolv.conf",
+      "systemd-resolved",
+      "nc",
+      "netcat",
+      "tls port",
+      "reachability"
+    ],
+    "responses": [
+      "DNS & Port Reachability: Check active resolvers with resolvectl status or cat /etc/resolv.conf, test TCP port reachability without sending application data using nc -zv <host> <port>, and confirm TLS certificate dates and chains via openssl s_client -connect <host>:<port> -servername <host>."
+    ]
+  }
+]
