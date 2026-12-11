@@ -1,0 +1,60 @@
+[
+  {
+    "tag": "py_unittest_pytest_and_mocking",
+    "keywords": [
+      "unittest",
+      "pytest",
+      "mock",
+      "patch",
+      "fixture",
+      "tmp_path",
+      "test"
+    ],
+    "responses": [
+      "Unit Testing & Isolation: Isolate filesystem and network side effects in tests using tempfile.TemporaryDirectory (or pytest's tmp_path) and unittest.mock.patch, keep tests deterministic without live internet calls, and run suites via python3 -m unittest discover -s tests -v."
+    ]
+  },
+  {
+    "tag": "py_venv_and_pyproject_packaging",
+    "keywords": [
+      "venv",
+      "pyproject.toml",
+      "pip",
+      "editable install",
+      "wheel",
+      "virtual environment"
+    ],
+    "responses": [
+      "Virtual Environments & Packaging: Isolate project dependencies inside python3 -m venv .venv, define build metadata, scripts, and dependencies cleanly in pyproject.toml, and install local packages in editable mode with pip install -e ."
+    ]
+  },
+  {
+    "tag": "py_dependency_pinning_and_supply_chain",
+    "keywords": [
+      "requirements.txt",
+      "pinning",
+      "pip-audit",
+      "supply chain",
+      "hash",
+      "typosquatting"
+    ],
+    "responses": [
+      "Dependency & Supply-Chain Hygiene: Pin exact package versions in lockfiles, verify package names carefully to avoid typosquatting, audit installed dependencies for known CVEs with pip-audit, and inspect setup scripts or wheels before installing untrusted packages."
+    ]
+  },
+  {
+    "tag": "py_linting_and_static_type_checking",
+    "keywords": [
+      "ruff",
+      "mypy",
+      "typing",
+      "type hints",
+      "linter",
+      "py_compile",
+      "static analysis"
+    ],
+    "responses": [
+      "Linting & Static Type Checking: Catch syntax issues fast with python3 -W error -m py_compile, add clear type annotations (pathlib.Path, dict[str, Any]) on public interfaces, and enforce formatting, unused-import checks, and type safety via ruff and mypy."
+    ]
+  }
+]
