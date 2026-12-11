@@ -1,0 +1,61 @@
+[
+  {
+    "tag": "phys_ohms_law_and_rc_circuits",
+    "keywords": [
+      "ohm",
+      "voltage",
+      "current",
+      "resistance",
+      "capacitor",
+      "rc time constant",
+      "circuit"
+    ],
+    "responses": [
+      "Ohm's Law & RC Circuits: Relate voltage, current, and resistance via V = I * R and electrical power via P = V * I; an RC circuit's time constant is tau = R * C (in seconds), reaching ~63.2% of a step change in 1 tau and over 99% after 5 tau."
+    ]
+  },
+  {
+    "tag": "phys_logic_gates_and_number_bases",
+    "keywords": [
+      "logic gate",
+      "nand",
+      "xor",
+      "binary",
+      "hexadecimal",
+      "bitwise",
+      "boolean"
+    ],
+    "responses": [
+      "Logic Gates & Number Bases: NAND and NOR gates are functionally universal (capable of building any boolean logic circuit), XOR outputs 1 when inputs differ (useful for parity and simple masking), and each hex digit maps cleanly to 4 binary bits."
+    ]
+  },
+  {
+    "tag": "phys_sampling_nyquist_and_snr",
+    "keywords": [
+      "nyquist",
+      "sampling",
+      "aliasing",
+      "snr",
+      "decibel",
+      "db",
+      "signal"
+    ],
+    "responses": [
+      "Sampling, Nyquist & SNR: Sample periodic signals at strictly greater than twice the highest frequency component (f_s > 2 * f_max) to prevent aliasing, use an anti-aliasing low-pass filter first, and express power/amplitude ratios logarithmically in decibels (dB)."
+    ]
+  },
+  {
+    "tag": "phys_em_waves_and_attenuation",
+    "keywords": [
+      "wavelength",
+      "frequency",
+      "electromagnetic",
+      "attenuation",
+      "path loss",
+      "wave"
+    ],
+    "responses": [
+      "EM Waves & Attenuation: In vacuum, wave speed c equals wavelength times frequency (lambda = c / f), so higher frequencies have shorter wavelengths and typically experience greater material absorption and free-space path loss over distance."
+    ]
+  }
+]
