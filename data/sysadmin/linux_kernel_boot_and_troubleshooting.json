@@ -1,0 +1,59 @@
+[
+  {
+    "tag": "sys_dmesg_and_kernel_ring_buffer",
+    "keywords": [
+      "dmesg",
+      "kernel",
+      "ring buffer",
+      "driver",
+      "usb",
+      "hardware",
+      "oom"
+    ],
+    "responses": [
+      "Kernel Ring Buffer Diagnostics: Inspect kernel and driver messages with human-readable timestamps using dmesg -T -l err,warn or dmesg -w for live hardware/USB events, and check PCI/USB device bindings via lspci -nnk and lsusb -t."
+    ]
+  },
+  {
+    "tag": "sys_grub_cmdline_and_initramfs",
+    "keywords": [
+      "grub",
+      "initramfs",
+      "update-initramfs",
+      "dracut",
+      "kernel parameters",
+      "boot"
+    ],
+    "responses": [
+      "Boot Parameters & Initramfs: Add persistent kernel boot arguments in /etc/default/grub (GRUB_CMDLINE_LINUX_DEFAULT) and regenerate config with update-grub or grub-mkconfig, and rebuild early-boot drivers via update-initramfs -u or dracut --regenerate-all."
+    ]
+  },
+  {
+    "tag": "sys_sysctl_d_persistent_tuning",
+    "keywords": [
+      "sysctl.d",
+      "sysctl -p",
+      "kernel tuning",
+      "fs.inotify",
+      "vm.swappiness",
+      "persistent"
+    ],
+    "responses": [
+      "Persistent Sysctl Tuning: Place custom kernel parameter overrides in numbered drop-in files under /etc/sysctl.d/ (such as 99-custom.conf), apply them cleanly with sysctl --system, and verify live values via sysctl <key>."
+    ]
+  },
+  {
+    "tag": "sys_rescue_mode_and_chroot_recovery",
+    "keywords": [
+      "chroot",
+      "rescue",
+      "recovery",
+      "mount --bind",
+      "broken boot",
+      "live usb"
+    ],
+    "responses": [
+      "Chroot & Rescue Recovery: When a system fails to boot cleanly, boot from rescue media, mount the root filesystem (and /boot or /boot/efi if separate), bind-mount /dev, /proc, and /sys, and chroot in to repair configs, packages, or bootloaders."
+    ]
+  }
+]
