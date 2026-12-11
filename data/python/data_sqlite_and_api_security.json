@@ -1,0 +1,61 @@
+[
+  {
+    "tag": "data_sqlite_queries_and_transactions",
+    "keywords": [
+      "sqlite",
+      "sql",
+      "parameterized",
+      "transaction",
+      "index",
+      "pragma",
+      "database"
+    ],
+    "responses": [
+      "SQLite Queries & Transactions: Always pass query parameters with ? placeholders (cur.execute(\"SELECT * FROM items WHERE id = ?\", (item_id,))) rather than f-strings, wrap multi-step writes in a transaction with rollback on error, and index columns used in frequent WHERE or JOIN filters."
+    ]
+  },
+  {
+    "tag": "data_json_and_csv_validation",
+    "keywords": [
+      "json",
+      "csv",
+      "schema",
+      "validation",
+      "malformed",
+      "encoding",
+      "utf-8-sig"
+    ],
+    "responses": [
+      "JSON & CSV Validation: Check top-level structure and required keys/types before accessing fields, handle json.JSONDecodeError and UnicodeDecodeError explicitly, and strip UTF-8 BOMs (utf-8-sig) when ingesting CSV exports from spreadsheets or external tools."
+    ]
+  },
+  {
+    "tag": "api_auth_rate_limits_and_cors",
+    "keywords": [
+      "api",
+      "jwt",
+      "cors",
+      "rate limit",
+      "bearer token",
+      "429",
+      "authorization"
+    ],
+    "responses": [
+      "API Auth, CORS & Rate Limits: Verify signatures, expiration (exp), and audience/issuer claims on tokens, enforce server-side object-level authorization on every route, avoid wildcard CORS (*) with credentials, and apply rate limits (HTTP 429) on login and expensive endpoints."
+    ]
+  },
+  {
+    "tag": "api_hmac_signatures_and_idempotency",
+    "keywords": [
+      "hmac",
+      "webhook",
+      "signature",
+      "hmac.compare_digest",
+      "idempotency",
+      "replay"
+    ],
+    "responses": [
+      "Webhook Signatures & Idempotency: Compute HMAC over the raw request body bytes, compare digests with hmac.compare_digest to prevent timing leaks, reject stale timestamps to block replay attacks, and deduplicate retries using idempotency keys."
+    ]
+  }
+]
