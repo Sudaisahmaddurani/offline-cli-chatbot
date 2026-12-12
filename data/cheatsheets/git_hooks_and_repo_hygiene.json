@@ -1,0 +1,59 @@
+[
+  {
+    "tag": "git_pre_commit_hooks_and_hookspath",
+    "keywords": [
+      "pre-commit",
+      "git hooks",
+      "core.hooksPath",
+      "lint",
+      "validation",
+      "hook"
+    ],
+    "responses": [
+      "Git Pre-Commit Hooks: Place executable checks in .git/hooks/pre-commit (or a tracked directory configured via git config core.hooksPath .githooks) to run JSON validation, linters, and unit tests automatically before commits land."
+    ]
+  },
+  {
+    "tag": "git_gitignore_and_clean_dry_run",
+    "keywords": [
+      ".gitignore",
+      "git clean",
+      "untracked",
+      "artifacts",
+      "build cache",
+      "ignore"
+    ],
+    "responses": [
+      "Ignoring & Cleaning Artifacts: Keep caches, virtual environments, and local outputs out of git via .gitignore, and preview untracked files before deleting them with git clean -ndx before running git clean -fdx."
+    ]
+  },
+  {
+    "tag": "git_bisect_regression_hunting",
+    "keywords": [
+      "git bisect",
+      "regression",
+      "bug",
+      "good",
+      "bad",
+      "binary search",
+      "commit"
+    ],
+    "responses": [
+      "Binary Search Regressions with Git Bisect: Isolate the commit that introduced a bug in O(log N) steps using git bisect start, git bisect bad, and git bisect good <known_good_ref>, or automate checks with git bisect run python3 -m unittest."
+    ]
+  },
+  {
+    "tag": "git_worktree_and_stash_workflow",
+    "keywords": [
+      "git worktree",
+      "git stash",
+      "branch",
+      "parallel",
+      "wip",
+      "stash push"
+    ],
+    "responses": [
+      "Worktrees & Stash Hygiene: Use git stash push -m '<msg>' (including -u for untracked files) for quick context switches, or create a linked directory with git worktree add ../feature-work <branch> to test changes in isolation without dirtying your main working tree."
+    ]
+  }
+]
