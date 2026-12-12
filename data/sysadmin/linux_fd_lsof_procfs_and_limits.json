@@ -1,0 +1,60 @@
+[
+  {
+    "tag": "sys_file_descriptors_and_ulimit",
+    "keywords": [
+      "ulimit",
+      "file descriptors",
+      "too many open files",
+      "nofile",
+      "limits.conf",
+      "limitnofile"
+    ],
+    "responses": [
+      "File Descriptors & Limits: Diagnose 'Too many open files' errors by checking shell limits with ulimit -n, per-process limits in /proc/<pid>/limits, and service limits via LimitNOFILE= in systemd units or /etc/security/limits.conf."
+    ]
+  },
+  {
+    "tag": "sys_lsof_and_proc_fd_inspection",
+    "keywords": [
+      "lsof",
+      "/proc/<pid>/fd",
+      "open files",
+      "deleted file",
+      "disk space held",
+      "sockets"
+    ],
+    "responses": [
+      "Open Files & Deleted-But-Open Inodes: Inspect open files and sockets for a process with lsof -p <pid> or ls -la /proc/<pid>/fd, and use lsof +L1 to find unlinked/deleted files still held open by processes and consuming disk blocks."
+    ]
+  },
+  {
+    "tag": "sys_procfs_and_sysfs_diagnostics",
+    "keywords": [
+      "/proc",
+      "/sys",
+      "procfs",
+      "sysfs",
+      "cmdline",
+      "cpuinfo",
+      "net/tcp"
+    ],
+    "responses": [
+      "Procfs & Sysfs Diagnostics: Read live kernel and process state from /proc (such as /proc/<pid>/cmdline, /proc/<pid>/status, and /proc/net/tcp) and hardware/driver attributes from /sys without spawning heavy external tools."
+    ]
+  },
+  {
+    "tag": "sys_zombie_and_orphan_processes",
+    "keywords": [
+      "zombie",
+      "defunct",
+      "orphan",
+      "ppid",
+      "sigchld",
+      "process tree",
+      "ps"
+    ],
+    "responses": [
+      "Zombie & Orphan Processes: Identify zombie ('defunct') processes with ps -eo pid,ppid,stat,comm | awk '$3 ~ /Z/'\u2014zombies already exited and cannot be killed directly; address their parent process (PPID) or wait/reap children properly in parent code."
+    ]
+  }
+]
