@@ -1,0 +1,59 @@
+[
+  {
+    "tag": "py_logging_levels_and_handlers",
+    "keywords": [
+      "logging",
+      "logger",
+      "formatter",
+      "streamhandler",
+      "filehandler",
+      "debug",
+      "warning"
+    ],
+    "responses": [
+      "Structured Python Logging: Use module-level loggers via logger = logging.getLogger(__name__) rather than scattering print() statements, configure log levels and timestamps centrally at entrypoints, and route diagnostics to stderr or rotating files while keeping stdout clean."
+    ]
+  },
+  {
+    "tag": "py_narrow_exceptions_and_chaining",
+    "keywords": [
+      "try except",
+      "exception",
+      "raise from",
+      "traceback",
+      "bare except",
+      "error handling"
+    ],
+    "responses": [
+      "Narrow Exceptions & Chaining: Avoid bare except: or catching broad Exception silently; catch specific exceptions (such as OSError, json.JSONDecodeError, or ValueError) close to the failing operation, and preserve context with raise CustomError('...') from exc."
+    ]
+  },
+  {
+    "tag": "py_context_managers_and_contextlib",
+    "keywords": [
+      "context manager",
+      "with statement",
+      "contextlib",
+      "@contextmanager",
+      "cleanup",
+      "resource"
+    ],
+    "responses": [
+      "Context Managers & Resource Cleanup: Wrap file handles, locks, temporary directories, or state transitions in 'with' blocks so cleanup runs automatically even on errors, and write lightweight context managers cleanly using @contextmanager with try/finally."
+    ]
+  },
+  {
+    "tag": "py_startup_config_and_env_validation",
+    "keywords": [
+      "config",
+      "environment variable",
+      "os.environ",
+      "validation",
+      "fail fast",
+      "defaults"
+    ],
+    "responses": [
+      "Fail-Fast Config Validation: Parse and validate configuration values and required environment variables at startup (checking types, paths, and bounds early) so a misconfigured CLI or service fails fast with a clear message instead of failing mid-run."
+    ]
+  }
+]
