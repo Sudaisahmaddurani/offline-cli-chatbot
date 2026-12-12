@@ -1,0 +1,58 @@
+[
+  {
+    "tag": "sec_linux_capabilities_least_privilege",
+    "keywords": [
+      "capabilities",
+      "getcap",
+      "setcap",
+      "cap_net_raw",
+      "cap_net_bind_service",
+      "suid"
+    ],
+    "responses": [
+      "Linux Capabilities Over SUID: Replace broad setuid-root binaries with granular POSIX capabilities such as cap_net_bind_service=+ep or cap_net_raw=+ep via setcap, and audit capability-enabled files across the filesystem with getcap -r / 2>/dev/null."
+    ]
+  },
+  {
+    "tag": "sec_apparmor_and_selinux_mac",
+    "keywords": [
+      "apparmor",
+      "selinux",
+      "aa-status",
+      "getenforce",
+      "mandatory access control",
+      "complain"
+    ],
+    "responses": [
+      "Mandatory Access Control (AppArmor & SELinux): Check AppArmor profile enforcement with aa-status (or SELinux mode via getenforce and audit2why), test new service profiles in complain/permissive mode first, and review denials in kernel/audit logs before switching to enforce."
+    ]
+  },
+  {
+    "tag": "sec_auditd_file_and_syscall_watches",
+    "keywords": [
+      "auditd",
+      "auditctl",
+      "ausearch",
+      "aureport",
+      "file watch",
+      "syscall audit"
+    ],
+    "responses": [
+      "Linux Auditd Monitoring: Track sensitive file writes or attribute changes with auditctl -w /etc/passwd -p wa -k identity_changes, query tagged events using ausearch -k identity_changes -i, and generate summary authentication/execution reports with aureport."
+    ]
+  },
+  {
+    "tag": "sec_kernel_ptrace_and_dmesg_hardening",
+    "keywords": [
+      "ptrace_scope",
+      "kptr_restrict",
+      "dmesg_restrict",
+      "aslr",
+      "randomize_va_space",
+      "yama"
+    ],
+    "responses": [
+      "Kernel Hardening Sysctls: Restrict unprivileged kernel log and symbol leaks with kernel.dmesg_restrict=1 and kernel.kptr_restrict=2, keep full ASLR active via kernel.randomize_va_space=2, and block arbitrary cross-process memory inspection with kernel.yama.ptrace_scope=1."
+    ]
+  }
+]
