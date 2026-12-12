@@ -1,0 +1,60 @@
+[
+  {
+    "tag": "bash_strict_mode_and_ifs",
+    "keywords": [
+      "set -e",
+      "pipefail",
+      "set -u",
+      "ifs",
+      "strict mode",
+      "bash",
+      "exit on error"
+    ],
+    "responses": [
+      "Bash Strict Mode & IFS: Start non-trivial scripts with set -euo pipefail and IFS=$'\\n\\t' so unset variables, non-zero commands, and mid-pipeline failures abort immediately instead of continuing with corrupted state."
+    ]
+  },
+  {
+    "tag": "bash_quoting_and_arrays",
+    "keywords": [
+      "quoting",
+      "word splitting",
+      "globbing",
+      "array",
+      "$@",
+      "filename spaces",
+      "shellcheck"
+    ],
+    "responses": [
+      "Quoting & Arrays in Bash: Always double-quote variable expansions (\"$var\") to prevent word splitting and pathname globbing, store lists of arguments or paths in Bash arrays (\"${files[@]}\") rather than space-delimited strings, and lint scripts with shellcheck."
+    ]
+  },
+  {
+    "tag": "bash_mktemp_and_trap_cleanup",
+    "keywords": [
+      "mktemp",
+      "trap",
+      "cleanup",
+      "exit trap",
+      "temporary file",
+      "race condition"
+    ],
+    "responses": [
+      "Temporary Files & EXIT Traps: Create temporary files and directories safely with tmpdir=$(mktemp -d) (never predictable /tmp names), and register trap 'rm -rf -- \"$tmpdir\"' EXIT immediately afterward so cleanup runs on normal exit, errors, or signals."
+    ]
+  },
+  {
+    "tag": "bash_safe_loops_and_subshells",
+    "keywords": [
+      "while read",
+      "ifs=",
+      "read -r",
+      "find -print0",
+      "xargs -0",
+      "null delimiter"
+    ],
+    "responses": [
+      "Safe File & Line Loops: Iterate over lines with while IFS= read -r line; do ... done < file so backslashes and leading/trailing whitespace are preserved, and pair find -print0 with xargs -0 or while IFS= read -r -d '' f for filenames containing spaces or newlines."
+    ]
+  }
+]
