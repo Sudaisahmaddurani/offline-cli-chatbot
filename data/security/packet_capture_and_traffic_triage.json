@@ -1,0 +1,61 @@
+[
+  {
+    "tag": "pcap_tcpdump_bpf_filters_and_rotation",
+    "keywords": [
+      "tcpdump",
+      "bpf",
+      "pcap",
+      "capture filter",
+      "snaplen",
+      "-nn",
+      "ring buffer"
+    ],
+    "responses": [
+      "tcpdump BPF Filters & Ring Buffers: Always pass -nn to disable slow DNS/port resolution during capture, filter traffic at capture time with BPF expressions (such as 'host 10.0.0.5 and tcp port 443'), and rotate bounded PCAP files with -C 50 -W 5."
+    ]
+  },
+  {
+    "tag": "pcap_tshark_field_extraction_and_stats",
+    "keywords": [
+      "tshark",
+      "wireshark",
+      "display filter",
+      "-T fields",
+      "protocol hierarchy",
+      "conversations"
+    ],
+    "responses": [
+      "tshark Extraction & Protocol Stats: Summarize traffic protocols via tshark -r capture.pcap -q -z io,phs, list top talkers with -z conv,ip, and extract clean CSV/tabulated columns using -Y '<display_filter>' -T fields -e ip.src -e ip.dst -e dns.qry.name."
+    ]
+  },
+  {
+    "tag": "pcap_tcp_handshake_and_retransmissions",
+    "keywords": [
+      "syn",
+      "syn-ack",
+      "rst",
+      "retransmission",
+      "zero window",
+      "tcp flags",
+      "handshake"
+    ],
+    "responses": [
+      "TCP Handshakes & Retransmissions: Confirm 3-way handshakes (SYN, SYN-ACK, ACK) complete without immediate RSTs, filter packet loss or congestion with tcp.analysis.retransmission or tcp.analysis.duplicate_ack, and watch for tcp.window_size == 0 stalls."
+    ]
+  },
+  {
+    "tag": "pcap_dns_and_tls_sniffer_anomalies",
+    "keywords": [
+      "dns tunneling",
+      "sni",
+      "ja3",
+      "beacon",
+      "nxdomain",
+      "pcap triage",
+      "traffic analysis"
+    ],
+    "responses": [
+      "DNS & TLS Metadata Triage: Even when payloads are encrypted, inspect cleartext DNS queries for high-entropy subdomains or NXDOMAIN spikes, check TLS ClientHello SNI and certificate issuers, and look for fixed-interval periodic connections indicative of beaconing."
+    ]
+  }
+]
