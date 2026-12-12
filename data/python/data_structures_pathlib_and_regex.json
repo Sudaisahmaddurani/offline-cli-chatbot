@@ -1,0 +1,59 @@
+[
+  {
+    "tag": "py_pathlib_safe_paths_and_traversal",
+    "keywords": [
+      "pathlib",
+      "path",
+      "resolve",
+      "relative_to",
+      "atomic write",
+      "path traversal"
+    ],
+    "responses": [
+      "Safe Pathlib Operations: Use pathlib.Path for cross-platform paths rather than string concatenation, resolve paths with .resolve() and verify containment via .is_relative_to(base_dir) before reading or writing user-supplied filenames, and write critical files via a temp file + os.replace()."
+    ]
+  },
+  {
+    "tag": "py_collections_counter_defaultdict_deque",
+    "keywords": [
+      "collections",
+      "counter",
+      "defaultdict",
+      "deque",
+      "most_common",
+      "data structures"
+    ],
+    "responses": [
+      "Collections Toolkit: Use collections.Counter for frequency tallies and .most_common(n), defaultdict(list) or defaultdict(set) to group items without key-existence boilerplate, and deque(maxlen=k) for O(1) appends/pops and fixed-size sliding history."
+    ]
+  },
+  {
+    "tag": "py_regex_compile_and_backtracking",
+    "keywords": [
+      "regex",
+      "re.compile",
+      "redos",
+      "backtracking",
+      "anchors",
+      "non-capturing group"
+    ],
+    "responses": [
+      "Regex Hygiene & Backtracking: Pre-compile hot patterns with re.compile(...), use raw strings (r'...') for regex escapes, anchor patterns when matching full strings (re.fullmatch or \\A...\\Z), and avoid nested greedy quantifiers such as (a+)+ that can trigger slow backtracking on non-matching input."
+    ]
+  },
+  {
+    "tag": "py_dataclasses_enum_and_json_io",
+    "keywords": [
+      "dataclass",
+      "enum",
+      "json",
+      "encoding",
+      "utf-8",
+      "serialization",
+      "frozen"
+    ],
+    "responses": [
+      "Dataclasses, Enums & JSON I/O: Model structured records with @dataclass (using frozen=True for immutable config/state) and explicit Enum types instead of magic strings, always pass encoding='utf-8' when opening JSON/text files, and validate expected schemas after json.loads()."
+    ]
+  }
+]
