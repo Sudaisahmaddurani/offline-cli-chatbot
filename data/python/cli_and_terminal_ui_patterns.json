@@ -1,0 +1,60 @@
+[
+  {
+    "tag": "cli_argparse_subcommands_and_flags",
+    "keywords": [
+      "argparse",
+      "cli",
+      "subcommand",
+      "flags",
+      "help",
+      "stdin",
+      "arguments"
+    ],
+    "responses": [
+      "CLI Subcommands & Flags: Structure multi-action tools with argparse subparsers, pair clear short/long flags with sensible defaults, support '-' for stdin/stdout pipelines where appropriate, and keep --help descriptions concise and accurate."
+    ]
+  },
+  {
+    "tag": "cli_tty_vs_non_interactive_output",
+    "keywords": [
+      "isatty",
+      "tty",
+      "piped",
+      "ansi",
+      "no_color",
+      "stdout",
+      "stderr"
+    ],
+    "responses": [
+      "TTY vs. Piped Output: Send diagnostic logs and status messages to stderr so stdout stays clean for machine-readable or piped output, check sys.stdout.isatty() and NO_COLOR before emitting ANSI styling, and disable live spinners in non-interactive shells."
+    ]
+  },
+  {
+    "tag": "cli_exit_codes_and_signals",
+    "keywords": [
+      "exit code",
+      "sigint",
+      "sigterm",
+      "keyboardinterrupt",
+      "signal",
+      "cleanup"
+    ],
+    "responses": [
+      "Exit Codes & Signals: Return 0 on success, non-zero codes on errors or invalid usage, handle SIGINT/SIGTERM cleanly so temporary files or child processes are cleaned up, and map keyboard interrupts to a clean exit status."
+    ]
+  },
+  {
+    "tag": "cli_textual_layout_and_state_updates",
+    "keywords": [
+      "textual",
+      "tui",
+      "layout",
+      "reactive",
+      "bindings",
+      "terminal ui"
+    ],
+    "responses": [
+      "Terminal UI State & Layout: Separate UI rendering and key bindings from core business logic in Textual apps, batch or throttle high-frequency updates so the UI stays responsive, and provide clear keyboard shortcuts for navigation and quitting."
+    ]
+  }
+]
