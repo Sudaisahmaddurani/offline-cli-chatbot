@@ -1,0 +1,60 @@
+[
+  {
+    "tag": "recon_nmap_discovery_and_port_scans",
+    "keywords": [
+      "nmap",
+      "port scan",
+      "syn scan",
+      "service version",
+      "-sV",
+      "-sC",
+      "-p-"
+    ],
+    "responses": [
+      "Nmap Discovery & Port Scans: Discover live hosts with nmap -sn <subnet>, run a fast SYN scan on top ports first before full-port sweeps (-p-), and probe confirmed open ports with version detection and default safe scripts using nmap -sV -sC -p <ports> <target>."
+    ]
+  },
+  {
+    "tag": "recon_nmap_output_formats_and_diffing",
+    "keywords": [
+      "nmap output",
+      "-oA",
+      "-oG",
+      "-oX",
+      "ndiff",
+      "scan baseline",
+      "grepable"
+    ],
+    "responses": [
+      "Reproducible Scan Outputs & Diffing: Save scans in all formats simultaneously via nmap -oA scan_name so normal (.nmap), grepable (.gnmap), and XML (.xml) artifacts are preserved, and compare new scans against a baseline with ndiff baseline.xml current.xml."
+    ]
+  },
+  {
+    "tag": "recon_banner_grabbing_and_tls_sni",
+    "keywords": [
+      "banner grabbing",
+      "netcat",
+      "nc",
+      "openssl s_client",
+      "sni",
+      "service fingerprint"
+    ],
+    "responses": [
+      "Banner Grabbing & TLS Inspection: Grab raw service banners cleanly with timeouts using nc -nv -w 3 <host> <port>, and inspect TLS certificates, SAN hostnames, and negotiated ciphers via openssl s_client -connect <host>:443 -servername <host> </dev/null."
+    ]
+  },
+  {
+    "tag": "recon_dns_enumeration_and_zone_hygiene",
+    "keywords": [
+      "dig",
+      "axfr",
+      "zone transfer",
+      "subdomain",
+      "dns enum",
+      "nslookup"
+    ],
+    "responses": [
+      "DNS Enumeration & Zone Hygiene: Query authoritative nameservers directly with dig @<ns> <domain> ANY +noall +answer, test whether misconfigured DNS servers allow unauthorized zone transfers via dig @<ns> <domain> AXFR, and verify split-horizon DNS records."
+    ]
+  }
+]
