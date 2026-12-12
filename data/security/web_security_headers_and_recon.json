@@ -1,0 +1,60 @@
+[
+  {
+    "tag": "web_security_headers_and_cookies",
+    "keywords": [
+      "csp",
+      "content-security-policy",
+      "hsts",
+      "cookie",
+      "httponly",
+      "samesite",
+      "headers"
+    ],
+    "responses": [
+      "HTTP Security Headers & Cookies: Enforce HTTPS transport with Strict-Transport-Security, restrict script/frame/connect sources via a tight Content-Security-Policy, set X-Content-Type-Options: nosniff, and mark sensitive session cookies with HttpOnly, Secure, and SameSite=Lax or Strict."
+    ]
+  },
+  {
+    "tag": "web_xss_sqli_and_encoding_defense",
+    "keywords": [
+      "xss",
+      "sql injection",
+      "encoding",
+      "allowlist",
+      "parameterized",
+      "input validation"
+    ],
+    "responses": [
+      "XSS & Injection Defense: Context-encode untrusted data when rendering in HTML/JS/attributes, use parameterized queries or safe ORM bindings for database access, and validate inputs with strict type/range/allowlist rules rather than fragile blocklists."
+    ]
+  },
+  {
+    "tag": "web_idor_and_ssrf_controls",
+    "keywords": [
+      "idor",
+      "ssrf",
+      "authorization",
+      "access control",
+      "metadata",
+      "url validation"
+    ],
+    "responses": [
+      "IDOR & SSRF Controls: Check object-level ownership and permissions on every request rather than trusting client-supplied IDs (preventing IDOR), and defend against SSRF by resolving/validating target hosts, blocking internal/link-local ranges, and disabling unexpected URL schemes or open redirects."
+    ]
+  },
+  {
+    "tag": "web_recon_scope_and_triage",
+    "keywords": [
+      "web recon",
+      "scope",
+      "curl",
+      "headers",
+      "robots.txt",
+      "enumeration",
+      "authorization"
+    ],
+    "responses": [
+      "Authorized Web Recon & Triage: Confirm written authorization and exact target scope before scanning, inspect response headers and redirects with curl -I -L <url>, and map endpoints and auth boundaries methodically while avoiding noisy or disruptive traffic."
+    ]
+  }
+]
