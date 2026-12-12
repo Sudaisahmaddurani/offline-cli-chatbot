@@ -1,0 +1,59 @@
+[
+  {
+    "tag": "pkg_apt_dpkg_query_and_hold",
+    "keywords": [
+      "apt",
+      "dpkg",
+      "apt-cache",
+      "apt-mark",
+      "hold",
+      "package",
+      "installed files"
+    ],
+    "responses": [
+      "APT & DPKG Package Triage: List files installed by a package with dpkg -L <pkg>, find which package owns a binary or config file via dpkg -S /path/to/file, inspect candidate versions with apt-cache policy <pkg>, and pin critical packages against accidental upgrades using apt-mark hold <pkg>."
+    ]
+  },
+  {
+    "tag": "pkg_repo_keyrings_and_signed_by",
+    "keywords": [
+      "signed-by",
+      "keyrings",
+      "apt-key",
+      "gpg",
+      "repository",
+      "sources.list",
+      "dearmor"
+    ],
+    "responses": [
+      "Scoped Repository Signing Keys: Never add third-party keys globally with deprecated apt-key; store dearmored keys under /etc/apt/keyrings/<repo>.gpg and scope each repository entry explicitly with [signed-by=/etc/apt/keyrings/<repo>.gpg] in /etc/apt/sources.list.d/."
+    ]
+  },
+  {
+    "tag": "pkg_ldd_and_shared_libraries",
+    "keywords": [
+      "ldd",
+      "ldconfig",
+      "shared library",
+      "so",
+      "ld_library_path",
+      "dynamic linker"
+    ],
+    "responses": [
+      "Shared Libraries & Dynamic Linker: Inspect dynamically linked dependencies of a binary with ldd /usr/bin/<bin>, refresh the linker cache after adding library paths in /etc/ld.so.conf.d/ via ldconfig, and avoid permanent LD_LIBRARY_PATH overrides in production environments."
+    ]
+  },
+  {
+    "tag": "pkg_unattended_security_upgrades",
+    "keywords": [
+      "unattended-upgrades",
+      "security updates",
+      "changelog",
+      "patching",
+      "reboot-required"
+    ],
+    "responses": [
+      "Security Patching & Reboot Checks: Enable automatic security patches via unattended-upgrades, review package security fixes with apt-get changelog <pkg>, and check whether kernel or core library updates require a reboot by testing for /var/run/reboot-required."
+    ]
+  }
+]
