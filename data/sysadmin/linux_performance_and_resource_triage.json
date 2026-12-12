@@ -1,0 +1,62 @@
+[
+  {
+    "tag": "perf_cpu_load_and_vmstat",
+    "keywords": [
+      "load average",
+      "vmstat",
+      "cpu",
+      "context switch",
+      "run queue",
+      "iowait",
+      "uptime"
+    ],
+    "responses": [
+      "CPU & Load Average Triage: Compare 1/5/15-minute load averages from uptime against logical CPU count (nproc), then run vmstat 1 to see whether high load stems from CPU saturation (high r queue and us/sy) or blocked disk/network I/O (high b and wa)."
+    ]
+  },
+  {
+    "tag": "perf_memory_cache_and_oom",
+    "keywords": [
+      "free -h",
+      "oom",
+      "oom-killer",
+      "available memory",
+      "swap",
+      "meminfo",
+      "slab"
+    ],
+    "responses": [
+      "Memory & OOM Triage: Check the 'available' column in free -h (rather than 'free', since Linux uses idle RAM for page cache), inspect swap activity via vmstat 1 (si/so columns), and check dmesg -T | grep -i oom if processes vanish unexpectedly."
+    ]
+  },
+  {
+    "tag": "perf_disk_io_and_inodes",
+    "keywords": [
+      "iostat",
+      "df -i",
+      "inodes",
+      "disk latency",
+      "await",
+      "nvme",
+      "io bottleneck"
+    ],
+    "responses": [
+      "Disk I/O Latency & Inodes: Check both block space (df -h) and inode exhaustion (df -ih, which causes 'No space left on device' even when free bytes remain), and inspect device queue depth and await latency with iostat -xz 1."
+    ]
+  },
+  {
+    "tag": "perf_pidstat_and_process_bottlenecks",
+    "keywords": [
+      "pidstat",
+      "bottleneck",
+      "use method",
+      "utilization",
+      "saturation",
+      "errors",
+      "top"
+    ],
+    "responses": [
+      "Process Bottlenecks & USE Method: Apply the USE method (Utilization, Saturation, Errors) across CPU, memory, disk, and network interfaces, and isolate per-process CPU, memory, and disk activity over time using pidstat -urd 1."
+    ]
+  }
+]
