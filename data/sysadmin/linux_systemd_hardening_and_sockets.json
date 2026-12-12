@@ -1,0 +1,56 @@
+[
+  {
+    "tag": "sysd_unit_filesystem_sandboxing",
+    "keywords": [
+      "protectsystem",
+      "protecthome",
+      "privatetmp",
+      "readwritepaths",
+      "systemd sandbox",
+      "unit"
+    ],
+    "responses": [
+      "Systemd Filesystem Sandboxing: Restrict service write access using ProtectSystem=strict (or full), isolate user directories with ProtectHome=yes, give the service its own /tmp and /var/tmp namespace via PrivateTmp=yes, and explicitly allow only required writable paths with ReadWritePaths=."
+    ]
+  },
+  {
+    "tag": "sysd_privilege_and_syscall_restrictions",
+    "keywords": [
+      "nonewprivileges",
+      "capabilityboundingset",
+      "restrictaddressfamilies",
+      "systemcallfilter",
+      "hardening"
+    ],
+    "responses": [
+      "Privilege & Syscall Containment: Set NoNewPrivileges=yes to block setuid/setgid privilege gains inside a unit, drop unnecessary kernel capabilities via CapabilityBoundingSet=, limit network families with RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6, and allowlist syscalls using SystemCallFilter=@system-service."
+    ]
+  },
+  {
+    "tag": "sysd_socket_activation_basics",
+    "keywords": [
+      "socket unit",
+      ".socket",
+      "socket activation",
+      "listenstream",
+      "on-demand",
+      "systemd socket"
+    ],
+    "responses": [
+      "Systemd Socket Activation: Pair a .socket unit (defining ListenStream= or ListenDatagram=) with a matching .service unit so systemd binds the port/socket early and spawns or hands off the connection to the daemon cleanly without running idle processes unnecessarily."
+    ]
+  },
+  {
+    "tag": "sysd_analyze_security_audit",
+    "keywords": [
+      "systemd-analyze security",
+      "exposure score",
+      "unit audit",
+      "systemctl cat",
+      "override.conf"
+    ],
+    "responses": [
+      "Auditing Service Exposure: Score unit hardening and spot high-risk settings with systemd-analyze security <unit>.service, inspect full merged unit definitions (including drop-ins) via systemctl cat <unit>.service, and place local overrides in /etc/systemd/system/<unit>.service.d/override.conf."
+    ]
+  }
+]
