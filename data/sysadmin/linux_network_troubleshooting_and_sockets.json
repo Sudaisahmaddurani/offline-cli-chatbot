@@ -1,0 +1,59 @@
+[
+  {
+    "tag": "net_ip_route_and_neighbor_tables",
+    "keywords": [
+      "ip route",
+      "ip addr",
+      "ip neigh",
+      "arp",
+      "default gateway",
+      "routing table"
+    ],
+    "responses": [
+      "IP Addressing, Routes & Neighbors: Check interface states and addresses with ip -br addr, inspect the default route and policy routes via ip route show and ip route get <target>, and verify Layer-2 MAC resolution/reachability with ip neigh show."
+    ]
+  },
+  {
+    "tag": "net_ss_listening_sockets_and_states",
+    "keywords": [
+      "ss",
+      "netstat",
+      "listening port",
+      "time_wait",
+      "ephemeral port",
+      "socket state"
+    ],
+    "responses": [
+      "Socket Inspection with ss: List listening TCP/UDP sockets and owning processes using ss -tulnp, filter active connections by state or destination (such as ss -tan state established '( dport = :443 or sport = :443 )'), and check TIME_WAIT or local ephemeral port range pressure when new outbound connections fail."
+    ]
+  },
+  {
+    "tag": "net_host_firewall_nftables_and_ufw",
+    "keywords": [
+      "nftables",
+      "ufw",
+      "iptables",
+      "firewall",
+      "drop",
+      "accept",
+      "input chain"
+    ],
+    "responses": [
+      "Host Firewall Hygiene: Keep default incoming policy on DROP (allowing loopback and established/related traffic first), explicitly allow only required management and service ports, inspect active rules with nft list ruleset or ufw status verbose, and test changes safely to avoid locking out remote sessions."
+    ]
+  },
+  {
+    "tag": "net_layered_connectivity_triage",
+    "keywords": [
+      "connectivity",
+      "packet loss",
+      "mtu",
+      "traceroute",
+      "mtr",
+      "dns vs route"
+    ],
+    "responses": [
+      "Layered Connectivity Triage: Isolate network faults bottom-up\u2014verify link and IP/gateway reachability, test name resolution independently from IP connectivity, trace hop latency or packet drops with mtr or tracepath, and watch for MTU/PMTUD mismatches when small pings pass but larger TLS/SSH transfers stall."
+    ]
+  }
+]
