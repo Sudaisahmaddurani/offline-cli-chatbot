@@ -1,0 +1,60 @@
+[
+  {
+    "tag": "stor_lsblk_blkid_and_fstab_safety",
+    "keywords": [
+      "lsblk",
+      "blkid",
+      "fstab",
+      "uuid",
+      "mount",
+      "nofail",
+      "filesystem"
+    ],
+    "responses": [
+      "Block Devices & Fstab Safety: Identify partitions and filesystems reliably by UUID via blkid and lsblk -f rather than volatile /dev/sdX names, include nofail on non-root secondary mounts when appropriate, and test changes with mount -a before rebooting."
+    ]
+  },
+  {
+    "tag": "stor_lvm_volumes_and_snapshots",
+    "keywords": [
+      "lvm",
+      "pvs",
+      "vgs",
+      "lvs",
+      "lvextend",
+      "snapshot",
+      "logical volume"
+    ],
+    "responses": [
+      "LVM Inspection & Resizing: Inspect physical volumes, volume groups, and logical volumes with pvs, vgs, and lvs, verify free extents before expanding, and use lvextend -r -L +... /dev/<vg>/<lv> so the underlying filesystem grows cleanly alongside the volume."
+    ]
+  },
+  {
+    "tag": "stor_fsck_and_mount_troubleshooting",
+    "keywords": [
+      "fsck",
+      "findmnt",
+      "remount",
+      "read-only filesystem",
+      "ext4",
+      "mount options"
+    ],
+    "responses": [
+      "Filesystem Triage & Fsck Hygiene: Check active mount points and options with findmnt, never run fsck on a mounted read-write filesystem (unmount first or boot recovery/initramfs), and inspect dmesg for I/O or filesystem error messages behind sudden read-only mounts."
+    ]
+  },
+  {
+    "tag": "stor_rsync_checksums_and_restore_drills",
+    "keywords": [
+      "rsync",
+      "backup",
+      "restore drill",
+      "checksum",
+      "archive",
+      "off-host"
+    ],
+    "responses": [
+      "Backups & Restore Verification: Use rsync -aHAX --delete (after dry-running with -n) for structured directory syncs, store backups off-host or on separate media to survive host loss or ransomware, and test actual file/state restores periodically rather than trusting backup logs alone."
+    ]
+  }
+]
