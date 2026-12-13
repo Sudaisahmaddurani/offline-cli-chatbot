@@ -1,0 +1,61 @@
+[
+  {
+    "tag": "term_signals_sigterm_vs_sigkill",
+    "keywords": [
+      "sigterm",
+      "sigkill",
+      "sighup",
+      "sigint",
+      "kill",
+      "signal",
+      "graceful stop"
+    ],
+    "responses": [
+      "Process Signals (SIGTERM vs. SIGKILL): Send SIGTERM (kill -15 <pid>) first so processes can flush buffers, close sockets, and clean up lockfiles; reserve SIGKILL (kill -9 <pid>) as a last resort for unresponsive processes since it cannot be caught or cleaned up."
+    ]
+  },
+  {
+    "tag": "term_shell_job_control_and_nohup",
+    "keywords": [
+      "jobs",
+      "fg",
+      "bg",
+      "ctrl+z",
+      "nohup",
+      "disown",
+      "background job"
+    ],
+    "responses": [
+      "Shell Job Control & Nohup: Suspend a foreground command with Ctrl+Z, resume it in the background with bg or bring it forward with fg, and use nohup <cmd> > out.log 2>&1 & or disown -h %1 when a background job must survive SSH disconnect SIGHUP signals."
+    ]
+  },
+  {
+    "tag": "term_tmux_sessions_and_panes",
+    "keywords": [
+      "tmux",
+      "session",
+      "detach",
+      "attach",
+      "multiplexer",
+      "pane",
+      "window"
+    ],
+    "responses": [
+      "Tmux Persistent Sessions: Run long builds or remote maintenance inside tmux new -s work so work survives dropped SSH connections, detach cleanly with Ctrl+b d, and list or reattach anytime via tmux ls and tmux attach -t work."
+    ]
+  },
+  {
+    "tag": "term_pgrep_and_pkill_safety",
+    "keywords": [
+      "pgrep",
+      "pkill",
+      "pidof",
+      "process match",
+      "command line",
+      "killall"
+    ],
+    "responses": [
+      "Safe Process Matching with pgrep/pkill: Preview matching PIDs and full command lines with pgrep -af '<pattern>' before running pkill -f '<pattern>', and anchor regex patterns (such as '^python3 bot\\.py$') so broad patterns never terminate your own shell or SSH session."
+    ]
+  }
+]
