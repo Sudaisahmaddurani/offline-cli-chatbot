@@ -1,0 +1,57 @@
+[
+  {
+    "tag": "sysd_timers_vs_cron_and_persistent",
+    "keywords": [
+      "systemd timer",
+      "oncalendar",
+      "persistent=true",
+      "list-timers",
+      "cron",
+      "systemd-analyze calendar"
+    ],
+    "responses": [
+      "Systemd Timers & Catch-Up Runs: Prefer systemd .timer units over legacy cron when you want journald logging, dependency ordering, and missed-run catch-up via Persistent=true; validate schedule expressions with systemd-analyze calendar '<expr>' and inspect active timers via systemctl list-timers."
+    ]
+  },
+  {
+    "tag": "sysd_service_sandboxing_directives",
+    "keywords": [
+      "protectsystem",
+      "protecthome",
+      "nonewprivileges",
+      "privatetmp",
+      "systemd hardening",
+      "sandboxing"
+    ],
+    "responses": [
+      "Systemd Service Sandboxing: Harden long-running services in [Service] using NoNewPrivileges=yes, PrivateTmp=yes, ProtectHome=yes, and ProtectSystem=strict (granting ReadWritePaths= only to explicit state/log directories) to limit blast radius if a daemon is compromised."
+    ]
+  },
+  {
+    "tag": "sysd_cgroup_memory_and_cpu_quotas",
+    "keywords": [
+      "memorymax",
+      "memoryhigh",
+      "cpuquota",
+      "systemd resource",
+      "cgroup",
+      "throttling"
+    ],
+    "responses": [
+      "Systemd Resource Quotas: Bound service resource usage directly in unit files with MemoryHigh= and MemoryMax= (to throttle before triggering OOM) plus CPUQuota= (such as 50% on a single core), verifying live accounting with systemd-cgtop."
+    ]
+  },
+  {
+    "tag": "sysd_dropin_overrides_and_daemon_reload",
+    "keywords": [
+      "systemctl edit",
+      "drop-in",
+      "daemon-reload",
+      "systemd-analyze verify",
+      "override.conf"
+    ],
+    "responses": [
+      "Safe Unit Overrides & Verification: Customize vendor units with systemctl edit <unit> to create drop-ins under /etc/systemd/system/<unit>.d/ rather than editing /usr/lib/systemd/system/ directly, then check syntax with systemd-analyze verify <unit> and run systemctl daemon-reload."
+    ]
+  }
+]
