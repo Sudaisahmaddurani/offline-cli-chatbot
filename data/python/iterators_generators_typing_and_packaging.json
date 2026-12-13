@@ -1,0 +1,56 @@
+[
+  {
+    "tag": "py_generators_and_itertools_pipelines",
+    "keywords": [
+      "generator",
+      "yield",
+      "itertools",
+      "lazy evaluation",
+      "streaming",
+      "memory"
+    ],
+    "responses": [
+      "Generators & Itertools Pipelines: Stream large files or log feeds lazily using generator functions (yield) and itertools helpers (islice, chain, batched) so memory usage stays bounded even when input files grow large."
+    ]
+  },
+  {
+    "tag": "py_type_hints_and_protocols",
+    "keywords": [
+      "type hints",
+      "typing",
+      "protocol",
+      "optional",
+      "type checker",
+      "annotations"
+    ],
+    "responses": [
+      "Type Annotations & Protocols: Annotate public function signatures, return types, and collections clearly, use typing.Protocol for structural interfaces without rigid inheritance, and run a static type checker in CI to catch mismatches early."
+    ]
+  },
+  {
+    "tag": "py_mutable_defaults_and_side_effects",
+    "keywords": [
+      "mutable default",
+      "default argument",
+      "side effect",
+      "pure function",
+      "immutability"
+    ],
+    "responses": [
+      "Avoiding Mutable Defaults & Hidden Side Effects: Never use mutable objects (such as [] or {}) as default function arguments\u2014default to None and initialize inside the body\u2014and keep core logic separate from filesystem or network side effects for easy testing."
+    ]
+  },
+  {
+    "tag": "py_pyproject_and_cli_entrypoints",
+    "keywords": [
+      "pyproject.toml",
+      "packaging",
+      "console_scripts",
+      "entrypoint",
+      "module layout"
+    ],
+    "responses": [
+      "Project Layout & Entrypoints: Centralize project metadata, dependencies, and console_scripts entrypoints in pyproject.toml, keep reusable code organized in packages rather than one monolithic script, and verify imports from a clean working directory."
+    ]
+  }
+]
