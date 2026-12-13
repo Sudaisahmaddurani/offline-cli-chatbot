@@ -1,0 +1,58 @@
+[
+  {
+    "tag": "py_subprocess_run_safe_execution",
+    "keywords": [
+      "subprocess",
+      "subprocess.run",
+      "shell=false",
+      "timeout",
+      "returncode",
+      "capture_output"
+    ],
+    "responses": [
+      "Safe Subprocess Execution: Pass argument lists with shell=False by default to avoid shell injection, set a timeout and text=True (with encoding='utf-8') for bounded execution, and check returncode or use check=True while handling subprocess.TimeoutExpired and FileNotFoundError cleanly."
+    ]
+  },
+  {
+    "tag": "py_argparse_flags_and_subcommands",
+    "keywords": [
+      "argparse",
+      "cli arguments",
+      "subparser",
+      "choices",
+      "required",
+      "help text"
+    ],
+    "responses": [
+      "CLI Interfaces with Argparse: Define clear --flag options, choices, and defaults using argparse, group multi-action tools with add_subparsers() so each subcommand owns its arguments cleanly, and keep main(argv=None) testable without mutating sys.argv."
+    ]
+  },
+  {
+    "tag": "py_logging_levels_and_handlers",
+    "keywords": [
+      "logging",
+      "logger",
+      "formatter",
+      "streamhandler",
+      "filehandler",
+      "level"
+    ],
+    "responses": [
+      "Structured Python Logging: Use named module loggers (logging.getLogger(__name__)) with explicit log levels (DEBUG, INFO, WARNING, ERROR) and consistent timestamps rather than ad-hoc print() calls, routing human diagnostics to stderr so stdout remains clean for machine-readable output or piping."
+    ]
+  },
+  {
+    "tag": "py_posix_exit_codes_and_keyboard_interrupt",
+    "keywords": [
+      "exit code",
+      "sys.exit",
+      "keyboardinterrupt",
+      "130",
+      "sigint",
+      "status code"
+    ],
+    "responses": [
+      "Predictable Exit Codes & Ctrl+C Handling: Return or pass explicit integer exit codes to sys.exit()\u20140 for success, non-zero for runtime/validation errors, and 130 on KeyboardInterrupt (SIGINT)\u2014so shell scripts, cron jobs, and CI pipelines can distinguish failures from normal completion."
+    ]
+  }
+]
