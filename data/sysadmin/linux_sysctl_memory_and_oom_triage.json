@@ -1,0 +1,55 @@
+[
+  {
+    "tag": "kern_sysctl_runtime_and_persistent",
+    "keywords": [
+      "sysctl",
+      "/etc/sysctl.d",
+      "kernel parameter",
+      "sysctl -p",
+      "ip_forward"
+    ],
+    "responses": [
+      "Sysctl Kernel Tuning: Inspect live kernel parameters with sysctl -a, test temporary changes via sysctl -w <key>=<val>, and persist validated settings inside numbered drop-in files under /etc/sysctl.d/ (reloading with sysctl --system) rather than editing /etc/sysctl.conf directly."
+    ]
+  },
+  {
+    "tag": "kern_memavailable_vs_buff_cache",
+    "keywords": [
+      "free -h",
+      "memavailable",
+      "buff/cache",
+      "/proc/meminfo",
+      "memory usage"
+    ],
+    "responses": [
+      "Reading Linux Memory Usage: Rely on the 'available' column in free -h (MemAvailable in /proc/meminfo) rather than 'free' alone, because Linux uses unused RAM for page cache that can be reclaimed immediately when applications request memory."
+    ]
+  },
+  {
+    "tag": "kern_swap_and_swappiness_tuning",
+    "keywords": [
+      "swap",
+      "swappiness",
+      "vm.swappiness",
+      "zram",
+      "swapfile",
+      "low ram"
+    ],
+    "responses": [
+      "Swap & Swappiness Hygiene: Provide a modest swapfile or zram buffer on memory-constrained systems to absorb sudden spikes gracefully, and tune vm.swappiness (for example 10\u201330 for interactive/server workloads) to balance anonymous page swapping against keeping active file caches warm."
+    ]
+  },
+  {
+    "tag": "kern_oom_killer_triage_and_protection",
+    "keywords": [
+      "oom killer",
+      "out of memory",
+      "dmesg",
+      "oom_score_adj",
+      "killed process"
+    ],
+    "responses": [
+      "OOM Killer Triage: Confirm out-of-memory kills with dmesg -T | grep -i -E 'oom|killed process', identify the offending process RSS footprint and cgroup limits, and protect critical system daemons when appropriate using systemd OOMScoreAdjust= settings."
+    ]
+  }
+]
