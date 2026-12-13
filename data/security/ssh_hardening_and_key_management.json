@@ -1,0 +1,60 @@
+[
+  {
+    "tag": "ssh_ed25519_keys_and_agent_hygiene",
+    "keywords": [
+      "ssh-keygen",
+      "ed25519",
+      "ssh-agent",
+      "authorized_keys",
+      "passphrase",
+      "private key"
+    ],
+    "responses": [
+      "SSH Key Generation & Hygiene: Generate modern keys with ssh-keygen -t ed25519 -a 100 -C '<comment>', protect private keys with strong passphrases and ssh-agent, keep ~/.ssh permissions tight (700 on ~/.ssh, 600 on private keys, 644 on public/authorized_keys), and never paste private keys into chats or repos."
+    ]
+  },
+  {
+    "tag": "ssh_sshd_config_server_hardening",
+    "keywords": [
+      "sshd_config",
+      "permitrootlogin",
+      "passwordauthentication",
+      "maxauthtries",
+      "sshd -t",
+      "ssh hardening"
+    ],
+    "responses": [
+      "Hardening sshd_config: Disable password logins (PasswordAuthentication no) and direct root login (PermitRootLogin no or prohibit-password) once key auth is verified, lower MaxAuthTries, scope access with AllowUsers or AllowGroups, and always validate syntax with sshd -t before reloading sshd."
+    ]
+  },
+  {
+    "tag": "ssh_port_forwarding_and_proxyjump",
+    "keywords": [
+      "ssh tunnel",
+      "-L",
+      "-R",
+      "-D",
+      "proxyjump",
+      "-J",
+      "port forwarding",
+      "socks"
+    ],
+    "responses": [
+      "Port Forwarding & ProxyJump: Route through bastion hosts cleanly with ssh -J bastion target rather than chaining interactive shells, use ssh -L local_port:dest_host:dest_port for local forwards, and bind local tunnels to 127.0.0.1 unless external interface exposure is explicitly intended."
+    ]
+  },
+  {
+    "tag": "ssh_client_config_and_multiplexing",
+    "keywords": [
+      "~/.ssh/config",
+      "controlmaster",
+      "controlpath",
+      "serveraliveinterval",
+      "identityfile",
+      "ssh config"
+    ],
+    "responses": [
+      "SSH Client Config & Multiplexing: Define reusable Host entries in ~/.ssh/config with User, HostName, IdentityFile, and ServerAliveInterval 60 to drop dead connections, and optionally enable ControlMaster auto with ControlPath ~/.ssh/cm-%r@%h:%p to reuse authenticated sessions."
+    ]
+  }
+]
