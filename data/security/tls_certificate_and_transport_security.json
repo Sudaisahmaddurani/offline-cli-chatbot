@@ -1,0 +1,56 @@
+[
+  {
+    "tag": "tls_modern_versions_and_ciphers",
+    "keywords": [
+      "tls",
+      "ssl",
+      "tls 1.3",
+      "cipher suite",
+      "transport security",
+      "encryption"
+    ],
+    "responses": [
+      "Modern TLS Defaults: Require TLS 1.2 or TLS 1.3 with strong authenticated cipher suites, and disable legacy SSLv3, TLS 1.0, and TLS 1.1 protocols."
+    ]
+  },
+  {
+    "tag": "tls_cert_chains_and_expiry_checks",
+    "keywords": [
+      "certificate",
+      "ca bundle",
+      "expiry",
+      "x509",
+      "hostname verification",
+      "chain"
+    ],
+    "responses": [
+      "Certificate Validation & Expiry: Enforce full X.509 chain and hostname verification, never disable certificate checks in production clients, and monitor expiration dates ahead of renewal windows."
+    ]
+  },
+  {
+    "tag": "tls_hsts_and_secure_headers",
+    "keywords": [
+      "hsts",
+      "strict-transport-security",
+      "https",
+      "downgrade",
+      "transport"
+    ],
+    "responses": [
+      "Downgrade Prevention & HSTS: Redirect plaintext HTTP to HTTPS consistently, set Strict-Transport-Security headers once HTTPS is stable, and avoid mixed-content resources."
+    ]
+  },
+  {
+    "tag": "tls_mtls_and_trust_store_hygiene",
+    "keywords": [
+      "mtls",
+      "client certificate",
+      "trust store",
+      "ca-certificates",
+      "revocation"
+    ],
+    "responses": [
+      "Trust Stores & Mutual TLS: Keep system CA bundles updated, scope custom or internal CAs cleanly rather than trusting arbitrary roots, and use mutual TLS where strong service-to-service identity is required."
+    ]
+  }
+]
