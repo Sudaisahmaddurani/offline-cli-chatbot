@@ -1,0 +1,57 @@
+[
+  {
+    "tag": "git_rebase_vs_merge_and_branches",
+    "keywords": [
+      "git branch",
+      "git rebase",
+      "git merge",
+      "history",
+      "feature branch",
+      "conflict"
+    ],
+    "responses": [
+      "Branches, Merge & Rebase Hygiene: Isolate changes on dedicated branches rather than committing experimental work directly to main, rebase feature branches onto an updated base for linear history, and never rewrite shared/published history with force-push unless coordinated."
+    ]
+  },
+  {
+    "tag": "git_bisect_regression_hunting",
+    "keywords": [
+      "git bisect",
+      "regression",
+      "bug",
+      "bad commit",
+      "good commit",
+      "bisect run"
+    ],
+    "responses": [
+      "Binary Search with Git Bisect: Narrow down when a regression or test failure was introduced using git bisect start, marking known bad and good commits, and optionally automating each step with git bisect run <test-command> before running git bisect reset."
+    ]
+  },
+  {
+    "tag": "git_staging_diff_and_gitignore_checks",
+    "keywords": [
+      "git status",
+      "git diff",
+      "staged",
+      "gitignore",
+      "secrets",
+      "untracked"
+    ],
+    "responses": [
+      "Pre-Commit Diff & Ignore Review: Inspect git status and git diff --staged before every commit to verify intended changes only, confirm build artifacts, virtual environments, and sensitive local files are excluded via .gitignore, and avoid staging untracked scratch files blindly."
+    ]
+  },
+  {
+    "tag": "git_atomic_commits_and_safe_revert",
+    "keywords": [
+      "atomic commit",
+      "git revert",
+      "git reset",
+      "commit message",
+      "rollback"
+    ],
+    "responses": [
+      "Atomic Commits & Safe Rollbacks: Group related changes into focused commits with clear messages, prefer git revert <commit> to undo a published commit safely while preserving audit history, and reserve destructive resets for local unpushed work."
+    ]
+  }
+]
