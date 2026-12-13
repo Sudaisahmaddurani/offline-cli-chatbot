@@ -1,0 +1,56 @@
+[
+  {
+    "tag": "iam_least_privilege_scoping",
+    "keywords": [
+      "least privilege",
+      "iam",
+      "permissions",
+      "role",
+      "scope",
+      "access control"
+    ],
+    "responses": [
+      "Least Privilege Scoping: Grant identities only the minimum permissions required for a specific task or service role, avoiding broad wildcard access and separating administrative duties from routine workloads."
+    ]
+  },
+  {
+    "tag": "iam_short_lived_credentials_and_rotation",
+    "keywords": [
+      "credential rotation",
+      "short-lived",
+      "token",
+      "session",
+      "api key",
+      "ttl"
+    ],
+    "responses": [
+      "Short-Lived Credentials & Rotation: Prefer short-lived tokens or scoped sessions over long-lived static keys, rotate credentials on a regular cadence or immediately upon suspected exposure, and revoke unused access promptly."
+    ]
+  },
+  {
+    "tag": "iam_mfa_and_session_hygiene",
+    "keywords": [
+      "mfa",
+      "authentication",
+      "session timeout",
+      "lockout",
+      "auth hygiene"
+    ],
+    "responses": [
+      "Authentication & Session Hygiene: Enforce strong multi-factor authentication on privileged and remote access paths, apply reasonable idle/session lifetimes, and protect authentication endpoints against brute-force abuse."
+    ]
+  },
+  {
+    "tag": "iam_periodic_access_reviews",
+    "keywords": [
+      "access review",
+      "entitlement",
+      "offboarding",
+      "stale account",
+      "audit"
+    ],
+    "responses": [
+      "Periodic Access Reviews: Audit user and service entitlements regularly, remove stale accounts or orphaned permissions after role changes or offboarding, and log privilege grants for accountability."
+    ]
+  }
+]
