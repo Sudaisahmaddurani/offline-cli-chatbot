@@ -1,0 +1,59 @@
+[
+  {
+    "tag": "py_asyncio_timeouts_and_cancellation",
+    "keywords": [
+      "asyncio",
+      "async",
+      "await",
+      "timeout",
+      "gather",
+      "cancellation",
+      "event loop"
+    ],
+    "responses": [
+      "Asyncio Timeouts & Cancellation: Wrap network or I/O coroutines with asyncio.timeout(...) or asyncio.wait_for(...), propagate cancellation cleanly without swallowing CancelledError silently, and keep blocking calls off the event loop."
+    ]
+  },
+  {
+    "tag": "py_threads_vs_processes_executors",
+    "keywords": [
+      "threadpoolexecutor",
+      "processpoolexecutor",
+      "concurrency",
+      "i/o bound",
+      "cpu bound",
+      "concurrent.futures"
+    ],
+    "responses": [
+      "Threads vs. Processes: Use ThreadPoolExecutor for concurrent I/O waits and ProcessPoolExecutor for parallel CPU work, bounding worker counts and using context managers (with ...Executor() as ex:) so workers shut down cleanly."
+    ]
+  },
+  {
+    "tag": "py_locking_and_shared_state_safety",
+    "keywords": [
+      "threading.lock",
+      "race condition",
+      "deadlock",
+      "queue",
+      "thread safety",
+      "shared state"
+    ],
+    "responses": [
+      "Shared State & Lock Hygiene: Guard shared mutable state with a threading.Lock inside 'with lock:' blocks, prefer thread-safe queue.Queue handoffs between producers and consumers, and acquire multiple locks in a consistent order to avoid deadlocks."
+    ]
+  },
+  {
+    "tag": "py_graceful_shutdown_and_signals",
+    "keywords": [
+      "sigint",
+      "sigterm",
+      "graceful shutdown",
+      "cleanup",
+      "signal",
+      "worker"
+    ],
+    "responses": [
+      "Graceful Shutdown & Signals: Coordinate background workers with an explicit stop event or shutdown flag rather than abrupt termination, flushing buffers and closing handles on SIGINT/SIGTERM before exit."
+    ]
+  }
+]
