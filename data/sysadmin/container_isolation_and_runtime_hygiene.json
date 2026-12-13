@@ -1,0 +1,57 @@
+[
+  {
+    "tag": "ctr_non_root_and_read_only_fs",
+    "keywords": [
+      "container",
+      "non-root",
+      "read-only",
+      "rootless",
+      "user namespace",
+      "runtime"
+    ],
+    "responses": [
+      "Container Filesystem & User Hygiene: Run container workloads as a non-root user with a read-only root filesystem where possible, mounting writable scratch paths explicitly so unexpected host or filesystem writes stay contained."
+    ]
+  },
+  {
+    "tag": "ctr_minimal_images_and_supply_chain",
+    "keywords": [
+      "base image",
+      "minimal image",
+      "supply chain",
+      "digest",
+      "pinning",
+      "vulnerability"
+    ],
+    "responses": [
+      "Minimal Images & Digest Pinning: Prefer slim or distroless base images with fewer installed utilities, pin images by immutable digest alongside tags, and keep build/runtime dependencies minimal."
+    ]
+  },
+  {
+    "tag": "ctr_resource_limits_and_cgroups",
+    "keywords": [
+      "cgroups",
+      "memory limit",
+      "cpu quota",
+      "pids limit",
+      "oom",
+      "resource isolation"
+    ],
+    "responses": [
+      "Resource Bounds & Cgroups: Enforce memory, CPU, and process/PID limits so a runaway container cannot exhaust host memory or thrash shared resources."
+    ]
+  },
+  {
+    "tag": "ctr_secrets_and_socket_exposure",
+    "keywords": [
+      "container secrets",
+      "docker.sock",
+      "socket mount",
+      "env secrets",
+      "isolation"
+    ],
+    "responses": [
+      "Secrets & Socket Containment: Avoid mounting the container runtime socket inside containers or baking static secrets into image layers; pass runtime configuration securely and scope mounts strictly."
+    ]
+  }
+]
