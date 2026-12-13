@@ -1,0 +1,56 @@
+[
+  {
+    "tag": "disk_df_du_and_inode_exhaustion",
+    "keywords": [
+      "df -h",
+      "df -i",
+      "du",
+      "inodes",
+      "no space left on device",
+      "disk full"
+    ],
+    "responses": [
+      "Block Space vs. Inode Exhaustion: When a filesystem reports 'No space left on device', check both block usage with df -h and inode usage with df -i; pinpoint large directories within one filesystem using du -xhd1 /var | sort -h without crossing into mounted filesystems."
+    ]
+  },
+  {
+    "tag": "disk_deleted_open_files_reclaim",
+    "keywords": [
+      "deleted file",
+      "lsof +L1",
+      "open file descriptor",
+      "reclaim space",
+      "unlinked"
+    ],
+    "responses": [
+      "Deleted-But-Open Files Holding Space: If df shows high usage that du cannot account for, inspect unlinked files still held open by running processes via lsof +L1 (or find /proc/*/fd -ls | grep deleted), then restart or signal the owning daemon cleanly to release the blocks."
+    ]
+  },
+  {
+    "tag": "disk_logrotate_and_journal_vacuum",
+    "keywords": [
+      "logrotate",
+      "journalctl vacuum",
+      "log rotation",
+      "copytruncate",
+      "disk growth"
+    ],
+    "responses": [
+      "Log Rotation & Journal Limits: Configure /etc/logrotate.d/ rules with size or daily rotation, compression, and retention counts (testing rules via logrotate -d), and cap systemd journal disk usage with SystemMaxUse= in journald.conf or journalctl --vacuum-size=200M."
+    ]
+  },
+  {
+    "tag": "disk_safe_cache_and_temp_cleanup",
+    "keywords": [
+      "apt clean",
+      "pip cache",
+      "/tmp",
+      "cleanup",
+      "cache",
+      "tmpfiles.d"
+    ],
+    "responses": [
+      "Safe Cache & Temp Cleanup: Free reclaimable space safely using native package tools (such as apt-get clean / autoremove or pip cache purge) and systemd-tmpfiles rules rather than running destructive recursive deletes across /var or /tmp blindly."
+    ]
+  }
+]
