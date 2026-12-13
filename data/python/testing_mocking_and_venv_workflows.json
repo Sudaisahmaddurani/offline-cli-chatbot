@@ -1,0 +1,59 @@
+[
+  {
+    "tag": "py_unittest_discovery_and_assertions",
+    "keywords": [
+      "unittest",
+      "testcase",
+      "assertEqual",
+      "assertRaises",
+      "subTest",
+      "test discovery"
+    ],
+    "responses": [
+      "Unit Testing & Subtests: Structure deterministic tests under tests/ using unittest.TestCase, verify expected failures with with self.assertRaises(ValueError):, and parameterize cases cleanly using with self.subTest(case=...): so individual case failures report clearly."
+    ]
+  },
+  {
+    "tag": "py_unittest_mock_and_patch_isolation",
+    "keywords": [
+      "mock",
+      "patch",
+      "magicmock",
+      "autospec",
+      "isolation",
+      "stub",
+      "side_effect"
+    ],
+    "responses": [
+      "Mocking & Patching Boundaries: Isolate filesystem, network, and clock dependencies in unit tests using unittest.mock.patch at the lookup location where the symbol is imported, and prefer autospec=True or spec=... so mock signatures stay aligned with real objects."
+    ]
+  },
+  {
+    "tag": "py_subprocess_run_safe_execution",
+    "keywords": [
+      "subprocess.run",
+      "shell=false",
+      "check=true",
+      "timeout",
+      "capture_output",
+      "command injection"
+    ],
+    "responses": [
+      "Safe Subprocess Execution: Always pass commands as a list of strings with shell=False to prevent shell injection, set timeout=... to avoid hung child processes, use capture_output=True and text=True when parsing output, and handle CalledProcessError when check=True."
+    ]
+  },
+  {
+    "tag": "py_venv_and_dependency_lock_hygiene",
+    "keywords": [
+      "venv",
+      "virtual environment",
+      "requirements",
+      "pip",
+      "isolated",
+      "dependencies"
+    ],
+    "responses": [
+      "Virtual Environments & Dependencies: Isolate project dependencies inside a dedicated virtual environment (python3 -m venv .venv), keep .venv/ out of version control, and pin tested versions/hashes so offline and CI runs reproduce identical behavior."
+    ]
+  }
+]
