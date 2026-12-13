@@ -1,0 +1,58 @@
+[
+  {
+    "tag": "py_safe_deserialization_and_pickle",
+    "keywords": [
+      "pickle",
+      "deserialization",
+      "json",
+      "yaml",
+      "safe_load",
+      "untrusted input"
+    ],
+    "responses": [
+      "Safe Deserialization: Never unpickle untrusted data because pickle can execute arbitrary callables during loading; prefer structured formats like JSON or safe YAML loaders and validate parsed shapes before use."
+    ]
+  },
+  {
+    "tag": "py_input_bounds_and_path_validation",
+    "keywords": [
+      "input validation",
+      "path traversal",
+      "resolve",
+      "bounds",
+      "sanitization",
+      "allowlist"
+    ],
+    "responses": [
+      "Input Bounds & Path Validation: Validate numeric ranges, string lengths, and allowed choices at boundaries, and resolve filesystem paths cleanly while checking containment against intended base directories."
+    ]
+  },
+  {
+    "tag": "py_deterministic_json_and_diffs",
+    "keywords": [
+      "json.dumps",
+      "sort_keys",
+      "indent",
+      "utf-8",
+      "deterministic",
+      "diff"
+    ],
+    "responses": [
+      "Deterministic JSON Output: Serialize structured files with explicit UTF-8 encoding, consistent indentation, and predictable key ordering where helpful so repository diffs stay readable and reviewable."
+    ]
+  },
+  {
+    "tag": "py_atomic_file_writes_and_tempfiles",
+    "keywords": [
+      "atomic write",
+      "tempfile",
+      "os.replace",
+      "temp file",
+      "partial write",
+      "corruption"
+    ],
+    "responses": [
+      "Atomic File Updates: Write updates to a temporary file in the target directory, flush/sync as needed, and replace the destination via os.replace so interrupted writes do not leave truncated files."
+    ]
+  }
+]
