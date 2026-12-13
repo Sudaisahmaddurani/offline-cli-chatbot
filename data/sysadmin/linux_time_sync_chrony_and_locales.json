@@ -1,0 +1,57 @@
+[
+  {
+    "tag": "time_chrony_and_timedatectl_sync",
+    "keywords": [
+      "chrony",
+      "chronyc",
+      "ntp",
+      "timedatectl",
+      "time sync",
+      "clock drift"
+    ],
+    "responses": [
+      "NTP & Chrony Synchronization: Check system clock sync status with timedatectl status and inspect upstream NTP peers and offset accuracy via chronyc tracking and chronyc sources -v."
+    ]
+  },
+  {
+    "tag": "time_utc_discipline_and_tls_validity",
+    "keywords": [
+      "utc",
+      "timezone",
+      "certificate validity",
+      "kerberos",
+      "timestamps",
+      "clock skew"
+    ],
+    "responses": [
+      "UTC Hardware Clocks & Skew Risks: Keep system hardware clocks in UTC (timedatectl set-local-rtc 0) and standardize server logs on UTC so distributed incident timelines align cleanly and clock skew does not break TLS certificate checks or token validation."
+    ]
+  },
+  {
+    "tag": "time_slewing_vs_stepping_safety",
+    "keywords": [
+      "clock step",
+      "slew",
+      "makestep",
+      "monotonic clock",
+      "chrony.conf"
+    ],
+    "responses": [
+      "Clock Slewing vs. Stepping: Allow chrony to slew small offsets gradually rather than jumping backward mid-operation, restricting abrupt steps (makestep) to boot or large initial drift so databases, cron timers, and log ordering stay consistent."
+    ]
+  },
+  {
+    "tag": "time_utf8_locales_and_lc_all",
+    "keywords": [
+      "locale",
+      "utf-8",
+      "c.utf-8",
+      "lc_all",
+      "encoding",
+      "localectl"
+    ],
+    "responses": [
+      "UTF-8 Locale Hygiene: Standardize terminal and service environments on UTF-8 (such as C.UTF-8 or en_US.UTF-8 via localectl status) to avoid mojibake and UnicodeDecodeError crashes, while setting LC_ALL=C temporarily when fast byte-wise sorting or ASCII parsing is needed."
+    ]
+  }
+]
