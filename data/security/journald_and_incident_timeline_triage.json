@@ -1,0 +1,57 @@
+[
+  {
+    "tag": "log_journalctl_filters_and_time_windows",
+    "keywords": [
+      "journalctl",
+      "logs",
+      "unit",
+      "since",
+      "until",
+      "priority",
+      "boot"
+    ],
+    "responses": [
+      "Journalctl Filtering: Query logs by service and time window using journalctl -u <service> --since '-2h' --until 'now', filter severity with -p err..emerg, and inspect prior boots via journalctl -b -1."
+    ]
+  },
+  {
+    "tag": "log_incident_timeline_correlation",
+    "keywords": [
+      "incident timeline",
+      "correlation",
+      "auth log",
+      "chronology",
+      "triage",
+      "clock"
+    ],
+    "responses": [
+      "Incident Timeline Correlation: Align timestamps across system journals, authentication logs, and application logs in UTC (and check NTP/clock drift), reconstructing initial access, lateral movement, and service impact chronologically."
+    ]
+  },
+  {
+    "tag": "log_volatile_evidence_and_forwarding",
+    "keywords": [
+      "log forwarding",
+      "rsyslog",
+      "immutable logs",
+      "evidence preservation",
+      "tamper"
+    ],
+    "responses": [
+      "Log Preservation & Forwarding: Ship critical logs off-host to a hardened collector in near-real time and keep volatile memory/log snapshots read-only during triage so local tampering cannot erase incident evidence."
+    ]
+  },
+  {
+    "tag": "log_alert_fatigue_and_signal_tuning",
+    "keywords": [
+      "alert fatigue",
+      "false positive",
+      "log noise",
+      "baseline",
+      "detection tuning"
+    ],
+    "responses": [
+      "Signal Tuning & Baseline Hygiene: Baseline normal service and admin activity before tuning alerts, suppress known benign noise safely via scoped exceptions, and prioritize high-confidence anomalous sequences over raw volume."
+    ]
+  }
+]
