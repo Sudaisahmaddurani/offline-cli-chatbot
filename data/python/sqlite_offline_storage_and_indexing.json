@@ -1,0 +1,56 @@
+[
+  {
+    "tag": "db_sqlite_parameterized_and_transactions",
+    "keywords": [
+      "sqlite",
+      "sqlite3",
+      "parameterized query",
+      "transaction",
+      "sql injection",
+      "batch"
+    ],
+    "responses": [
+      "SQLite Parameterized Queries & Transactions: Always bind query parameters with placeholders (?, (val,)) rather than string formatting, and group bulk inserts or updates inside a single explicit transaction (with conn:) to avoid per-row fsync overhead."
+    ]
+  },
+  {
+    "tag": "db_sqlite_wal_and_foreign_keys",
+    "keywords": [
+      "wal",
+      "journal_mode",
+      "foreign_keys",
+      "pragma",
+      "concurrency",
+      "busy_timeout"
+    ],
+    "responses": [
+      "WAL Mode & Foreign Keys: Enable referential integrity per connection with PRAGMA foreign_keys = ON, set PRAGMA journal_mode = WAL for concurrent readers alongside a writer, and configure PRAGMA busy_timeout = 5000 so transient locks wait cleanly."
+    ]
+  },
+  {
+    "tag": "db_sqlite_indexes_and_query_plan",
+    "keywords": [
+      "index",
+      "explain query plan",
+      "full table scan",
+      "composite index",
+      "query optimization"
+    ],
+    "responses": [
+      "Indexes & Query Plan Inspection: Inspect slow queries with EXPLAIN QUERY PLAN SELECT ... to spot full table scans, place equality columns before range columns in composite indexes, and avoid indexing low-cardinality flags that rarely filter rows."
+    ]
+  },
+  {
+    "tag": "db_sqlite_schema_migrations_and_backups",
+    "keywords": [
+      "user_version",
+      "migration",
+      "sqlite backup",
+      "integrity_check",
+      "schema version"
+    ],
+    "responses": [
+      "Schema Versioning & Online Backups: Track schema revisions using PRAGMA user_version inside transactional migration steps, verify database health via PRAGMA integrity_check, and create consistent snapshots with sqlite3's backup API rather than copying an active WAL database file mid-write."
+    ]
+  }
+]
