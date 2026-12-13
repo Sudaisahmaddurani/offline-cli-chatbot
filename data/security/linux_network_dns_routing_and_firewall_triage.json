@@ -1,0 +1,61 @@
+[
+  {
+    "tag": "net_ss_listening_sockets_and_pids",
+    "keywords": [
+      "ss",
+      "listening ports",
+      "sockets",
+      "netstat",
+      "pid",
+      "port conflict"
+    ],
+    "responses": [
+      "Inspecting Listening Sockets with ss: List active TCP and UDP listeners alongside owning process names and PIDs using ss -tulpen, and check established connections or socket states with ss -tan state established to verify bind addresses (0.0.0.0 vs. 127.0.0.1) without legacy netstat."
+    ]
+  },
+  {
+    "tag": "net_dns_dig_and_resolvectl_triage",
+    "keywords": [
+      "dig",
+      "dns",
+      "resolvectl",
+      "nxdomain",
+      "servfail",
+      "nameserver",
+      "+trace"
+    ],
+    "responses": [
+      "DNS Resolution Triage: Check active per-interface resolvers and cache stats via resolvectl status, query specific record types directly against a chosen resolver with dig @1.1.1.1 example.com A +noall +answer, and walk delegation steps using dig +trace when diagnosing NXDOMAIN or SERVFAIL errors."
+    ]
+  },
+  {
+    "tag": "net_ip_route_and_mtr_path_analysis",
+    "keywords": [
+      "ip route",
+      "mtr",
+      "traceroute",
+      "packet loss",
+      "mtu",
+      "gateway",
+      "routing"
+    ],
+    "responses": [
+      "Routing & Path Latency Triage: Verify which interface and next-hop gateway Linux selects for a destination with ip route get <ip>, combine ping and traceroute behavior using mtr -rwzbc 50 <host> to spot per-hop packet loss or jitter, and test path MTU issues with ping -M do -s 1472 <host>."
+    ]
+  },
+  {
+    "tag": "net_nftables_and_ufw_firewall_audit",
+    "keywords": [
+      "nftables",
+      "nft",
+      "ufw",
+      "firewall",
+      "ruleset",
+      "drop",
+      "input chain"
+    ],
+    "responses": [
+      "Firewall Ruleset Inspection: Audit active nftables tables, chains, and counters directly via sudo nft list ruleset (or sudo ufw status verbose on UFW hosts), ensuring default-deny input policies allow established/related return traffic and loopback interfaces cleanly."
+    ]
+  }
+]
