@@ -1,0 +1,57 @@
+[
+  {
+    "tag": "perm_sudoers_visudo_and_least_privilege",
+    "keywords": [
+      "sudo",
+      "sudoers",
+      "visudo",
+      "nopasswd",
+      "privilege escalation",
+      "least privilege"
+    ],
+    "responses": [
+      "Sudoers Safety & Least Privilege: Edit sudo rules exclusively via visudo to catch syntax errors before saving, scope allowed commands explicitly rather than granting unrestricted ALL access where unnecessary, and avoid broad NOPASSWD rules on shared or interactive accounts."
+    ]
+  },
+  {
+    "tag": "perm_modes_umask_and_special_bits",
+    "keywords": [
+      "chmod",
+      "umask",
+      "setuid",
+      "setgid",
+      "sticky bit",
+      "permissions"
+    ],
+    "responses": [
+      "File Modes, Umask & Special Bits: Set conservative default creation masks via umask (such as 027 or 022), audit setuid/setgid binaries periodically to reduce local privilege-escalation surface, and keep sticky bits set on shared world-writable directories like /tmp."
+    ]
+  },
+  {
+    "tag": "perm_user_lifecycle_and_password_aging",
+    "keywords": [
+      "useradd",
+      "usermod",
+      "chage",
+      "nologin",
+      "account lock",
+      "user management"
+    ],
+    "responses": [
+      "Account Lifecycle & Shell Hygiene: Assign /usr/sbin/nologin or /bin/false to service accounts that do not need interactive logins, lock inactive accounts promptly, and inspect password expiration and aging metadata with chage -l <user>."
+    ]
+  },
+  {
+    "tag": "perm_pam_auth_and_session_limits",
+    "keywords": [
+      "pam",
+      "/etc/pam.d",
+      "account lockout",
+      "session limits",
+      "authentication"
+    ],
+    "responses": [
+      "PAM Policy Hygiene: Keep PAM stacks modular under /etc/pam.d/ and test authentication or lockout policy changes from a secondary session so misconfigurations do not lock out legitimate administrative access."
+    ]
+  }
+]
