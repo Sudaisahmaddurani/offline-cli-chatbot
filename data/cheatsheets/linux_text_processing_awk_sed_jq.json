@@ -1,0 +1,60 @@
+[
+  {
+    "tag": "cli_awk_fields_and_aggregations",
+    "keywords": [
+      "awk",
+      "fields",
+      "delimiter",
+      "-F",
+      "column",
+      "sum",
+      "pattern"
+    ],
+    "responses": [
+      "Awk Field Extraction & Summaries: Split delimited columns with awk -F':' '{print $1, $3}', filter rows by regex or numeric thresholds ($3 >= 1000), and compute totals or counts in END blocks without spawning external scripts."
+    ]
+  },
+  {
+    "tag": "cli_sed_stream_edits_and_ranges",
+    "keywords": [
+      "sed",
+      "substitute",
+      "in-place",
+      "regex",
+      "line range",
+      "stream editor"
+    ],
+    "responses": [
+      "Sed Stream Edits & Line Ranges: Preview substitutions on stdout first with sed -E 's/old/new/g' file before modifying files in place, choose alternate delimiters like s|path/a|path/b|g to avoid escaping slashes, and print specific line ranges via sed -n '10,25p' file."
+    ]
+  },
+  {
+    "tag": "cli_jq_json_filtering_and_shaping",
+    "keywords": [
+      "jq",
+      "json",
+      "select",
+      "map",
+      "raw output",
+      "-r",
+      "filter"
+    ],
+    "responses": [
+      "JSON Wrangling with jq: Extract raw unquoted strings with jq -r '.items[].tag', filter arrays using jq '.[] | select(.status == \"open\")', and reshape objects cleanly with jq '{id, count: (.items | length)}'."
+    ]
+  },
+  {
+    "tag": "cli_grep_sort_uniq_frequency_pipelines",
+    "keywords": [
+      "grep",
+      "sort",
+      "uniq -c",
+      "frequency",
+      "top hits",
+      "log triage"
+    ],
+    "responses": [
+      "Log Frequency Pipelines: Rank recurring values or error signatures rapidly with grep -Eo '<pattern>' file | sort | uniq -c | sort -nr | head -n 20, using LC_ALL=C to accelerate sorting and regex matching on large plain-ASCII logs."
+    ]
+  }
+]
